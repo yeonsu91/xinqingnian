@@ -39,10 +39,10 @@ export function restoreInvestigation(value) {
   const rawContent=value?.puzzle?.content;
   const ready=themeReady(content,puzzle.board,puzzle.study,puzzle.reader);
   const interruptedTheme=ready&&rawContent.analysis==='running'&&!rawContent.themeReported;
+  if(Object.keys(content.arrivals).length && Object.hasOwn(themes,rawContent?.focusTheme))content.focusTheme=rawContent.focusTheme;
   if(ready){
     content.themeReported=rawContent.themeReported===true||interruptedTheme;
     content.analysis=content.themeReported&&['running','on'].includes(rawContent.analysis)?'on':'off';
-    if(Object.hasOwn(themes,rawContent.focusTheme))content.focusTheme=rawContent.focusTheme;
     if(content.analysis==='on'&&/^TR-0[1-7]$/.test(value.puzzle.board.focusPerson))puzzle.board.focusPerson=value.puzzle.board.focusPerson;
     if(content.analysis==='on'&&/^VOL-0[3-8]$/.test(value.puzzle.reader.focusVolume))puzzle.reader.focusVolume=value.puzzle.reader.focusVolume;
   }
