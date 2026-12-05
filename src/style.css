@@ -339,3 +339,4 @@ button:disabled { cursor: default; }
 .stage[data-paused="true"] :is(.choices button, .evidence-shade, .evidence-sheet, .permit-paper) { animation-play-state: paused; }
 .stage[data-reduced="true"] :is(.choices button, .evidence-shade, .evidence-sheet, .permit-paper) { animation: none; }
 
+.archive-goal {max-width:42em;pointer-events:none}.archive-shade::after {transition:background-color .8s;content:"";position:absolute;inset:0;background:rgb(255 216 163 / var(--archive-light,0));pointer-events:none}

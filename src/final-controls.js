@@ -13,16 +13,16 @@ export function finalControls(context){
   function clearBoardFocus(){
     room.puzzle.board.focusPerson=null;room.puzzle.reader.focusVolume=null;room.puzzle.content.focusTheme=null;
   }
-  function turnPage(){
+  async function turnPage(){
     if(!f.complete||f.second||room.panel)return;
-    return run(async()=>{
+    {
       const old=get('.final-sheet');
       f.second=newSecond();f.detail=null;clearBoardFocus();write();sound.effect('folder');
       await play(old,reduced()?[{opacity:1},{opacity:.75}]:[{transform:'none'},{transform:'perspective(1400px) rotateY(39deg)',opacity:.4}],170);
       render();
       await play(get('.second-sheet'),[{opacity:.6},{opacity:1}],180);
       focus('final-target-0');
-    });
+    }
   }
   async function sortCopies(s){
     const ordered=publicationOrder(s);
@@ -87,7 +87,7 @@ export function finalControls(context){
       if(current.complete)sound.effect('stamp');else sound.effect('select');
       await play(el,current.complete?[{opacity:.1,scale:'1.2'},{opacity:1,scale:'1'}]:[{opacity:.25},{opacity:1}],320);
       if(f.second&&current.complete)await sortCopies(current);
-      else focus(current.complete?'final-next':'final-feedback');
+      else if(current.complete){await clock.wait(reduced()?100:700);await turnPage();}else focus('final-feedback');
     });
   }
   function back(){
@@ -136,6 +136,6 @@ export function finalControls(context){
     if(id==='final-feedback'){panel('final-feedback');return true;}
     return false;
   }
-  return {handle,back};
+  return {turnPage,handle,back};
 }
 

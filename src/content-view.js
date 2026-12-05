@@ -33,11 +33,10 @@ export function contentReport(c){
 const frames={room:[58,432,274,182],bookcase:[702,706,524,300],keycab:[224,153,1429,818]};
 export function cabinetFace(view,c){
   if(!c.started||!frames[view])return '';
-  const label='<span class="c3-plate">내용 검토 자료 보관함</span>';
   const key=c.key==='lock'?'<span class="c3-inserted">'+img(keyImage)+'</span>':'';
   const inside=c.open?'<div class="c3-depth">'+img(envelope+'cover.png')+'</div>':'';
   return '<div aria-hidden="true" class="c3-doorbox" style="'+rect(frames[view])+'">'+inside+
-    (c.open?'<div class="c3-door opened">'+label+key+'</div>':label+key)+'</div>';
+    (c.open?'<div class="c3-door opened">'+key+'</div>':key)+'</div>';
 }
 const sheets=Object.entries(works);
 function verdict(status,part){
@@ -58,7 +57,7 @@ function reading(room,study,ui){
     '<span lang="zh-Hant">'+work.han+'</span><small>'+work.ko+'</small>'+(c.arrivals[id]?'<i class="c3-file-seal">복원</i>':''),'c3-file')).join('');
   const deck=Object.entries(themes).map(([id,t])=>{
     const used=draft.some(s=>s?.theme===id);
-    if(used)return '<div class="c3-card-rest" aria-hidden="true"></div>';
+    if(used)return '<div class="c3-card-rest"><strong>'+t.name+'</strong><small>기록지에 부착됨</small></div>';
     return btn('c3-card-'+id,t.name+' 주제 카드','<strong>'+t.name+'</strong><small>'+t.definition+'</small>',
       'c3-card',!w||done?'disabled':'aria-pressed="'+(ui.theme===id)+'"');
   }).join('');

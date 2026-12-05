@@ -1,3 +1,4 @@
+import {showTour} from './investigation-tour.js';
 import {finalControls} from './final-controls.js';
 import {finalHint} from './final-hints.js';
 import {contentControls} from './content-controls.js';
@@ -137,6 +138,7 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
     r.study.reader=room.puzzle.reader;r.study.content=room.puzzle.content;
     folders.reset();board.reset();fit();
     scene.innerHTML=markup(room,r,room.phone?hint():null,traveling,study.ui);
+    sound.chapter(room.puzzle.final.started?4:room.puzzle.content.started?3:room.puzzle.reader.started?2:1);
     board.restoreFocus();
     if(!firstGlimmer) $('.r2-glimmer')?.remove();
     firstGlimmer=false;
@@ -167,7 +169,7 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
       [{opacity:0},{opacity:1,offset:.38},{opacity:.92,offset:.57},{opacity:0}];
     clock.play(light.animate(frames,{duration:1600,easing:'ease-in-out'})).then(()=>light.remove());
     study.boardCueShown=true;write();
-    say('수사 보드에 다섯 작품이 모였습니다.');
+    say('다섯 작품이 모였습니다. 수사 보드를 클릭하십시오.');
   }
   async function run(fn) {
     if(isBusy())return;
@@ -176,7 +178,7 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
     finally {
       lock(false);
       if(pendingFocus){const id=pendingFocus;pendingFocus=null;focus(id);}
-      if(active()&&!settings.open){showBoardCue();reader.guideToReader();}
+      if(active()&&!settings.open){showBoardCue();reader.guideToReader();if(!scene.querySelector(".room-tour"))showTour(room,scene,write);}
     }
   }
   async function enter(restore=false) {
@@ -205,7 +207,7 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
       }
       if(afterSeal)await ending.afterSeal();
     });
-    if(active())focus(room.phone?'hangup':room.panel?'close':!room.reportRead?'report':'back');
+    if(active()&&!scene.querySelector('.room-tour'))focus(room.phone?'hangup':room.panel?'close':!room.reportRead?'report':'back');
   }
   async function leave() {
     await run(async()=>{
@@ -322,6 +324,7 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
   }
   function back() {
     if(room.phone)return call(null);
+    if(room.view==='board'&&!room.panel&&room.puzzle.study.boardFrom==='reader')return move('reader',{study:{...room.puzzle.study,boardFrom:'room'}});
     if(final.back())return;
     if(['hypothesis','content-report'].includes(room.panel))return closeHypothesis();
     if(room.panel)return panel(room.panel==='request-copy'?'notebook':null);
@@ -388,12 +391,14 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
   const dials=cabinetDials({scene,room,stage,clock,sound,reduced,run,ready:()=>active()&&!settings.open&&!isBusy(),render,write,log:e=>logOnce(room,e),fade,focus});
   function action(id) {
     if(!active()||settings.open||isBusy())return;
+    if(id==='back'||id==='case-close')return back();
     if(room.phone) {
       if(id==='hangup')return call(null);
       if(id==='hint'){const h=hint();if(h.next){room.hints[h.key]=(room.hints[h.key]||1)+1;write();render();focus(hint().next?'hint':'hangup');}}
       if(id==='hud')focus('hangup');
       return;
     }
+    if(id==='reader-board'&&room.view==='reader'&&!room.panel)return move('board',{study:{...room.puzzle.study,boardFrom:'reader'}});
     if(id==='hud'||id==='physical')return call(id);
     if(['result','timeline-result','theme-result'].includes(room.panel)&&id==='report-next')return reader.turn();
     if(final.handle(id)||content.handle(id)||reader.handle(id))return;
@@ -413,7 +418,7 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
       }
       return;
     }
-    if(id==='back'||id==='case-close')return back();
+
     if(room.reportRead&&(board.handle(id)||folders.handle(id)||study.handle(id)))return;
     if(id.startsWith('slot-')){const tool=id.slice(5);if(room.held.includes(tool)||tool==='stencil'&&room.puzzle.stencil==='slot')select(selected===tool?null:tool);return;}
     if(id==='sheet-target'&&selected==='stencil')return mountPaper(true);

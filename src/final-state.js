@@ -118,7 +118,7 @@ export function restoreFinal(raw,eligible,board){
   const verified=checked(f,board);
   f.complete=raw.complete===true&&conditions.every(k=>verified[k]===true);
   if(!f.complete&&[0,1,2].includes(raw.target))f.target=raw.target;
-  if(f.complete&&raw.second&&typeof raw.second==='object')f.second=restoreSecond(raw.second,board);
+  if(f.complete)f.second=raw.second&&typeof raw.second==='object'?restoreSecond(raw.second,board):newSecond();
   if(f.second?.firstClosed){
     const {phase,caller}=raw.report||{};
     // An interrupted opening settles on the spread. A committed seal completes silently.

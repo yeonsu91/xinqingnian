@@ -119,3 +119,6 @@
 .r2 .r2-x.theme-result {left:1540px;top:123px}
 .c3-result h1 {margin-bottom:29px}
 .c3-card-rest {height:92px;margin:0 8px;background:linear-gradient(97deg,#3c25171c,#1f100c38);box-shadow:inset 0 1px 1px #3320153d}
+.c3-card-rest {display:grid;align-content:center;padding-inline:18px;color:#ead9b7;font:21px var(--room-ko)}
+.c3-card-rest small {display:block;font-size:16px}
+.c3-deck {top:275px;gap:5px}.r2 .c3-deck .c3-card,.c3-deck .c3-card-rest {min-height:0;height:85px;box-sizing:border-box}

@@ -32,7 +32,7 @@ export function restoreStudy(raw,unlocked) {
     bookFrom:['desk','room'].includes(raw?.bookFrom)?raw.bookFrom:
       ['worktable','document'].includes(s?.bookFrom)?s.bookFrom:'worktable',
     boardCueShown:s?.boardCueShown===true,
-    boardFrom:['worktable','reading'].includes(s?.boardFrom)?s.boardFrom:'room'};
+    boardFrom:['worktable','reading','reader'].includes(s?.boardFrom)?s.boardFrom:'room'};
 }
 export const pageId=s=>s.doc==='M-05'?'M-05-p'+s.page:s.doc;
 export function cardsFor(s) {

@@ -50,7 +50,7 @@ export function degreeGraph(b,data,ui={},mini=false){
   }).join('')+'</g>':'';
   const [wx,wy]=centers['W-05'];
   const historyTab=!mini&&data.cross?.second?.sorted?
-    '<foreignObject x="'+(wx-58)+'" y="'+(wy+19)+'" width="48" height="50"><button xmlns="http://www.w3.org/1999/xhtml" class="graph-preface" data-r2="preface-node" aria-label="한 청년의 꿈 역자 서문 2 열람"><i aria-hidden="true"></i></button></foreignObject>':'';
+    '<foreignObject x="'+(wx-60)+'" y="'+(wy+19)+'" width="122" height="73"><button xmlns="http://www.w3.org/1999/xhtml" class="graph-preface" data-r2="preface-node" aria-label="한 청년의 꿈 역자 서문 2 열람"><span>역자 서문</span></button></foreignObject>':'';
   const [x,y,k]=mini?[0,0,1]:ui.camera||data.cross?.camera||(timeline?data.reader.timelineCamera:b.analysisCamera);
   return '<g class="a5-map" transform="translate('+x+' '+y+') scale('+k+')">'+ (layered?volumeAreas(mini):'')+edges+(layered?'':publicationInk(data.reader,centers,mini))+themeInk(data.content,centers,layered,mini,!!data.cross)+nodes+papers+historyTab+'</g>';
 }
