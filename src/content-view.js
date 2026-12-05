@@ -104,7 +104,7 @@ export function contentSurface(room,data,ui){
     return close+'<div class="c3-envelope '+(open?'opened':'')+'">'+img(envelope+(open?'inside':'cover')+'.png')+
       (open?btn('c3-read','개봉한 내용 검토 자료 펼치기','내용 검토 자료','c3-packet-title'):
         '<span class="c3-packet-title">내용 검토 자료</span>'+btn('c3-seam','윗접힘 절개','<i></i>','c3-seam'))+'</div>'+
-      '<p class="c3-instruction">'+(open?'봉투에서 자료를 꺼내 책상에 펼치십시오.':'페이퍼 나이프를 고르고 윗접힘을 왼쪽에서 오른쪽으로 가르십시오.')+'</p>';
+      '<p class="c3-instruction">'+(open?'봉투에서 자료를 꺼내 책상에 펼치십시오.':'네 번째 칸의 페이퍼 나이프를 고른 뒤 봉투 윗부분을 누르거나 그으십시오.')+'</p>';
   }
   if(room.view==='reading')return reading(room,data,ui)+close;
   return '';

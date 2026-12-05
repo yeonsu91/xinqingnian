@@ -116,6 +116,22 @@ function call(room,hint) {
     <h2>수사관</h2><p aria-live="polite">${hint.text}</p><div>${hint.next?`<button data-r2="hint">${hint.next}</button>`:''}
     <button data-r2="hangup">통화 종료</button></div></div></section>`;
 }
+function roomGuide(room){
+  if(room.view!=='room'||room.panel||room.phone)return '';
+  const c=room.puzzle;
+  let text;
+  if(c.final.report?.epilogue?.phase==='done')text='오른쪽 벽의 보드와 책상 위의 승인 보고서를 다시 열 수 있습니다.';
+  else if(!room.reportRead)text='책상 위의 연구보고서를 눌러 첫 조사를 시작하십시오.';
+  else if(c.final.started)text='오른쪽 벽의 수사 보드에서 교차 조사를 이어가십시오.';
+  else if(c.content.started)text=c.content.key==='pocket'?'책상 위 보고서의 포켓을 살펴보십시오.':!c.content.unsealed?'왼쪽 책장의 아래 보관함을 살펴보십시오.':c.content.register==='returned'?'오른쪽 벽의 수사 보드를 누르십시오.':'가운데 책상에서 내용 검토 자료를 펼치십시오.';
+  else if(c.reader.started)text=c.reader.batch==='filed'?'오른쪽 벽의 수사 보드를 누르십시오.':'책상 위 기록 판독기를 누르십시오.';
+  else if(!c.request)text='가운데 책상을 눌러 열람 신청서를 펼치십시오.';
+  else if(c.board.reported)text='오른쪽 수사 보드에서 1차 조사보고서를 펼치십시오.';
+  else if(Object.values(c.board.edges).filter(value=>value==='fixed').length===6&&c.board.attached.length<4)text='가운데 책상의 조사 책상에서 기록철과 봉투를 펼치십시오.';
+  else if(c.unlocked)text=c.study.identified.length>=6?'오른쪽 벽의 수사 보드에서 조사 기록을 확인하십시오.':'왼쪽 책장의 열린 보관함에서 작품을 고르십시오.';
+  else text=c.aligned?'왼쪽 책장의 숫자 자물쇠를 살펴보십시오.':c.rows.length?'가운데 책상의 중앙 서랍을 살펴보십시오.':'왼쪽 책장에서 게재 색인을 펼치십시오.';
+  return '<p class="a3-guide">'+text+'</p>';
+}
 export function markup(room,resources,hint,travel,ui) {
   const pane=room.panel,ph=room.phone;
   const b=room.puzzle.board;
@@ -129,7 +145,7 @@ export function markup(room,resources,hint,travel,ui) {
   return `<section class="r2" aria-label="${names[room.view]}" data-view="${room.view}">
     <div class="r2-artplane"><img class="r2-world" draggable="false" src="${backdrop(room.view,room.puzzle)}" alt="${names[room.view]}">
     ${wall}${cabinetFace(room.view,room.puzzle.content)}${objects(room,resources,travel)}${caseLayers(room,resources.case,travel)}${room.puzzle.reader.started?power(room.view):''}${ph?phoneLayers(room.view,resources):''}</div>
-    <div class="r2-space" ${pane||ph?'inert':''}>${targets(room,resources)}${caseControls(room,resources.case)}${studyControls(room,resources.study,ui,travel)}${readerFace(room,resources)}${contentSurface(room,resources.study,ui)}
+    <div class="r2-space" ${pane||ph?'inert':''}>${roomGuide(room)}${targets(room,resources)}${caseControls(room,resources.case)}${studyControls(room,resources.study,ui,travel)}${readerFace(room,resources)}${contentSurface(room,resources.study,ui)}
     ${room.view==='room'&&!room.reportRead?'<i class="r2-glimmer"></i>':''}</div>
     <div ${pane||ph?'inert':''}>${slots(room,resources,ui)}</div>
     ${pane?`<section class="r2-modal ${reportNames[pane]?'research-modal':''}" aria-label="${reportNames[pane]|| (pane==='historical-leaf'?'역자 서문 2':pane==='final-intro'?'FINAL CASE 보이지 않는 연결':pane==='final-detail'?'교차 조사 상세 기록':pane==='final-feedback'?'교차 조사 판정 기록':pane==='theme-result'?'3차 조사보고서':pane==='content-report'?'CASE 03 지면 너머의 세계':pane==='timeline-result'?'2차 조사보고서':pane==='hypothesis'?'CASE 02 시간의 흔적':pane==='reader-index'?'게재 색인':pane==='result'?'1차 조사보고서':['work-detail','work-original'].includes(pane)?'작품 상세 기록':pane==='report'?'미완성 연구보고서':pane==='request-copy'?'열람 신청서':'조사 노트')}" role="dialog" ${ph?'inert':''}>

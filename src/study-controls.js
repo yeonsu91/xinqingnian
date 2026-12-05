@@ -105,14 +105,20 @@ export function studyController({room,scene,stage,resources,decode,move,render,w
     if(id==='study-close'){back();return true;}
     if(id==='put-record'&&view==='worktable'){go(view,{doc:null,mark:null},'record-'+s.doc);return true;}
     if(id==='inspect'&&view==='worktable'&&s.doc){go('document',{},'study-close');return true;}
+    if(id==='inspect-page'&&view==='document'){
+      const signs=resources().study.docs[pageId(s)].signs;
+      if(!signs.length)return handle('turn-leaf');
+      const mark=signs.find(m=>!s.identified.includes(m.person))||signs[0];
+      return handle('mark-'+mark.person);
+    }
     if(id==='turn-leaf'&&view==='document'&&s.doc==='M-05'){
       sound.effect('paper');go(view,{page:s.page===1?2:1,mark:null},id);return true;
     }
     if(id.startsWith('mark-')&&['document','comparison'].includes(view)){
       const pid=id.slice(5),d=resources().study.docs[pageId(s)];
       if(!d.signs.some(m=>m.person===pid))return true;
-      if(pid==='TR-05'&&!s.captured.includes(pid)){
-        s.trace=true;write();
+      if(pid==='TR-05'&&!ui.lens&&!s.captured.includes(pid)){
+        s.trace=true;write();render();
         notice(room.held.includes('magnifier')?'흐린 흔적이 있습니다. 확대경으로 살펴보십시오.':'흐린 흔적이 있습니다. 책상에서 확대경을 찾아보십시오.');
       }else capture(pid);
       return true;
@@ -131,9 +137,8 @@ export function studyController({room,scene,stage,resources,decode,move,render,w
   }
   function lensClick(e){
     if(!lens||!ready()||e.target.closest('.r2-nav,.r2-slots,[data-r2="study-close"],[data-r2="turn-leaf"]'))return false;
-    const id=lens.canClaim(...lens.coords(e));
-    if(id&&(id!=='TR-05'||state().trace))capture(id);
-    else if(e.target.closest('[data-r2="mark-TR-05"]')&&!state().trace){state().trace=true;write();notice('흐린 흔적을 찾았습니다. 렌즈 안의 획을 눌러 보십시오.');}
+    const target=e.target.closest('[data-r2]');
+    if(target?.closest('.a3-document'))handle(target.dataset.r2);
     return true;
   }
   scene.addEventListener('pointermove',e=>{
@@ -144,7 +149,7 @@ export function studyController({room,scene,stage,resources,decode,move,render,w
     const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
     const [x,y]=lens.at();
     if(delta){e.preventDefault();const n=e.shiftKey?1:12;lens.draw(Math.max(0,Math.min(1920,x+n*delta[0])),Math.max(0,Math.min(1080,y+n*delta[1])));}
-    if(e.key==='Enter'&&e.target.dataset.r2==='slot-magnifier'){e.preventDefault();const id=lens.canClaim(x,y);if(id&&(id!=='TR-05'||state().trace))capture(id);}
+    if(e.key==='Enter'&&e.target.dataset.r2==='slot-magnifier'){e.preventDefault();handle('inspect-page');}
   });
   return {ui,reset,back,handle,equip,lensClick};
 }

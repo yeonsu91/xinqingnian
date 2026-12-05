@@ -8,13 +8,13 @@ import {keyImage} from './content-view.js';
 
 export function contentControls({room,scene,ui,selected,select,move,panel,render,write,run,clock,reduced,sound,focus,say,ready,inventory,preview}){
   const c=room.puzzle.content,find=id=>scene.querySelector('[data-r2="'+id+'"]');
-  let gesture=null,cutStart=false;
+  let gesture=null;
   function note(text){
     const el=scene.querySelector('.c3-instruction');if(el)el.textContent=text;
     say(text);
   }
   function reset(){
-    cancel();cutStart=false;ui.pencil=false;ui.theme=null;
+    cancel();ui.pencil=false;ui.theme=null;
   }
   function changed(id,sfx='paper'){
     sound.effect(sfx);write();render();focus(id);
@@ -53,7 +53,7 @@ export function contentControls({room,scene,ui,selected,select,move,panel,render
   }
   function cut(){
     if(c.unsealed||!room.held.includes('paper-knife')||selected()!=='paper-knife')return;
-    cutStart=false;select(null);c.unsealed=true;changed('c3-read','paper');
+    select(null);c.unsealed=true;changed('c3-read','paper');
   }
   function pickWork(id){
     if(!Object.hasOwn(works,id)||room.view!=='reading')return;
@@ -173,7 +173,6 @@ export function contentControls({room,scene,ui,selected,select,move,panel,render
     if(id==='c3-read'&&room.view==='packet'&&c.unsealed){c.caller='packet';reset();move('reading');return true;}
     if(id==='c3-seam'&&room.view==='packet'){
       if(selected()!=='paper-knife')note('책상의 페이퍼 나이프를 네 번째 칸에서 고르십시오.');
-      else if(!cutStart){cutStart=true;find(id).classList.add('started');note('접힘선의 오른쪽 끝을 누르십시오.');}
       else cut();
       return true;
     }
@@ -204,7 +203,7 @@ export function contentControls({room,scene,ui,selected,select,move,panel,render
     if(g.el.hasPointerCapture(g.pointer))g.el.releasePointerCapture(g.pointer);
   }
   function clearTool(){
-    if(!ui.pencil&&!ui.theme&&!cutStart&&!gesture)return false;
+    if(!ui.pencil&&!ui.theme&&!gesture)return false;
     reset();render();return true;
   }
   scene.addEventListener('pointerdown',e=>{
@@ -262,10 +261,8 @@ export function contentControls({room,scene,ui,selected,select,move,panel,render
     if(g.mode==='card'&&hit?.startsWith('c3-place-'))place(Number(hit.slice(9)),g.id.slice(8));
     if(g.mode==='turn'&&g.progress>=82)openDoor();
     if(g.mode==='cut'){
-      const start=(g.x-g.box.x)/g.box.width,end=(e.clientX-g.box.x)/g.box.width;
-      if(hit===g.id&&end>=.88&&(cutStart||start<=.12&&end-start>=.75))cut();
-      else if(!g.moved&&start<=.12&&!cutStart)handle('c3-seam');
-      else if(g.moved){cutStart=false;g.el.classList.remove('started');}
+      const dx=Math.abs(e.clientX-g.x);
+      if(!g.moved||hit===g.id||dx>=g.box.width*.12)cut();
     }
   });
   for(const evt of ['pointercancel','lostpointercapture'])scene.addEventListener(evt,e=>{if(gesture?.pointer===e.pointerId)cancel();});
