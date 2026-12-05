@@ -1,0 +1,3 @@
+@font-face{font-family:CaseKoComplete;font-display:block;src:url('case01-k.woff2') format('woff2')}
+@font-face{font-family:CaseHanComplete;font-display:block;src:url('case01-tc.woff2') format('woff2')}
+.notebook,.phonepanel,.tab,.phonepanel h2,.phonepanel p,.controls a,.sectiontitle,.sectiontitle small,.note,.turn{font-family:archiveKO,CaseKoComplete,archiveTC,CaseHanComplete,serif}.name{font-family:archiveKO,CaseKoComplete,archiveTC,CaseHanComplete,serif}.name[lang=zh-Hant]{font-family:archiveTC,CaseHanComplete,archiveKO,CaseKoComplete,serif}.ref{font-family:elite,archiveKO,CaseKoComplete,archiveTC,CaseHanComplete,serif}.x{font-family:archiveKO,CaseKoComplete,serif}

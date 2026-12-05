@@ -1,0 +1,9 @@
+.ep-screen,.ep-screen video,.ep-still {position:absolute;inset:0;width:100%;height:100%;background:#111213;object-fit:contain}
+.ep-screen video,.ep-still {pointer-events:none}
+.ep-action {position:absolute;left:50%;bottom:13.2%;translate:-50% 0;padding:.53em .16em;background:transparent;border:none;border-bottom:1px solid #bdab8e;color:#ede6d9;font:2.55cqh/1.5 MaruBuri,var(--paper);white-space:nowrap;text-shadow:0 1px 4px #151311}
+.ep-action:hover,.ep-action:focus-visible {color:#ffedc9;border-color:#ffdfaf}
+.ep-action:focus-visible {outline:1px solid #b5a385;outline-offset:.23em}
+.ep-return {animation:ep-return-in .45s both}
+@keyframes ep-return-in {from{opacity:0}to{opacity:1}}
+[data-reduced=true] .ep-return {animation:none}
+.editorial-light {background:linear-gradient(90deg,transparent 48.8%,#eac08762 49.6%,#f6cf91bd 50%,#d9aa6155 50.4%,transparent 51.2%),linear-gradient(0deg,#d59f5252,transparent 8%);box-shadow:inset 0 0 .45cqw #ba8a4c79;mix-blend-mode:screen}

@@ -1,0 +1,284 @@
+{
+  "edge": "TRANSLATES:TR-04:W-03",
+  "mode": "CASE 01 DEGREE",
+  "units": "1920×1080 SVG user units",
+  "core": "#A4382D",
+  "reflection": "#F5A288",
+  "opacity": 0.88,
+  "widthDelta": 0.5,
+  "normal": [
+    1.48,
+    1.98
+  ],
+  "highlighted": [
+    1.85,
+    2.35
+  ],
+  "transition": "이전 콘티에서 종이→원 전환이 진행된 비율만큼 반사선 증가분을 보간한다.",
+  "affectedStates": {
+    "transition-040": {
+      "phase": 0.5,
+      "old": 1.48,
+      "new": 1.73,
+      "paths": 2
+    },
+    "transition-080": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "transition-120": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "transition-160": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "transition-180": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "transition-200": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "transition-220": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "transition-240": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "transition-350": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "transition-375": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "transition-400": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "transition-500": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "transition-520": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "transition-540": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "degree": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "focus": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "focus-hover": {
+      "phase": 1.0,
+      "old": 1.85,
+      "new": 2.35,
+      "paths": 1
+    },
+    "focus-return": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-01": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-02": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-03": {
+      "phase": 1.0,
+      "old": 1.85,
+      "new": 2.35,
+      "paths": 1
+    },
+    "hover-W-04": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-05": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-06": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-07": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-08": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-09": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-10": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-11": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-12": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-13": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-14": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-15": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-16": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-W-17": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "hover-out": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "zoom": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "pan": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "fit": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "detail": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "report": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "return": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "replay": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    },
+    "desk-degree": {
+      "phase": 1.0,
+      "old": 1.48,
+      "new": 1.98,
+      "paths": 1
+    }
+  }
+}

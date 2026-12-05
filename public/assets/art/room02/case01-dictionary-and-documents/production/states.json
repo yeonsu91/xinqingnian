@@ -1,0 +1,235 @@
+{
+  "directory": {
+    "label": "번역가 사전",
+    "returnTo": "caller",
+    "order": [
+      "REF-05",
+      "REF-07",
+      "TR-04",
+      "REF-06",
+      "TR-05",
+      "REF-04",
+      "TR-03",
+      "REF-02",
+      "TR-01",
+      "REF-03",
+      "TR-06",
+      "REF-08",
+      "TR-07",
+      "REF-01",
+      "TR-02"
+    ]
+  },
+  "desk-all": {
+    "label": "조사 책상 · 다섯 자료",
+    "selected": null
+  },
+  "M-01": {
+    "label": "노농협동조합",
+    "returnTo": "desk",
+    "page": 1
+  },
+  "desk-M-01": {
+    "label": "노농협동조합 · 책상",
+    "selected": "M-01"
+  },
+  "M-02": {
+    "label": "성냥팔이 소녀",
+    "returnTo": "desk",
+    "page": 1
+  },
+  "desk-M-02": {
+    "label": "성냥팔이 소녀 · 책상",
+    "selected": "M-02"
+  },
+  "M-03": {
+    "label": "인형의 집",
+    "returnTo": "desk",
+    "page": 1
+  },
+  "desk-M-03": {
+    "label": "인형의 집 · 책상",
+    "selected": "M-03"
+  },
+  "M-04": {
+    "label": "영이론",
+    "returnTo": "desk",
+    "page": 1
+  },
+  "desk-M-04": {
+    "label": "영이론 · 책상",
+    "selected": "M-04"
+  },
+  "M-05-p1": {
+    "label": "한 청년의 꿈 · 1쪽",
+    "returnTo": "desk",
+    "page": 1
+  },
+  "desk-M-05-p1": {
+    "label": "한 청년의 꿈 · 책상",
+    "selected": "M-05"
+  },
+  "M-05-p2": {
+    "label": "한 청년의 꿈 · 2쪽",
+    "returnTo": "desk",
+    "page": 2
+  },
+  "M-04-outside": {
+    "label": "영이론 · 렌즈 밖",
+    "claimed": false,
+    "activeTool": "magnifier"
+  },
+  "M-04-partial": {
+    "label": "영이론 · 부분 교차",
+    "claimed": false,
+    "activeTool": "magnifier"
+  },
+  "M-04-center": {
+    "label": "영이론 · 전체 확대",
+    "claimed": false,
+    "activeTool": "magnifier"
+  },
+  "compare": {
+    "label": "인형의 집 · 사전 대조",
+    "acquired": [
+      "TR-04"
+    ],
+    "identified": [],
+    "manualCandidate": null,
+    "overlay": null,
+    "registeredWorks": [],
+    "registeredPeople": [],
+    "edges": []
+  },
+  "manual-choice": {
+    "label": "인형의 집 · 사전 인물 선택",
+    "acquired": [
+      "TR-04"
+    ],
+    "identified": [],
+    "manualCandidate": "REF-07",
+    "overlay": null,
+    "registeredWorks": [],
+    "registeredPeople": [],
+    "edges": []
+  },
+  "overlay-unlike": {
+    "label": "인형의 집 · 서로 다른 사인 겹쳐보기",
+    "acquired": [
+      "TR-04"
+    ],
+    "identified": [],
+    "manualCandidate": "REF-07",
+    "overlay": [
+      "TR-04",
+      "REF-07"
+    ],
+    "registeredWorks": [],
+    "registeredPeople": [],
+    "edges": []
+  },
+  "overlay-alike": {
+    "label": "인형의 집 · 같은 사인 겹쳐보기",
+    "acquired": [
+      "TR-04"
+    ],
+    "identified": [],
+    "manualCandidate": "TR-04",
+    "overlay": [
+      "TR-04",
+      "TR-04"
+    ],
+    "registeredWorks": [],
+    "registeredPeople": [],
+    "edges": []
+  },
+  "one-identified": {
+    "label": "인형의 집 · 제1·2막 식별",
+    "acquired": [
+      "TR-04"
+    ],
+    "identified": [
+      "TR-04"
+    ],
+    "manualCandidate": null,
+    "overlay": null,
+    "registeredWorks": [
+      "W-03"
+    ],
+    "registeredPeople": [
+      "TR-04"
+    ],
+    "edges": []
+  },
+  "third-first": {
+    "label": "인형의 집 · 제3막 먼저 식별",
+    "acquired": [
+      "TR-03"
+    ],
+    "identified": [
+      "TR-03"
+    ],
+    "manualCandidate": null,
+    "overlay": null,
+    "registeredWorks": [
+      "W-03"
+    ],
+    "registeredPeople": [
+      "TR-03"
+    ],
+    "edges": []
+  },
+  "both-identified": {
+    "label": "인형의 집 · 두 사인 식별",
+    "acquired": [
+      "TR-03",
+      "TR-04"
+    ],
+    "identified": [
+      "TR-04",
+      "TR-03"
+    ],
+    "manualCandidate": null,
+    "overlay": null,
+    "registeredWorks": [
+      "W-03"
+    ],
+    "registeredPeople": [
+      "TR-04",
+      "TR-03"
+    ],
+    "edges": []
+  },
+  "compare-M-01": {
+    "label": "노농협동조합 · 사전 대조",
+    "acquired": [
+      "TR-01"
+    ],
+    "identified": [],
+    "edges": []
+  },
+  "compare-M-02": {
+    "label": "성냥팔이 소녀 · 사전 대조",
+    "acquired": [
+      "TR-02"
+    ],
+    "identified": [],
+    "edges": []
+  },
+  "compare-M-04": {
+    "label": "영이론 · 사전 대조",
+    "acquired": [
+      "TR-05"
+    ],
+    "identified": [],
+    "edges": []
+  },
+  "compare-M-05-p2": {
+    "label": "한 청년의 꿈 · 사전 대조",
+    "acquired": [
+      "TR-06"
+    ],
+    "identified": [],
+    "edges": []
+  }
+}

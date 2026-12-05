@@ -1,0 +1,419 @@
+{
+  "coordinateSystem": {
+    "art": [
+      2560,
+      1440
+    ],
+    "stage": [
+      1920,
+      1080
+    ],
+    "scaleArtToStage": 0.75,
+    "origin": "top-left",
+    "rect": "x,y,width,height",
+    "alpha": "straight sRGB RGBA PNG"
+  },
+  "views": {
+    "desk": {
+      "source": "public/assets/art/investigation-desk.png",
+      "sha256": "652f8ab3770f76f1855233035149973a05e63b334fc6b4c4a3c66b68b969797c",
+      "layers": {
+        "clean-patch": {
+          "file": "desk/clean-patch.png",
+          "artRect": [
+            0,
+            588,
+            644,
+            513
+          ],
+          "stageRect": [
+            0.0,
+            441.0,
+            483.0,
+            384.75
+          ]
+        },
+        "dictionary-shadow": {
+          "file": "desk/dictionary-shadow.png",
+          "artRect": [
+            0,
+            605,
+            389,
+            518
+          ],
+          "stageRect": [
+            0.0,
+            453.75,
+            291.75,
+            388.5
+          ]
+        },
+        "magnifier-shadow": {
+          "file": "desk/magnifier-shadow.png",
+          "artRect": [
+            307,
+            680,
+            206,
+            395
+          ],
+          "stageRect": [
+            230.25,
+            510.0,
+            154.5,
+            296.25
+          ]
+        },
+        "paper-knife-shadow": {
+          "file": "desk/paper-knife-shadow.png",
+          "artRect": [
+            475,
+            695,
+            159,
+            305
+          ],
+          "stageRect": [
+            356.25,
+            521.25,
+            119.25,
+            228.75
+          ]
+        },
+        "dictionary": {
+          "file": "desk/dictionary.png",
+          "artRect": [
+            34,
+            626,
+            328,
+            421
+          ],
+          "stageRect": [
+            25.5,
+            469.5,
+            246.0,
+            315.75
+          ],
+          "hitMask": "desk/dictionary-hit.png",
+          "hitThreshold": 128,
+          "input": "click:open-directory",
+          "slot": null,
+          "pathOriginArt": [
+            0,
+            550
+          ],
+          "silhouettePath": "M 143 81 C 151 80 157 82 169 81 Q 174 82 179 80 L 338 80 Q 351 80 351 94 L 348 121 Q 346 143 353 155 Q 359 156 357 163 L 304 480 Q 303 492 294 493 L 66 493 Q 52 493 46 481 C 38 466 36 438 42 427 L 48 417 L 120 102 Q 124 84 137 82 Z",
+          "draftClickPointStage": [
+            148.5,
+            624.0
+          ],
+          "hitCoordinates": "PNG origin at artRect; locally alpha-independent grayscale >=128",
+          "dragStart": null
+        },
+        "magnifier": {
+          "file": "desk/magnifier.png",
+          "artRect": [
+            350,
+            689,
+            153,
+            349
+          ],
+          "stageRect": [
+            262.5,
+            516.75,
+            114.75,
+            261.75
+          ],
+          "hitMask": "desk/magnifier-hit.png",
+          "hitThreshold": 128,
+          "input": "click:collect; slot drag or select then click on eligible target",
+          "slot": 3,
+          "pathOriginArt": [
+            0,
+            550
+          ],
+          "silhouettePath": "M 429 143 C 466 143 496 164 498 193 C 500 208 499 223 492 237 C 484 253 467 266 449 272 L 449 281 Q 454 289 452 297 L 479 448 Q 483 453 481 458 C 484 471 481 480 472 483 C 464 486 456 482 453 474 L 451 462 Q 450 457 453 451 L 428 299 Q 425 293 426 286 L 424 275 C 389 274 362 256 357 227 Q 353 216 356 194 C 358 164 392 144 429 143 Z",
+          "glassPath": "M 427 154 C 462 153 488 171 491 194 C 494 220 467 247 432 250 C 397 253 367 236 363 209 C 359 184 387 157 427 154 Z",
+          "lensCenterStage": [
+            321.0,
+            563.25
+          ],
+          "draftClickPointStage": [
+            320.25,
+            563.25
+          ],
+          "hitCoordinates": "PNG origin at artRect; locally alpha-independent grayscale >=128",
+          "apertureMask": "desk/magnifier-aperture.png",
+          "activeReferencePointLocalArt": [
+            77,
+            62
+          ]
+        },
+        "paper-knife": {
+          "file": "desk/paper-knife.png",
+          "artRect": [
+            488,
+            697,
+            133,
+            278
+          ],
+          "stageRect": [
+            366.0,
+            522.75,
+            99.75,
+            208.5
+          ],
+          "hitMask": "desk/paper-knife-hit.png",
+          "hitThreshold": 128,
+          "input": "click:collect; slot drag or select then click on eligible target",
+          "slot": 4,
+          "pathOriginArt": [
+            0,
+            550
+          ],
+          "silhouettePath": "M 605 153 C 614 147 617 157 616 168 C 615 181 610 193 605 208 L 533 402 Q 527 419 514 420 C 500 421 490 410 493 397 L 539 277 L 579 182 Q 590 161 605 153 Z",
+          "tipStage": [
+            457.5,
+            528.0
+          ],
+          "draftClickPointStage": [
+            414.75,
+            631.5
+          ],
+          "hitCoordinates": "PNG origin at artRect; locally alpha-independent grayscale >=128",
+          "activeReferencePointLocalArt": [
+            122.0,
+            7.0
+          ]
+        }
+      },
+      "lensAlphaStats": {
+        "min": 31.0,
+        "median": 67.0,
+        "max": 199.0
+      }
+    },
+    "room": {
+      "source": "public/assets/art/investigation-room.png",
+      "sha256": "4c05caa098720df3f2f5423d4158c87ecfc92ab50cdc777bfeaa5db7be3550df",
+      "layers": {
+        "clean-patch": {
+          "file": "room/clean-patch.png",
+          "artRect": [
+            111,
+            923,
+            749,
+            284
+          ],
+          "stageRect": [
+            83.25,
+            692.25,
+            561.75,
+            213.0
+          ]
+        },
+        "dictionary-shadow": {
+          "file": "room/dictionary-shadow.png",
+          "artRect": [
+            101,
+            936,
+            422,
+            284
+          ],
+          "stageRect": [
+            75.75,
+            702.0,
+            316.5,
+            213.0
+          ]
+        },
+        "magnifier-shadow": {
+          "file": "room/magnifier-shadow.png",
+          "artRect": [
+            466,
+            970,
+            194,
+            212
+          ],
+          "stageRect": [
+            349.5,
+            727.5,
+            145.5,
+            159.0
+          ]
+        },
+        "paper-knife-shadow": {
+          "file": "room/paper-knife-shadow.png",
+          "artRect": [
+            657,
+            1015,
+            185,
+            129
+          ],
+          "stageRect": [
+            492.75,
+            761.25,
+            138.75,
+            96.75
+          ]
+        },
+        "dictionary": {
+          "file": "room/dictionary.png",
+          "artRect": [
+            146,
+            950,
+            355,
+            215
+          ],
+          "stageRect": [
+            109.5,
+            712.5,
+            266.25,
+            161.25
+          ],
+          "hitMask": "room/dictionary-hit.png",
+          "hitThreshold": 128,
+          "input": "click:open-directory",
+          "slot": null,
+          "pathOriginArt": [
+            90,
+            870
+          ],
+          "silhouettePath": "M 198 87 Q 202 84 212 85 L 236 86 Q 242 86 246 87 L 393 91 Q 404 91 405 97 L 399 106 L 397 133 L 399 136 L 399 142 Q 407 140 407 148 L 331 278 Q 326 288 319 290 L 83 291 Q 72 291 68 284 C 60 274 58 242 64 229 Q 67 223 75 221 L 187 99 Q 194 90 198 87 Z",
+          "draftClickPointStage": [
+            240.75,
+            788.25
+          ],
+          "hitCoordinates": "PNG origin at artRect; locally alpha-independent grayscale >=128",
+          "dragStart": null
+        },
+        "magnifier": {
+          "file": "room/magnifier.png",
+          "artRect": [
+            506,
+            977,
+            146,
+            176
+          ],
+          "stageRect": [
+            379.5,
+            732.75,
+            109.5,
+            132.0
+          ],
+          "hitMask": "room/magnifier-hit.png",
+          "hitThreshold": 128,
+          "input": "click:collect; slot drag or select then click on eligible target",
+          "slot": 3,
+          "pathOriginArt": [
+            90,
+            870
+          ],
+          "silhouettePath": "M 482 112 C 515 111 541 122 545 141 Q 546 148 544 165 C 542 178 531 188 513 195 Q 516 198 515 201 L 550 250 Q 555 251 556 257 Q 561 270 552 276 Q 541 282 536 274 Q 532 270 533 264 L 501 207 Q 496 204 496 199 C 462 205 435 197 426 187 Q 420 180 421 161 L 421 148 C 419 129 445 114 482 112 Z",
+          "glassPath": "M 483 122 C 510 120 537 130 539 144 C 541 159 515 174 488 175 C 460 178 430 168 428 154 C 425 139 449 125 483 122 Z",
+          "lensCenterStage": [
+            429.75,
+            763.5
+          ],
+          "draftClickPointStage": [
+            429.75,
+            763.5
+          ],
+          "hitCoordinates": "PNG origin at artRect; locally alpha-independent grayscale >=128",
+          "apertureMask": "room/magnifier-aperture.png",
+          "activeReferencePointLocalArt": [
+            67,
+            41
+          ]
+        },
+        "paper-knife": {
+          "file": "room/paper-knife.png",
+          "artRect": [
+            663,
+            1018,
+            172,
+            109
+          ],
+          "stageRect": [
+            497.25,
+            763.5,
+            129.0,
+            81.75
+          ],
+          "hitMask": "room/paper-knife-hit.png",
+          "hitThreshold": 128,
+          "input": "click:collect; slot drag or select then click on eligible target",
+          "slot": 4,
+          "pathOriginArt": [
+            90,
+            870
+          ],
+          "silhouettePath": "M 739 152 Q 742 152 739 156 Q 715 176 683 196 L 612 245 Q 602 253 588 253 C 579 253 575 246 579 239 Q 580 235 591 229 L 658 190 Q 706 161 739 152 Z",
+          "tipStage": [
+            621.75,
+            767.25
+          ],
+          "draftClickPointStage": [
+            558.75,
+            804.75
+          ],
+          "hitCoordinates": "PNG origin at artRect; locally alpha-independent grayscale >=128",
+          "activeReferencePointLocalArt": [
+            166.0,
+            5.0
+          ]
+        }
+      },
+      "lensAlphaStats": {
+        "min": 30.0,
+        "median": 78.0,
+        "max": 200.0
+      }
+    }
+  },
+  "inventory": {
+    "magnifier": {
+      "slot": 3,
+      "stageRect": [
+        168,
+        992,
+        64,
+        64
+      ],
+      "icon": "inventory/magnifier.png",
+      "retina": "inventory/magnifier@2x.png",
+      "input": "drag or select then target click",
+      "lensCenterOrTipSource": "views.desk.layers.magnifier",
+      "dragStart": "entire slot 3 when occupied or click to select; lens center is the active point"
+    },
+    "paper-knife": {
+      "slot": 4,
+      "stageRect": [
+        240,
+        992,
+        64,
+        64
+      ],
+      "icon": "inventory/paper-knife.png",
+      "retina": "inventory/paper-knife@2x.png",
+      "input": "drag or select then target click",
+      "lensCenterOrTipSource": "views.desk.layers.paper-knife",
+      "dragStart": "entire slot 4 when occupied or click to select; blunt blade tip is the active point"
+    }
+  },
+  "release": "art-review-v01",
+  "renderOrder": [
+    "approved-view",
+    "clean-patch",
+    "dictionary-shadow",
+    "magnifier-shadow",
+    "paper-knife-shadow",
+    "dictionary",
+    "magnifier",
+    "paper-knife"
+  ],
+  "ownership": {
+    "dictionary": "stationary reference. Visible on the desk in all four acquisition views. No inventory or drag.",
+    "magnifier": "CASE 01 collectible. Remove world sprite AND shadow at handoff. Fixed slot 3.",
+    "paper-knife": "CASE 01 collectible. Remove world sprite AND shadow at handoff. Fixed slot 4. Returns to slot after the later envelope use."
+  },
+  "reviewStatus": "REVIEW_PENDING"
+}

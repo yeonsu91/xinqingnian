@@ -1,0 +1,98 @@
+[
+  {
+    "asset": "directory",
+    "prompt": "Create the OPEN state of precisely this closed, hand-sized early 20th-century translator dictionary from the supplied reference. A premium hand-painted, highly naturalistic historical investigation game asset, muted warm amber light from upper left. Straight overhead orthographic reading view, horizontally level book, near rectangular two-page spread side by side, each leaf portrait as in reference, total spread width to height around 1.44:1, book fills canvas with narrow equal transparent guard on all sides including spine and corners. Authentic very dark tobacco-charcoal grained case bound boards with subtle worn tooling as in the reference, small rounded corners, golden brown oxidized page edges, hint of the same original cover visibly projecting beneath paper. Open to a middle gathering, fine stacked paper edges, gently raised gutter but ample broad, flat and evenly lit readable surface on each side. Warm pale buff archival paper with faint individual fibers and gentle patina at outer margins. Entirely blank unruled leaves, no text, headings, symbols, writing, stamps, illustrations, numbering, bookmarks, other objects or furniture. Preserve paper contrast for dark ink typography that will be added later. Physically plausible volume with a visibly narrow inner gutter. Real transparent alpha for everything outside the isolated book. No visible surface or surrounding background. Show whole object, the two facing leaves unobstructed.",
+    "reference": "public/assets/art/room02/case01-desk-objects/desk/dictionary.png",
+    "filename": "art/directory.png",
+    "sha256": "d45c96d9a146d1d7a4e74e7fc96244462f4377038a6d4d2032dbe090de139bc7",
+    "size": [
+      1505,
+      1045
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "M-01",
+    "prompt": "Reference is one approved game object: reconstruct the same paper for its closer reading view. A historically plausible archive investigation game, finely hand-painted realistic warm lamplit paper with visible subtle fibers, original wear, shadows between leaves. Looking squarely DOWN at the broad face of the entire artifact with its upper edge level, minimal perspective foreshortening, whole object with a little alpha padding all around. An unprinted physical asset to receive exact type later: completely blank, no letters, numbers, marks, rulings, title, seal or illustrations. No desktop or other props, truly transparent alpha all around with no cast shadow baked onto a ground plane. The face must be luminous enough to receive dark ink. One portrait brown buff folded archival report, top leaf slightly lifted along its left binding, two or three thin layered sheets. Respect the warm darker ochre skin and rounded lower curl of THIS reference, faint small fiber flecks and subtly uneven edges. No fancy book covers.",
+    "reference": "public/assets/art/room02/case01-records-and-stencil/records/M-01.png",
+    "filename": "art/M-01.png",
+    "sha256": "b419d1b161315ecb6a18b62c0dfc32675ebd0cfaf1a865c996f9c3dbfd87b439",
+    "size": [
+      1136,
+      1385
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "M-02",
+    "prompt": "Reference is one approved game object: reconstruct the same paper for its closer reading view. A historically plausible archive investigation game, finely hand-painted realistic warm lamplit paper with visible subtle fibers, original wear, shadows between leaves. Looking squarely DOWN at the broad face of the entire artifact with its upper edge level, minimal perspective foreshortening, whole object with a little alpha padding all around. An unprinted physical asset to receive exact type later: completely blank, no letters, numbers, marks, rulings, title, seal or illustrations. No desktop or other props, truly transparent alpha all around with no cast shadow baked onto a ground plane. The face must be luminous enough to receive dark ink. One nearly square unfolded cream-tan manuscript sheet, with unmistakable horizontal fold ridge halfway down and a small worn corner, like the supplied folded paper. Preserve this crease and smooth writing areas above and below; broad enough for two small blocks of type, no extra book or materials.",
+    "reference": "public/assets/art/room02/case01-records-and-stencil/records/M-02.png",
+    "filename": "art/M-02.png",
+    "sha256": "b939cab7018e4cdccb4aca74492c4fbe4eed199c78a3288ba7965b0f6a767c13",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "M-03",
+    "prompt": "Reference is one approved game object: reconstruct the same paper for its closer reading view. A historically plausible archive investigation game, finely hand-painted realistic warm lamplit paper with visible subtle fibers, original wear, shadows between leaves. Looking squarely DOWN at the broad face of the entire artifact with its upper edge level, minimal perspective foreshortening, whole object with a little alpha padding all around. An unprinted physical asset to receive exact type later: completely blank, no letters, numbers, marks, rulings, title, seal or illustrations. No desktop or other props, truly transparent alpha all around with no cast shadow baked onto a ground plane. The face must be luminous enough to receive dark ink. One portrait theatrical script fascicle, several folded gatherings with a soft left fold and separately visible irregular leaf edges below and on the right. Show a SINGLE continuous broad writing face, with its upper section and lower section available for independent act notes. Match the golden kraft patina and layered blunt corners of the reference.",
+    "reference": "public/assets/art/room02/case01-records-and-stencil/records/M-03.png",
+    "filename": "art/M-03.png",
+    "sha256": "19b1091fbbffc0b2483638c584e64fbf092a7418c609c341799a0a1ae1b9f6de",
+    "size": [
+      1091,
+      1441
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "M-04",
+    "prompt": "Reference is one approved game object: reconstruct the same paper for its closer reading view. A historically plausible archive investigation game, finely hand-painted realistic warm lamplit paper with visible subtle fibers, original wear, shadows between leaves. Looking squarely DOWN at the broad face of the entire artifact with its upper edge level, minimal perspective foreshortening, whole object with a little alpha padding all around. An unprinted physical asset to receive exact type later: completely blank, no letters, numbers, marks, rulings, title, seal or illustrations. No desktop or other props, truly transparent alpha all around with no cast shadow baked onto a ground plane. The face must be luminous enough to receive dark ink. One slight portrait grey-taupe pamphlet/manuscript, roughly two folded leaves, restrained wear and curved left fold, exactly the darker, cooler matte paper of the reference in warm desk light. Keep one quiet SINGLE blank broad page face, bottom right especially clean for a faint trace.",
+    "reference": "public/assets/art/room02/case01-records-and-stencil/records/M-04.png",
+    "filename": "art/M-04.png",
+    "sha256": "3924c59c335ea4f42b729b951e3f36f55d7608bc1928159868079332d5136f71",
+    "size": [
+      1086,
+      1448
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "M-05",
+    "prompt": "Reference is one approved game object: reconstruct the same paper for its closer reading view. A historically plausible archive investigation game, finely hand-painted realistic warm lamplit paper with visible subtle fibers, original wear, shadows between leaves. Looking squarely DOWN at the broad face of the entire artifact with its upper edge level, minimal perspective foreshortening, whole object with a little alpha padding all around. An unprinted physical asset to receive exact type later: completely blank, no letters, numbers, marks, rulings, title, seal or illustrations. No desktop or other props, truly transparent alpha all around with no cast shadow baked onto a ground plane. The face must be luminous enough to receive dark ink. The same small already open two-leaf manuscript as the reference, a wide landscape spread with center crease, soft honey cream leaves. The top RIGHT corner on the right leaf MUST have a physical triangular folded-down dog-ear, of about 12% leaf width with a clear reverse face and tiny shadow. Very subtle wavy edges. Fully blank left AND right paper, no covers, open book fills frame.",
+    "reference": "public/assets/art/room02/case01-records-and-stencil/records/M-05.png",
+    "filename": "art/M-05.png",
+    "sha256": "060b4ec9a2e37497f0369181712d7d8bd1e2c73c9cc542ab252fd41837afab95",
+    "size": [
+      1572,
+      1001
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      255
+    ]
+  }
+]

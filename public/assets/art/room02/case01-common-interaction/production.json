@@ -1,0 +1,38 @@
+{
+  "phase": "02-C",
+  "date": "2026-12-05",
+  "status": "REVIEW_PENDING",
+  "model": "Codex built-in ImageGen. Backend model ID not exposed.",
+  "generationCalls": 3,
+  "textFreeNotebook": {
+    "calls": 1,
+    "reference": "qa/room02/phase02-c/case01-readiness/approved-slot.png",
+    "outputSize": [
+      1525,
+      1031
+    ]
+  },
+  "localizedPhoneEdits": {
+    "calls": 2,
+    "inputSize": [
+      480,
+      340
+    ],
+    "generatedSizes": [
+      [
+        1490,
+        1055
+      ],
+      [
+        1490,
+        1055
+      ]
+    ],
+    "method": "두 원화에서 각각 마스크 분리·국소 복원. 수화기 본체 평행이동, 코일 양끝 고정/이동. 놓으면 원화 복귀."
+  },
+  "compositing": "탭 3종 × 2상태, 카메라별 PNG 8점, 별도 글자 및 정적 화면. 생성 건수와 분리.",
+  "separatePaidServiceCalls": 0,
+  "newAudio": 0,
+  "generatedVideo": 0,
+  "approvalSource": "PHASE 02-C §0은 이전 제출본에만 적용"
+}

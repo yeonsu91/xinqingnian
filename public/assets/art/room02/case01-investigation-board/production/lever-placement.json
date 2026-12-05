@@ -1,0 +1,122 @@
+{
+  "unit": "1920×1080 logical px",
+  "mechanismScale": 1.3,
+  "plateScaleComparedToV01": 1,
+  "stateSpritesStage": [
+    455,
+    866,
+    170,
+    173
+  ],
+  "plateCenterStage": [
+    503,
+    1021.0
+  ],
+  "plateTop": 1009.0,
+  "leverStates": {
+    "inactive": {
+      "knobCenter": [
+        503.0,
+        888.4442823935095
+      ],
+      "mechanismBounds": [
+        480.25,
+        876.5,
+        525.75,
+        1005.25
+      ],
+      "alphaBounds": [
+        463.75,
+        876.5,
+        542.25,
+        1032.75
+      ],
+      "plateCenterX": 503.0,
+      "uprightAxisX": 503,
+      "pivot": [
+        503,
+        984.5
+      ]
+    },
+    "ready": {
+      "knobCenter": [
+        503.0,
+        888.4442823935095
+      ],
+      "mechanismBounds": [
+        480.25,
+        876.5,
+        525.75,
+        1005.25
+      ],
+      "alphaBounds": [
+        463.75,
+        876.5,
+        542.25,
+        1032.75
+      ],
+      "plateCenterX": 503.0,
+      "uprightAxisX": 503,
+      "pivot": [
+        503,
+        984.5
+      ]
+    },
+    "pull": {
+      "knobCenter": [
+        573.0552011403361,
+        918.7811314911395
+      ],
+      "mechanismBounds": [
+        480.25,
+        907.0,
+        585.0,
+        1005.25
+      ],
+      "alphaBounds": [
+        463.75,
+        907.0,
+        585.0,
+        1032.75
+      ],
+      "plateCenterX": 503.0,
+      "uprightAxisX": 503,
+      "pivot": [
+        503,
+        984.5
+      ]
+    },
+    "complete": {
+      "knobCenter": [
+        598.0806556275179,
+        970.8482671305371
+      ],
+      "mechanismBounds": [
+        480.25,
+        959.25,
+        610.0,
+        1005.25
+      ],
+      "alphaBounds": [
+        463.75,
+        959.25,
+        610.0,
+        1032.75
+      ],
+      "plateCenterX": 503.0,
+      "uprightAxisX": 503,
+      "pivot": [
+        503,
+        984.5
+      ]
+    }
+  },
+  "commonHitbox": [
+    459,
+    872,
+    155,
+    165
+  ],
+  "clearanceToInventory": 83,
+  "boardSceneCount": 76
+}

@@ -1,0 +1,17 @@
+{
+  "heading": "열람 신청서",
+  "fileLabel": "FILE NO.",
+  "fileNumber": "",
+  "records": [
+    {
+      "record": "RECORD A",
+      "originalTitle": "勞農協社",
+      "koreanTitle": "노농협동조합"
+    },
+    {
+      "record": "RECORD B",
+      "originalTitle": "反動力怎麼幫忙",
+      "koreanTitle": "반동 세력은 어떻게 도움이 되는가"
+    }
+  ]
+}

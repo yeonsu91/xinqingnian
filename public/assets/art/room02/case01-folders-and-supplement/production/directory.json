@@ -1,0 +1,238 @@
+{
+  "size": [
+    1200,
+    830
+  ],
+  "seats": [
+    [
+      91,
+      149,
+      465,
+      70
+    ],
+    [
+      91,
+      224,
+      465,
+      70
+    ],
+    [
+      91,
+      299,
+      465,
+      70
+    ],
+    [
+      91,
+      374,
+      465,
+      70
+    ],
+    [
+      91,
+      449,
+      465,
+      70
+    ],
+    [
+      91,
+      524,
+      465,
+      70
+    ],
+    [
+      91,
+      599,
+      465,
+      70
+    ],
+    [
+      659,
+      149,
+      465,
+      70
+    ],
+    [
+      659,
+      224,
+      465,
+      70
+    ],
+    [
+      659,
+      299,
+      465,
+      70
+    ],
+    [
+      659,
+      374,
+      465,
+      70
+    ],
+    [
+      659,
+      449,
+      465,
+      70
+    ],
+    [
+      659,
+      524,
+      465,
+      70
+    ],
+    [
+      659,
+      599,
+      465,
+      70
+    ],
+    [
+      659,
+      674,
+      465,
+      70
+    ]
+  ],
+  "reviewFixture": [
+    "REF-05",
+    "REF-07",
+    "TR-04",
+    "REF-06",
+    "TR-05",
+    "REF-04",
+    "TR-03",
+    "REF-02",
+    "TR-01",
+    "REF-03",
+    "TR-06",
+    "REF-08",
+    "TR-07",
+    "REF-01",
+    "TR-02"
+  ],
+  "assignment": "new game shuffles the 15 person IDs once; persist order across all return paths and reloads",
+  "people": [
+    {
+      "person": "TR-01",
+      "han": "震瀛",
+      "ko": "진영",
+      "signature": "SIG-TR-01",
+      "nameLayer": "layers/names/TR-01.png",
+      "signLayer": "shared/signs/SIG-TR-01.svg"
+    },
+    {
+      "person": "TR-02",
+      "han": "周作人",
+      "ko": "주작인",
+      "signature": "SIG-TR-02",
+      "nameLayer": "layers/names/TR-02.png",
+      "signLayer": "shared/signs/SIG-TR-02.svg"
+    },
+    {
+      "person": "TR-03",
+      "han": "胡適",
+      "ko": "호적",
+      "signature": "SIG-TR-03",
+      "nameLayer": "layers/names/TR-03.png",
+      "signLayer": "shared/signs/SIG-TR-03.svg"
+    },
+    {
+      "person": "TR-04",
+      "han": "羅家倫",
+      "ko": "나가륜",
+      "signature": "SIG-TR-04",
+      "nameLayer": "layers/names/TR-04.png",
+      "signLayer": "shared/signs/SIG-TR-04.svg"
+    },
+    {
+      "person": "TR-05",
+      "han": "劉叔雅",
+      "ko": "유숙아",
+      "signature": "SIG-TR-05",
+      "nameLayer": "layers/names/TR-05.png",
+      "signLayer": "shared/signs/SIG-TR-05.svg"
+    },
+    {
+      "person": "TR-06",
+      "han": "魯迅",
+      "ko": "노신",
+      "signature": "SIG-TR-06",
+      "nameLayer": "layers/names/TR-06.png",
+      "signLayer": "shared/signs/SIG-TR-06.svg"
+    },
+    {
+      "person": "TR-07",
+      "han": "張菘年",
+      "ko": "장숭년",
+      "signature": "SIG-TR-07",
+      "nameLayer": "layers/names/TR-07.png",
+      "signLayer": "shared/signs/SIG-TR-07.svg"
+    },
+    {
+      "person": "REF-01",
+      "han": "嚴復",
+      "ko": "엄복",
+      "signature": "SIG-REF-01",
+      "nameLayer": "layers/names/REF-01.png",
+      "signLayer": "shared/signs/SIG-REF-01.svg"
+    },
+    {
+      "person": "REF-02",
+      "han": "陳獨秀",
+      "ko": "진독수",
+      "signature": "SIG-REF-02",
+      "nameLayer": "layers/names/REF-02.png",
+      "signLayer": "shared/signs/SIG-REF-02.svg"
+    },
+    {
+      "person": "REF-03",
+      "han": "劉半農",
+      "ko": "유반농",
+      "signature": "SIG-REF-03",
+      "nameLayer": "layers/names/REF-03.png",
+      "signLayer": "shared/signs/SIG-REF-03.svg"
+    },
+    {
+      "person": "REF-04",
+      "han": "沈性仁",
+      "ko": "심성인",
+      "signature": "SIG-REF-04",
+      "nameLayer": "layers/names/REF-04.png",
+      "signLayer": "shared/signs/SIG-REF-04.svg"
+    },
+    {
+      "person": "REF-05",
+      "han": "雁冰",
+      "ko": "안빙",
+      "signature": "SIG-REF-05",
+      "nameLayer": "layers/names/REF-05.png",
+      "signLayer": "shared/signs/SIG-REF-05.svg"
+    },
+    {
+      "person": "REF-06",
+      "han": "凌霜",
+      "ko": "능상",
+      "signature": "SIG-REF-06",
+      "nameLayer": "layers/names/REF-06.png",
+      "signLayer": "shared/signs/SIG-REF-06.svg"
+    },
+    {
+      "person": "REF-07",
+      "han": "李季",
+      "ko": "이계",
+      "signature": "SIG-REF-07",
+      "nameLayer": "layers/names/REF-07.png",
+      "signLayer": "shared/signs/SIG-REF-07.svg"
+    },
+    {
+      "person": "REF-08",
+      "han": "鄭振鐸",
+      "ko": "정진탁",
+      "signature": "SIG-REF-08",
+      "nameLayer": "layers/names/REF-08.png",
+      "signLayer": "shared/signs/SIG-REF-08.svg"
+    }
+  ]
+}
