@@ -1,0 +1,20 @@
+{
+  "source": "docs/06_CASE_01.md · 01-E 승인 문구, docs/case01/revision-review.pdf 3쪽",
+  "file": "FILE NO. NY-1915",
+  "title": "CASE 01. 기록 속의 이름",
+  "status": "1차 조사 완료",
+  "paragraphs": [
+    "복원한 기록에서는 震瀛(진영)과 周作人(주작인)에게 많은 번역문이 연결되어 있었다.",
+    "당초 예상했던 인물과는 다른 결과였다."
+  ],
+  "corner": "다음 장",
+  "images": [
+    "report/leaf.png",
+    "report/lettering.png",
+    "report/page-corner.png"
+  ],
+  "size": [
+    1092,
+    726
+  ]
+}

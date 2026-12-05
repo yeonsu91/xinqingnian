@@ -1,0 +1,76 @@
+新青年 記錄館(신청년 기록관)
+번역 그 너머 | AI 시대, 우리는 무엇을 번역할 것인가
+
+역사 자료
+『新青年(신청년)』 제2권 제1호 표지
+베이징대학교 도서관 소장. Charlie fong이 위키미디어 공용에 올린 사진.
+Public Domain Mark 1.0. 원본 이미지의 픽셀을 유지해 PNG로 변환.
+https://commons.wikimedia.org/wiki/File:%E6%96%B0%E9%9D%92%E5%B9%B4%E5%B0%81%E9%9D%A2.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+원화
+기록관 외관, 취조실, 내부 단면, 보고서와 허가증 용지 — Codex 내장 ImageGen.
+소품 강조는 취조실 원화에서 마스킹했다. 조명과 도장 테두리는 투명 PNG로 가공했다.
+건물, 취조실, 수사관, 연구보고서 및 허가증은 게임을 위한 창작 설정이다.
+
+배경음악
+“Immersed” by Kevin MacLeod (incompetech.com) — CC BY 4.0.
+처음 75초를 발췌하여 레벨과 페이드를 조정했다.
+https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1600010
+https://creativecommons.org/licenses/by/4.0/
+
+효과음
+아래 Freesound 녹음은 CC0 1.0이다. 게임용으로 구간 편집, 레벨 조절, 필터링 및 포맷 변환을 적용했다.
+https://creativecommons.org/publicdomain/zero/1.0/
+knob — SpliceSound, Julian's Door - turn doorknob with latch.wav
+https://freesound.org/people/SpliceSound/sounds/218320/
+creak — soundofsong, door creak 1.wav
+https://freesound.org/people/soundofsong/sounds/647646/
+switch — xkeril, Mechanical switch (latch) 01
+https://freesound.org/people/xkeril/sounds/815492/
+buzz — kentspublicdomain, Flickering Fluorescent Light with Background Hum
+https://freesound.org/people/kentspublicdomain/sounds/777053/
+tone — artemditkovsky, Room Tone Small Apartment
+https://freesound.org/people/artemditkovsky/sounds/860933/
+type — yottasounds, Typewriter - single key - type 1.wav
+https://freesound.org/people/yottasounds/sounds/380138/
+paper, folder, putdown — Mihacappy, paperrustle.wav / Notebook Page Flipping
+https://freesound.org/people/Mihacappy/sounds/814247/
+stamp — kermite607, Stamp
+https://freesound.org/people/kermite607/sounds/362622/
+shut — tec_studio, Latch.wav
+https://freesound.org/people/tec_studio/sounds/223981/
+unlock — chewiesmissus, DoorLatchClick.wav
+https://freesound.org/people/chewiesmissus/sounds/213394/
+
+서체
+서체 파일과 라이선스 문서는 assets/fonts에 들어 있다.
+아래 여섯 서체에는 SIL Open Font License 1.1이 적용된다.
+MaruBuri — NAVER, https://hangeul.naver.com/font
+https://help.naver.com/service/30048/contents/25663?lang=ko&osType=COMMONOS
+Source Han Serif K 및 TC — Adobe, https://github.com/adobe-fonts/source-han-serif
+Cormorant Garamond — Cormorant Project Authors, https://github.com/CatharsisFonts/Cormorant
+IBM Plex Mono — IBM, https://github.com/IBM/plex
+Pretendard Variable — Kil Hyung-jin, https://github.com/orioncactus/pretendard
+마루 부리와 Pretendard는 배포본을 사용했다. 나머지 서체는 이번 개발 범위의 글리프를 추려 WOFF2로 변환했다. Adobe와 IBM의 수정된 파일에는 OFL 예약 명칭을 사용하지 않는 내부 이름을 적용했다.
+
+Special Elite — Copyright © 2010 Brian J. Bonislawsky DBA Astigmatic (AOETI). Apache License 2.0.
+Google Fonts에서 배포하는 Latin WOFF2를 사용했다.
+https://fonts.google.com/specimen/Special+Elite
+https://github.com/google/fonts/tree/main/apache/specialelite
+
+ROOM 02 전화 연결음
+line-connect.wav — 이 프로젝트에서 합성한 0.33초의 접점음과 감쇠하는 회선음. 외부 샘플 없이 제작.
+
+ROOM 02 중앙 서랍과 황동 자물쇠
+drawer-slide.wav, brass-detent.wav, paper-align.wav — 게임용 원음. 목재 마찰, 황동 접촉, 판독지 정렬을 각각 24 kHz 모노로 합성했다.
+ArchiveVolumeHan과 ArchiveDrawerKo는 위 Source Han Serif TC 및 K의 OFL 보완 글자 파일이다. 라이선스는 /assets/fonts/source-han-OFL.txt에 있다.
+
+ROOM 02 에필로그
+주작인 周作人 (1922), 촬영자 미상, 《周作人研究资料》 수록 사진.
+https://commons.wikimedia.org/wiki/File:Zhou_Zuoren_in_1922.jpg
+호적 胡適 (1939년 9월), Harris & Ewing, 미국 의회도서관 LC-DIG-hec-27227.
+https://www.loc.gov/pictures/item/2016876181/
+노신 魯迅 (1936년 10월), 沙飛 촬영.
+https://commons.wikimedia.org/wiki/File:Lu_Xun_1936.jpg
+위 세 사진은 흑백 명암·가장자리 마스크로 합성했다. 잡지 표지는 위 역사 자료와 같다. 글자 없는 배경은 Higgsfield Seedance 2.5 생성 영상이다. 자막은 마루 부리 Regular와 SemiBold다. 음악은 위 Kevin MacLeod의 “Immersed”에서 15초를 발췌해 음량과 페이드를 조절했다.

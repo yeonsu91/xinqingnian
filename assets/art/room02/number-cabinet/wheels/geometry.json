@@ -1,0 +1,151 @@
+{
+  "sourcePx": [
+    1672,
+    941
+  ],
+  "geometry": [
+    {
+      "id": 1,
+      "position": [
+        783,
+        253,
+        148,
+        376
+      ],
+      "leftTopMidBottom": [
+        787,
+        798,
+        785
+      ],
+      "rightTopMidBottom": [
+        910,
+        928,
+        910
+      ],
+      "atlas": "wheels/wheel-1-detents.png",
+      "detentRect": "[0, digit * height, width, height]",
+      "hitNative": [
+        801,
+        258,
+        106,
+        366
+      ]
+    },
+    {
+      "id": 2,
+      "position": [
+        958,
+        253,
+        147,
+        376
+      ],
+      "leftTopMidBottom": [
+        960,
+        982,
+        962
+      ],
+      "rightTopMidBottom": [
+        1078,
+        1102,
+        1082
+      ],
+      "atlas": "wheels/wheel-2-detents.png",
+      "detentRect": "[0, digit * height, width, height]",
+      "hitNative": [
+        985,
+        258,
+        90,
+        366
+      ]
+    },
+    {
+      "id": 3,
+      "position": [
+        1131,
+        253,
+        143,
+        376
+      ],
+      "leftTopMidBottom": [
+        1133,
+        1151,
+        1134
+      ],
+      "rightTopMidBottom": [
+        1248,
+        1271,
+        1249
+      ],
+      "atlas": "wheels/wheel-3-detents.png",
+      "detentRect": "[0, digit * height, width, height]",
+      "hitNative": [
+        1154,
+        258,
+        91,
+        366
+      ]
+    },
+    {
+      "id": 4,
+      "position": [
+        1298,
+        253,
+        145,
+        376
+      ],
+      "leftTopMidBottom": [
+        1301,
+        1322,
+        1300
+      ],
+      "rightTopMidBottom": [
+        1415,
+        1440,
+        1416
+      ],
+      "atlas": "wheels/wheel-4-detents.png",
+      "detentRect": "[0, digit * height, width, height]",
+      "hitNative": [
+        1325,
+        258,
+        87,
+        366
+      ]
+    }
+  ],
+  "layers": {
+    "bezel-window": {
+      "file": "lock/bezel-window.png",
+      "xywh": [
+        729,
+        203,
+        762,
+        478
+      ]
+    },
+    "stationary-ribs": {
+      "file": "lock/stationary-ribs.png",
+      "xywh": [
+        782,
+        244,
+        670,
+        392
+      ]
+    }
+  },
+  "material": {
+    "pitch": 256,
+    "width": 256,
+    "period": 2560,
+    "textureV": "((0.5 + phase + asin(0.929 * (2*y/h - 1))/(2*pi/10)) * pitch) mod period",
+    "surface": "specular/light is fixed; patina and glyphs share the rotating phase",
+    "readLineNativeY": 441
+  },
+  "initial": "0000",
+  "gestures": [
+    "wheel",
+    "upper/lower click",
+    "vertical drag"
+  ],
+  "turn": "one detent modulo ten; no extra click at drag end"
+}

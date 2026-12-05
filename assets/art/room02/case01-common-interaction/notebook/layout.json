@@ -1,0 +1,84 @@
+{
+  "units": "1920×1080 논리 px. contain",
+  "source": {
+    "path": "qa/room02/phase02-b/case01-opening-review/index.html",
+    "selector": "#s0 svg"
+  },
+  "spread": [
+    284,
+    97,
+    1340,
+    905.928
+  ],
+  "tabs": [
+    {
+      "key": "clues",
+      "label": "단서",
+      "x": 1002,
+      "width": 156,
+      "yIdle": 105,
+      "hIdle": 53,
+      "ySelected": 93,
+      "hSelected": 65
+    },
+    {
+      "key": "people",
+      "label": "인물",
+      "x": 1166,
+      "width": 156,
+      "yIdle": 105,
+      "hIdle": 53,
+      "ySelected": 93,
+      "hSelected": 65
+    },
+    {
+      "key": "log",
+      "label": "진행 기록",
+      "x": 1330,
+      "width": 156,
+      "yIdle": 105,
+      "hIdle": 53,
+      "ySelected": 93,
+      "hSelected": 65
+    }
+  ],
+  "close": [
+    1617,
+    104,
+    62,
+    62
+  ],
+  "fixedSlots": [
+    [
+      24,
+      992,
+      64,
+      64
+    ],
+    [
+      96,
+      992,
+      64,
+      64
+    ],
+    [
+      168,
+      992,
+      64,
+      64
+    ],
+    [
+      240,
+      992,
+      64,
+      64
+    ],
+    [
+      312,
+      992,
+      64,
+      64
+    ]
+  ],
+  "input": "탭과 X 및 읽던 쪽만 활성. 배후 입력 차단. 호출면의 슬롯 표시 여부 상속."
+}

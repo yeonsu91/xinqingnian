@@ -1,0 +1,81 @@
+{
+  "calls": 4,
+  "returnedImages": 4,
+  "approvedOriginalEdits": 0,
+  "separatePaidServiceCalls": 0,
+  "accountUnits": "not returned by tool",
+  "images": [
+    {
+      "asset": "folder-cover",
+      "model": "ImageGen (built-in image_gen.imagegen; backend model version undisclosed)",
+      "mode": "physical reference, transparent output",
+      "prompt": "Premium period detective game asset. Physically realistic, restrained hand-painted archival still life, warm raking lamplight, period paper at natural scale, material must follow supplied approved reference. Isolated object on transparent alpha, full silhouette including all edges with generous clear 5% guard on all sides. Camera nearly overhead, upper edge nearly level. No table, no lettering, digits, words, marks, labels, seals, modern mechanisms, ornament, or hands. Broad unobstructed paper for later exact typography. The SAME closed ochre/kraft case file as the supplied brown tabbed folder, seen close at a readable steeper angle, portrait oriented, top and bottom edges almost horizontal with a slight skew, one old manila tab at the back, rounded bottom corners, dark crease at the left bound edge, subtle echoes of thin amber leaves along lower and right edges. Keep the unadorned, worn front with the same quiet natural blemishes; no attachment bracket, not a leather hardcover.",
+      "input": "qa/room02/phase02-b/case01-dictionary-and-documents/shared/folder-exterior.png",
+      "inputSHA256": "3802a903d3c2e49e2fffd3761a5f235d0f79dd9f1c31ecd63cda245778d7e9e8",
+      "output": "art/folder-cover.png",
+      "sha256": "de960f27a8d28d4c2d1116b5501f3622dde481bf0264df9cfb6d8a4da76dc426",
+      "size": [
+        1118,
+        1407
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "asset": "folder-inside",
+      "model": "ImageGen (built-in image_gen.imagegen; backend model version undisclosed)",
+      "mode": "physical reference, transparent output",
+      "prompt": "Premium period detective game asset. Physically realistic, restrained hand-painted archival still life, warm raking lamplight, period paper at natural scale, material must follow supplied approved reference. Isolated object on transparent alpha, full silhouette including all edges with generous clear 5% guard on all sides. Camera nearly overhead, upper edge nearly level. No table, no lettering, digits, words, marks, labels, seals, modern mechanisms, ornament, or hands. Broad unobstructed paper for later exact typography. Physically open the SAME historical ochre tabbed manila folder. A level, wide spread, two adjacent portrait faces. On the LEFT the bare inside of the honey-umber cover and its original shallow flap or slit down near the outer foot, blank, particularly calm at the middle. On the RIGHT a full clean pale straw sheet atop a compact gathering of paper, no dogears, held at the gutter by understated small linen stitches with existing brown file binding; extremely wide unobstructed reading face from top to bottom. Layered irregular sheet ends, dark narrow central fold, paper about a shade lighter toward the center, visible original folder projecting as slim silhouette. Single unprinted open folder.",
+      "input": "qa/room02/phase02-b/case01-dictionary-and-documents/shared/folder-exterior.png",
+      "inputSHA256": "3802a903d3c2e49e2fffd3761a5f235d0f79dd9f1c31ecd63cda245778d7e9e8",
+      "output": "art/folder-inside.png",
+      "sha256": "5497d80f1e0242f21547792fece42bffe59bf9746ba0aab5cc71603b1ee8ad11",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "asset": "envelope-cover",
+      "model": "ImageGen (built-in image_gen.imagegen; backend model version undisclosed)",
+      "mode": "physical reference, transparent output",
+      "prompt": "Premium period detective game asset. Physically realistic, restrained hand-painted archival still life, warm raking lamplight, period paper at natural scale, material must follow supplied approved reference. Isolated object on transparent alpha, full silhouette including all edges with generous clear 5% guard on all sides. Camera nearly overhead, upper edge nearly level. No table, no lettering, digits, words, marks, labels, seals, modern mechanisms, ornament, or hands. Broad unobstructed paper for later exact typography. The same SINGLE closed small elongated unbleached buff paper envelope, reverse flap side facing up. Broad low landscape shape, approx 2.2:1; triangular flap outlined only by real creases and contact shading, tip at center slightly below half height; slim paper edges, color matches supplied reference. A modest archival packet, not a folder or letter. No fastener, seal, twine or attachments.",
+      "input": "qa/room02/phase02-b/case01-dictionary-and-documents/layers/reserved-envelope.png",
+      "inputSHA256": "90cb94bacb266e34082f70eaff5213eac6f183e06b91be6687c02afaafd134d9",
+      "output": "art/envelope-cover.png",
+      "sha256": "c4d1f1082cee3afbc7d59fc2d37222068aab7c5d7aec3013a55668a59bc6d43b",
+      "size": [
+        1881,
+        836
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "asset": "envelope-inside",
+      "model": "ImageGen (built-in image_gen.imagegen; backend model version undisclosed)",
+      "mode": "physical reference, transparent output",
+      "prompt": "Premium period detective game asset. Physically realistic, restrained hand-painted archival still life, warm raking lamplight, period paper at natural scale, material must follow supplied approved reference. Isolated object on transparent alpha, full silhouette including all edges with generous clear 5% guard on all sides. Camera nearly overhead, upper edge nearly level. No table, no lettering, digits, words, marks, labels, seals, modern mechanisms, ornament, or hands. Broad unobstructed paper for later exact typography. SAME small buff unbleached envelope seen opened from overhead, composition in portrait-ish canvas to show the raised triangular flap at rear, mouth open, one light cream note pulled about two thirds out from the envelope, with generous blank visible face. The note is standing above the pocket and in front of the lifted triangular flap, almost full flat width. Lower pocket kept intact and clearly visible with two diagonal glued seams. Only ONE insert. Preserve warm tan stock and simple flap geometry of supplied closed envelope.",
+      "input": "qa/room02/phase02-b/case01-dictionary-and-documents/layers/reserved-envelope.png",
+      "inputSHA256": "90cb94bacb266e34082f70eaff5213eac6f183e06b91be6687c02afaafd134d9",
+      "output": "art/envelope-inside.png",
+      "sha256": "351e6910c47a1641a2e078da3ac181fd72d9d823c61780d7f559a7c2ed3b0423",
+      "size": [
+        1211,
+        1299
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    }
+  ]
+}

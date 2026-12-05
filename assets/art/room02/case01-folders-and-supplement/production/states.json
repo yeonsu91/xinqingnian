@@ -1,0 +1,711 @@
+{
+  "desk-initial": {
+    "label": "첫 책상 · 직접 검증 전",
+    "phase": "initial",
+    "relations": 0,
+    "restored": [],
+    "locked": true
+  },
+  "desk-locked": {
+    "label": "다섯 관계 검증 · 기록철 잠김",
+    "phase": "locked",
+    "relations": 5,
+    "restored": [],
+    "locked": true
+  },
+  "desk-unlocked": {
+    "label": "여섯 관계 검증 후",
+    "phase": "unlocked",
+    "relations": 6,
+    "restored": [],
+    "locked": false
+  },
+  "desk-restored": {
+    "label": "네 묶음 복원 후",
+    "phase": "restored",
+    "relations": 18,
+    "restored": [
+      "F-01",
+      "F-02",
+      "F-03",
+      "F-04"
+    ],
+    "locked": false
+  },
+  "F-01-inside": {
+    "label": "F-01 · 내부 열람",
+    "folder": "F-01",
+    "phase": "inside"
+  },
+  "F-01-compare": {
+    "label": "F-01 · 사전 대조",
+    "folder": "F-01",
+    "phase": "compare"
+  },
+  "F-01-blank": {
+    "label": "F-01 · 부착 전 표지",
+    "folder": "F-01",
+    "phase": "blank",
+    "attached": false,
+    "candidate": null
+  },
+  "F-01-temporary": {
+    "label": "F-01 · 임시 이름표",
+    "folder": "F-01",
+    "phase": "temporary",
+    "attached": false,
+    "candidate": "TR-01"
+  },
+  "F-01-drag": {
+    "label": "F-01 · 표지로 이동",
+    "folder": "F-01",
+    "phase": "drag",
+    "attached": false,
+    "candidate": "TR-01"
+  },
+  "F-01-wrong-drop": {
+    "label": "F-01 · 다른 후보를 놓는 순간",
+    "folder": "F-01",
+    "phase": "wrong-drop",
+    "attached": false,
+    "candidate": "REF-04"
+  },
+  "F-01-wrong-return": {
+    "label": "F-01 · 오답 표 원위치",
+    "folder": "F-01",
+    "phase": "wrong-return",
+    "attached": false,
+    "candidate": "REF-04"
+  },
+  "F-01-correct": {
+    "label": "F-01 · 정답 표지",
+    "folder": "F-01",
+    "phase": "correct",
+    "attached": true,
+    "candidate": "TR-01"
+  },
+  "F-01-restored": {
+    "label": "F-01 · 재열람 표지",
+    "folder": "F-01",
+    "phase": "restored",
+    "attached": true,
+    "candidate": "TR-01"
+  },
+  "F-01-t0000": {
+    "label": "F-01 · 0.00초",
+    "folder": "F-01",
+    "phase": "transfer",
+    "seconds": 0,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-01-t0250": {
+    "label": "F-01 · 0.25초",
+    "folder": "F-01",
+    "phase": "transfer",
+    "seconds": 0.25,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-01-t0410": {
+    "label": "F-01 · 0.41초",
+    "folder": "F-01",
+    "phase": "transfer",
+    "seconds": 0.41,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-01-t0500": {
+    "label": "F-01 · 0.50초",
+    "folder": "F-01",
+    "phase": "transfer",
+    "seconds": 0.5,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-01-t0620": {
+    "label": "F-01 · 0.62초",
+    "folder": "F-01",
+    "phase": "transfer",
+    "seconds": 0.62,
+    "arrived": [
+      "W-06"
+    ],
+    "relations": 7,
+    "translatorCount": 6
+  },
+  "F-01-t0720": {
+    "label": "F-01 · 0.72초",
+    "folder": "F-01",
+    "phase": "transfer",
+    "seconds": 0.72,
+    "arrived": [
+      "W-06"
+    ],
+    "relations": 7,
+    "translatorCount": 6
+  },
+  "F-01-t0740": {
+    "label": "F-01 · 0.74초",
+    "folder": "F-01",
+    "phase": "transfer",
+    "seconds": 0.74,
+    "arrived": [
+      "W-06",
+      "W-07"
+    ],
+    "relations": 8,
+    "translatorCount": 6
+  },
+  "F-01-t0860": {
+    "label": "F-01 · 0.86초",
+    "folder": "F-01",
+    "phase": "transfer",
+    "seconds": 0.86,
+    "arrived": [
+      "W-06",
+      "W-07",
+      "W-08"
+    ],
+    "relations": 9,
+    "translatorCount": 6
+  },
+  "F-01-t0940": {
+    "label": "F-01 · 0.94초",
+    "folder": "F-01",
+    "phase": "transfer",
+    "seconds": 0.94,
+    "arrived": [
+      "W-06",
+      "W-07",
+      "W-08"
+    ],
+    "relations": 9,
+    "translatorCount": 6
+  },
+  "F-01-t0980": {
+    "label": "F-01 · 0.98초",
+    "folder": "F-01",
+    "phase": "transfer",
+    "seconds": 0.98,
+    "arrived": [
+      "W-06",
+      "W-07",
+      "W-08",
+      "W-09"
+    ],
+    "relations": 10,
+    "translatorCount": 6
+  },
+  "F-01-t1100": {
+    "label": "F-01 · 1.10초",
+    "folder": "F-01",
+    "phase": "transfer",
+    "seconds": 1.1,
+    "arrived": [
+      "W-06",
+      "W-07",
+      "W-08",
+      "W-09",
+      "W-10"
+    ],
+    "relations": 11,
+    "translatorCount": 6
+  },
+  "F-01-t1400": {
+    "label": "F-01 · 1.40초",
+    "folder": "F-01",
+    "phase": "transfer",
+    "seconds": 1.4,
+    "arrived": [
+      "W-06",
+      "W-07",
+      "W-08",
+      "W-09",
+      "W-10"
+    ],
+    "relations": 11,
+    "translatorCount": 6
+  },
+  "F-02-inside": {
+    "label": "F-02 · 내부 열람",
+    "folder": "F-02",
+    "phase": "inside"
+  },
+  "F-02-compare": {
+    "label": "F-02 · 사전 대조",
+    "folder": "F-02",
+    "phase": "compare"
+  },
+  "F-02-overlay-match": {
+    "label": "F-02 · 선택 사인 겹침",
+    "folder": "F-02",
+    "phase": "overlay-match"
+  },
+  "F-02-overlay-other": {
+    "label": "F-02 · 다른 사인 겹침",
+    "folder": "F-02",
+    "phase": "overlay-other"
+  },
+  "F-02-blank": {
+    "label": "F-02 · 부착 전 표지",
+    "folder": "F-02",
+    "phase": "blank",
+    "attached": false,
+    "candidate": null
+  },
+  "F-02-temporary": {
+    "label": "F-02 · 임시 이름표",
+    "folder": "F-02",
+    "phase": "temporary",
+    "attached": false,
+    "candidate": "TR-02"
+  },
+  "F-02-drag": {
+    "label": "F-02 · 표지로 이동",
+    "folder": "F-02",
+    "phase": "drag",
+    "attached": false,
+    "candidate": "TR-02"
+  },
+  "F-02-wrong-drop": {
+    "label": "F-02 · 다른 후보를 놓는 순간",
+    "folder": "F-02",
+    "phase": "wrong-drop",
+    "attached": false,
+    "candidate": "REF-04"
+  },
+  "F-02-wrong-return": {
+    "label": "F-02 · 오답 표 원위치",
+    "folder": "F-02",
+    "phase": "wrong-return",
+    "attached": false,
+    "candidate": "REF-04"
+  },
+  "F-02-correct": {
+    "label": "F-02 · 정답 표지",
+    "folder": "F-02",
+    "phase": "correct",
+    "attached": true,
+    "candidate": "TR-02"
+  },
+  "F-02-restored": {
+    "label": "F-02 · 재열람 표지",
+    "folder": "F-02",
+    "phase": "restored",
+    "attached": true,
+    "candidate": "TR-02"
+  },
+  "F-02-t0000": {
+    "label": "F-02 · 0.00초",
+    "folder": "F-02",
+    "phase": "transfer",
+    "seconds": 0,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-02-t0250": {
+    "label": "F-02 · 0.25초",
+    "folder": "F-02",
+    "phase": "transfer",
+    "seconds": 0.25,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-02-t0410": {
+    "label": "F-02 · 0.41초",
+    "folder": "F-02",
+    "phase": "transfer",
+    "seconds": 0.41,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-02-t0500": {
+    "label": "F-02 · 0.50초",
+    "folder": "F-02",
+    "phase": "transfer",
+    "seconds": 0.5,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-02-t0650": {
+    "label": "F-02 · 0.65초",
+    "folder": "F-02",
+    "phase": "transfer",
+    "seconds": 0.65,
+    "arrived": [
+      "W-11"
+    ],
+    "relations": 7,
+    "translatorCount": 6
+  },
+  "F-02-t0720": {
+    "label": "F-02 · 0.72초",
+    "folder": "F-02",
+    "phase": "transfer",
+    "seconds": 0.72,
+    "arrived": [
+      "W-11"
+    ],
+    "relations": 7,
+    "translatorCount": 6
+  },
+  "F-02-t0800": {
+    "label": "F-02 · 0.80초",
+    "folder": "F-02",
+    "phase": "transfer",
+    "seconds": 0.8,
+    "arrived": [
+      "W-11",
+      "W-12"
+    ],
+    "relations": 8,
+    "translatorCount": 6
+  },
+  "F-02-t0940": {
+    "label": "F-02 · 0.94초",
+    "folder": "F-02",
+    "phase": "transfer",
+    "seconds": 0.94,
+    "arrived": [
+      "W-11",
+      "W-12"
+    ],
+    "relations": 8,
+    "translatorCount": 6
+  },
+  "F-02-t0950": {
+    "label": "F-02 · 0.95초",
+    "folder": "F-02",
+    "phase": "transfer",
+    "seconds": 0.95,
+    "arrived": [
+      "W-11",
+      "W-12",
+      "W-13"
+    ],
+    "relations": 9,
+    "translatorCount": 6
+  },
+  "F-02-t1100": {
+    "label": "F-02 · 1.10초",
+    "folder": "F-02",
+    "phase": "transfer",
+    "seconds": 1.1,
+    "arrived": [
+      "W-11",
+      "W-12",
+      "W-13",
+      "W-14"
+    ],
+    "relations": 10,
+    "translatorCount": 6
+  },
+  "F-02-t1400": {
+    "label": "F-02 · 1.40초",
+    "folder": "F-02",
+    "phase": "transfer",
+    "seconds": 1.4,
+    "arrived": [
+      "W-11",
+      "W-12",
+      "W-13",
+      "W-14"
+    ],
+    "relations": 10,
+    "translatorCount": 6
+  },
+  "F-03-inside": {
+    "label": "F-03 · 내부 열람",
+    "folder": "F-03",
+    "phase": "inside"
+  },
+  "F-03-compare": {
+    "label": "F-03 · 사전 대조",
+    "folder": "F-03",
+    "phase": "compare"
+  },
+  "F-03-blank": {
+    "label": "F-03 · 부착 전 표지",
+    "folder": "F-03",
+    "phase": "blank",
+    "attached": false,
+    "candidate": null
+  },
+  "F-03-temporary": {
+    "label": "F-03 · 임시 이름표",
+    "folder": "F-03",
+    "phase": "temporary",
+    "attached": false,
+    "candidate": "TR-03"
+  },
+  "F-03-drag": {
+    "label": "F-03 · 표지로 이동",
+    "folder": "F-03",
+    "phase": "drag",
+    "attached": false,
+    "candidate": "TR-03"
+  },
+  "F-03-wrong-drop": {
+    "label": "F-03 · 다른 후보를 놓는 순간",
+    "folder": "F-03",
+    "phase": "wrong-drop",
+    "attached": false,
+    "candidate": "REF-04"
+  },
+  "F-03-wrong-return": {
+    "label": "F-03 · 오답 표 원위치",
+    "folder": "F-03",
+    "phase": "wrong-return",
+    "attached": false,
+    "candidate": "REF-04"
+  },
+  "F-03-correct": {
+    "label": "F-03 · 정답 표지",
+    "folder": "F-03",
+    "phase": "correct",
+    "attached": true,
+    "candidate": "TR-03"
+  },
+  "F-03-restored": {
+    "label": "F-03 · 재열람 표지",
+    "folder": "F-03",
+    "phase": "restored",
+    "attached": true,
+    "candidate": "TR-03"
+  },
+  "F-03-t0000": {
+    "label": "F-03 · 0.00초",
+    "folder": "F-03",
+    "phase": "transfer",
+    "seconds": 0,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-03-t0250": {
+    "label": "F-03 · 0.25초",
+    "folder": "F-03",
+    "phase": "transfer",
+    "seconds": 0.25,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-03-t0410": {
+    "label": "F-03 · 0.41초",
+    "folder": "F-03",
+    "phase": "transfer",
+    "seconds": 0.41,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-03-t0500": {
+    "label": "F-03 · 0.50초",
+    "folder": "F-03",
+    "phase": "transfer",
+    "seconds": 0.5,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-03-t0720": {
+    "label": "F-03 · 0.72초",
+    "folder": "F-03",
+    "phase": "transfer",
+    "seconds": 0.72,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-03-t0800": {
+    "label": "F-03 · 0.80초",
+    "folder": "F-03",
+    "phase": "transfer",
+    "seconds": 0.8,
+    "arrived": [
+      "W-15"
+    ],
+    "relations": 7,
+    "translatorCount": 6
+  },
+  "F-03-t0940": {
+    "label": "F-03 · 0.94초",
+    "folder": "F-03",
+    "phase": "transfer",
+    "seconds": 0.94,
+    "arrived": [
+      "W-15"
+    ],
+    "relations": 7,
+    "translatorCount": 6
+  },
+  "F-03-t1100": {
+    "label": "F-03 · 1.10초",
+    "folder": "F-03",
+    "phase": "transfer",
+    "seconds": 1.1,
+    "arrived": [
+      "W-15",
+      "W-16"
+    ],
+    "relations": 8,
+    "translatorCount": 6
+  },
+  "F-03-t1400": {
+    "label": "F-03 · 1.40초",
+    "folder": "F-03",
+    "phase": "transfer",
+    "seconds": 1.4,
+    "arrived": [
+      "W-15",
+      "W-16"
+    ],
+    "relations": 8,
+    "translatorCount": 6
+  },
+  "F-04-inside": {
+    "label": "F-04 · 내부 열람",
+    "folder": "F-04",
+    "phase": "inside"
+  },
+  "F-04-compare": {
+    "label": "F-04 · 사전 대조",
+    "folder": "F-04",
+    "phase": "compare"
+  },
+  "F-04-blank": {
+    "label": "F-04 · 부착 전 표지",
+    "folder": "F-04",
+    "phase": "blank",
+    "attached": false,
+    "candidate": null
+  },
+  "F-04-temporary": {
+    "label": "F-04 · 임시 이름표",
+    "folder": "F-04",
+    "phase": "temporary",
+    "attached": false,
+    "candidate": "TR-07"
+  },
+  "F-04-drag": {
+    "label": "F-04 · 표지로 이동",
+    "folder": "F-04",
+    "phase": "drag",
+    "attached": false,
+    "candidate": "TR-07"
+  },
+  "F-04-wrong-drop": {
+    "label": "F-04 · 다른 후보를 놓는 순간",
+    "folder": "F-04",
+    "phase": "wrong-drop",
+    "attached": false,
+    "candidate": "REF-04"
+  },
+  "F-04-wrong-return": {
+    "label": "F-04 · 오답 표 원위치",
+    "folder": "F-04",
+    "phase": "wrong-return",
+    "attached": false,
+    "candidate": "REF-04"
+  },
+  "F-04-correct": {
+    "label": "F-04 · 정답 표지",
+    "folder": "F-04",
+    "phase": "correct",
+    "attached": true,
+    "candidate": "TR-07"
+  },
+  "F-04-restored": {
+    "label": "F-04 · 재열람 표지",
+    "folder": "F-04",
+    "phase": "restored",
+    "attached": true,
+    "candidate": "TR-07"
+  },
+  "F-04-t0000": {
+    "label": "F-04 · 0.00초",
+    "folder": "F-04",
+    "phase": "transfer",
+    "seconds": 0,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-04-t0250": {
+    "label": "F-04 · 0.25초",
+    "folder": "F-04",
+    "phase": "transfer",
+    "seconds": 0.25,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-04-t0410": {
+    "label": "F-04 · 0.41초",
+    "folder": "F-04",
+    "phase": "transfer",
+    "seconds": 0.41,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-04-t0500": {
+    "label": "F-04 · 0.50초",
+    "folder": "F-04",
+    "phase": "transfer",
+    "seconds": 0.5,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-04-t0720": {
+    "label": "F-04 · 0.72초",
+    "folder": "F-04",
+    "phase": "transfer",
+    "seconds": 0.72,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-04-t0940": {
+    "label": "F-04 · 0.94초",
+    "folder": "F-04",
+    "phase": "transfer",
+    "seconds": 0.94,
+    "arrived": [],
+    "relations": 6,
+    "translatorCount": 6
+  },
+  "F-04-t1100": {
+    "label": "F-04 · 1.10초",
+    "folder": "F-04",
+    "phase": "transfer",
+    "seconds": 1.1,
+    "arrived": [
+      "W-17"
+    ],
+    "relations": 7,
+    "translatorCount": 7
+  },
+  "F-04-t1400": {
+    "label": "F-04 · 1.40초",
+    "folder": "F-04",
+    "phase": "transfer",
+    "seconds": 1.4,
+    "arrived": [
+      "W-17"
+    ],
+    "relations": 7,
+    "translatorCount": 7
+  }
+}

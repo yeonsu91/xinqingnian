@@ -1,0 +1,203 @@
+{
+  "sources": {
+    "case01": "docs/06_CASE_01.md",
+    "board": "docs/case01/board-and-folders.md",
+    "timing": "docs/case01/production-plan.md",
+    "save": "docs/case01/save-and-recovery.md",
+    "objects": "docs/room02/object-state-matrix.md",
+    "design": "docs/01_ART_BIBLE.md",
+    "artManifest": "docs/03_ASSET_MANIFEST.md",
+    "works": "docs/data/game-dataset.json",
+    "folders": "docs/data/puzzle-answer-key.json",
+    "people": "docs/data/translator-directory.json"
+  },
+  "diagrams": {
+    "interaction-review": {
+      "pages": 18,
+      "drawing": "docs/case01/interaction-review.pdf",
+      "headings": [
+        [
+          1,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    01  ·  18",
+            "첫 보고서가 놓인 자리"
+          ]
+        ],
+        [
+          2,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    02  ·  18",
+            "두 제목을 색인에서 찾기"
+          ]
+        ],
+        [
+          3,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    03  ·  18",
+            "서랍을 열면 보이는 두 물건"
+          ]
+        ],
+        [
+          4,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    04  ·  18",
+            "획득 후의 서랍과 번호표"
+          ]
+        ],
+        [
+          5,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    05  ·  18",
+            "판독지를 돌려 네 도형 맞추기"
+          ]
+        ],
+        [
+          6,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    06  ·  18",
+            "네 숫자판과 열린 보관함"
+          ]
+        ],
+        [
+          7,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    07  ·  18",
+            "다섯 문서의 조사 책상"
+          ]
+        ],
+        [
+          8,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    08  ·  18",
+            "번역가 사전의 한 펼침"
+          ]
+        ],
+        [
+          9,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    09  ·  18",
+            "한 면에 남은 두 사람의 사인"
+          ]
+        ],
+        [
+          10,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    10  ·  18",
+            "흐린 영이론 사인을 렌즈로 조사하기"
+          ]
+        ],
+        [
+          11,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    11  ·  18",
+            "두 번째 장에서 발견하는 사인"
+          ]
+        ],
+        [
+          12,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    12  ·  18",
+            "열한 장의 카드와 빈 연결 핀"
+          ]
+        ],
+        [
+          13,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    13  ·  18",
+            "틀린 실 하나를 고쳐 다시 검증하기"
+          ]
+        ],
+        [
+          14,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    14  ·  18",
+            "책상 오른쪽의 기록철 해금"
+          ]
+        ],
+        [
+          15,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    15  ·  18",
+            "찾아낸 이름을 봉투 표지에 돌려놓기"
+          ]
+        ],
+        [
+          16,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    16  ·  18",
+            "기록철 한 묶음이 등록되는 1.4초"
+          ]
+        ],
+        [
+          17,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    17  ·  18",
+            "같은 보드에서 연결 규모 읽기"
+          ]
+        ],
+        [
+          18,
+          [
+            "신청년 기록관    /    ROOM 02    /    CASE 01",
+            "PHASE 01-D    /    18  ·  18",
+            "보고서를 읽고 다음 장으로"
+          ]
+        ]
+      ]
+    },
+    "revision-review": {
+      "pages": 3,
+      "drawing": "docs/case01/revision-review.pdf",
+      "headings": [
+        [
+          1,
+          [
+            "신청년 기록관     /     ROOM 02     /     CASE 01",
+            "PHASE 01-E    /    01",
+            "최초 가설과 조사 목표"
+          ]
+        ],
+        [
+          2,
+          [
+            "신청년 기록관     /     ROOM 02     /     CASE 01",
+            "PHASE 01-E    /    02",
+            "실제 이름으로 다시 배치한 DEGREE"
+          ]
+        ],
+        [
+          3,
+          [
+            "신청년 기록관     /     ROOM 02     /     CASE 01",
+            "PHASE 01-E    /    03",
+            "1차 조사 결과"
+          ]
+        ]
+      ]
+    }
+  },
+  "sourcePages": [
+    14,
+    15,
+    16
+  ],
+  "f2": "public/assets/art/room02/case01-dictionary-and-documents",
+  "marks": "public/assets/art/room02/translator-marks"
+}

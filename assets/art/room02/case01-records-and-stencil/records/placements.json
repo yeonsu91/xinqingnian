@@ -1,0 +1,222 @@
+{
+  "stage": [
+    1920,
+    1080
+  ],
+  "raster": [
+    2560,
+    1440
+  ],
+  "base": "backing/assembly-bed.png",
+  "order": [
+    "assembly-bed",
+    "all contact shadows",
+    "all records"
+  ],
+  "entries": [
+    {
+      "document": "M-01",
+      "work": "W-01",
+      "originalTitle": "勞農協社",
+      "koreanTitle": "노농협동조합",
+      "pixelRects": {
+        "records": [
+          244,
+          206,
+          646,
+          486
+        ],
+        "shadows": [
+          222,
+          181,
+          691,
+          537
+        ]
+      },
+      "clickPolygon1920": [
+        [
+          242.3,
+          213.48
+        ],
+        [
+          480.0,
+          181.34
+        ],
+        [
+          615.5,
+          416.62
+        ],
+        [
+          322.68,
+          477.45
+        ]
+      ],
+      "hoverAndSelectionAlpha": "records/M-01.png#alpha",
+      "inventorySlot": null
+    },
+    {
+      "document": "M-02",
+      "work": "W-02",
+      "originalTitle": "賣火柴的女兒",
+      "koreanTitle": "성냥팔이 소녀",
+      "pixelRects": {
+        "records": [
+          188,
+          685,
+          666,
+          593
+        ],
+        "shadows": [
+          163,
+          663,
+          715,
+          642
+        ]
+      },
+      "clickPolygon1920": [
+        [
+          169.95,
+          583.04
+        ],
+        [
+          493.78,
+          548.61
+        ],
+        [
+          595.98,
+          879.15
+        ],
+        [
+          200.96,
+          921.62
+        ]
+      ],
+      "hoverAndSelectionAlpha": "records/M-02.png#alpha",
+      "inventorySlot": null
+    },
+    {
+      "document": "M-03",
+      "work": "W-03",
+      "originalTitle": "娜拉",
+      "koreanTitle": "인형의 집",
+      "pixelRects": {
+        "records": [
+          787,
+          398,
+          975,
+          667
+        ],
+        "shadows": [
+          764,
+          378,
+          1022,
+          714
+        ]
+      },
+      "clickPolygon1920": [
+        [
+          649.95,
+          642.72
+        ],
+        [
+          896.84,
+          337.43
+        ],
+        [
+          1257.42,
+          374.16
+        ],
+        [
+          1063.35,
+          701.25
+        ]
+      ],
+      "hoverAndSelectionAlpha": "records/M-03.png#alpha",
+      "inventorySlot": null
+    },
+    {
+      "document": "M-04",
+      "work": "W-04",
+      "originalTitle": "靈異論",
+      "koreanTitle": "영이론",
+      "pixelRects": {
+        "records": [
+          1747,
+          320,
+          603,
+          394
+        ],
+        "shadows": [
+          1723,
+          297,
+          653,
+          440
+        ]
+      },
+      "clickPolygon1920": [
+        [
+          1358.47,
+          283.49
+        ],
+        [
+          1552.54,
+          263.97
+        ],
+        [
+          1707.56,
+          461.38
+        ],
+        [
+          1469.86,
+          498.11
+        ]
+      ],
+      "hoverAndSelectionAlpha": "records/M-04.png#alpha",
+      "inventorySlot": null
+    },
+    {
+      "document": "M-05",
+      "work": "W-05",
+      "originalTitle": "一個青年的夢",
+      "koreanTitle": "한 청년의 꿈",
+      "pixelRects": {
+        "records": [
+          1622,
+          775,
+          741,
+          472
+        ],
+        "shadows": [
+          1598,
+          751,
+          790,
+          520
+        ]
+      },
+      "clickPolygon1920": [
+        [
+          1321.72,
+          617.47
+        ],
+        [
+          1707.56,
+          631.24
+        ],
+        [
+          1727.08,
+          880.3
+        ],
+        [
+          1265.45,
+          857.34
+        ]
+      ],
+      "hoverAndSelectionAlpha": "records/M-05.png#alpha",
+      "inventorySlot": null
+    }
+  ],
+  "studyOrder": "any of the five",
+  "visibleWhenReturned": "all five remain available; no permanent cabinet removal on read or identification",
+  "presentation": "open selected document on desk; suppress its left-hand duplicate while open; restore on close",
+  "patches": "assembly-bed restores only each visible contact/edge band; transparent below opaque paper. Assembly use only."
+}

@@ -1,0 +1,78 @@
+{
+  "room": {
+    "source": "public/assets/art/investigation-room.png",
+    "sourcePixels": [
+      2560,
+      1440
+    ],
+    "patchXY": [
+      1920,
+      810
+    ],
+    "patchSize": [
+      480,
+      340
+    ],
+    "rigidLiftXY": [
+      -27,
+      -64
+    ],
+    "logicalScale": 0.75,
+    "receiverHitBoxLocal": [
+      60,
+      29,
+      400,
+      153
+    ],
+    "editSourcePixels": [
+      1490,
+      1055
+    ],
+    "restoration": "하강 종료 시 패치를 일괄 해제하고 승인 원화를 그대로 표시",
+    "order": [
+      "source",
+      "cradle-patch",
+      "lift-shadow",
+      "cord-lifted",
+      "handset + rigidLiftXY"
+    ]
+  },
+  "desk": {
+    "source": "public/assets/art/investigation-desk.png",
+    "sourcePixels": [
+      2560,
+      1440
+    ],
+    "patchXY": [
+      1920,
+      112
+    ],
+    "patchSize": [
+      480,
+      340
+    ],
+    "rigidLiftXY": [
+      -27,
+      -58
+    ],
+    "logicalScale": 0.75,
+    "receiverHitBoxLocal": [
+      73,
+      38,
+      407,
+      161
+    ],
+    "editSourcePixels": [
+      1490,
+      1055
+    ],
+    "restoration": "하강 종료 시 패치를 일괄 해제하고 승인 원화를 그대로 표시",
+    "order": [
+      "source",
+      "cradle-patch",
+      "lift-shadow",
+      "cord-lifted",
+      "handset + rigidLiftXY"
+    ]
+  }
+}

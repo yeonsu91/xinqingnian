@@ -1,0 +1,98 @@
+[
+  {
+    "folder": "F-01",
+    "commonSign": "SIG-TR-01",
+    "translator": "TR-01",
+    "nameHan": "震瀛",
+    "nameKo": "진영",
+    "works": [
+      {
+        "id": "W-06",
+        "originalTitle": "俄羅斯的我觀",
+        "koreanTitle": "러시아에 대한 나의 견해"
+      },
+      {
+        "id": "W-07",
+        "originalTitle": "我們要從哪裡做起",
+        "koreanTitle": "우리는 어디서부터 시작해야 하는가"
+      },
+      {
+        "id": "W-08",
+        "originalTitle": "列甯：最可惡的和最可愛的",
+        "koreanTitle": "레닌: 가장 증오스럽고 가장 사랑스러운 인물"
+      },
+      {
+        "id": "W-09",
+        "originalTitle": "克魯巴特金告英國工人",
+        "koreanTitle": "크로폿킨이 영국 노동자들에게 고함"
+      },
+      {
+        "id": "W-10",
+        "originalTitle": "反動力怎麼幫忙",
+        "koreanTitle": "반동 세력은 어떻게 도움이 되는가"
+      }
+    ]
+  },
+  {
+    "folder": "F-02",
+    "commonSign": "SIG-TR-02",
+    "translator": "TR-02",
+    "nameHan": "周作人",
+    "nameKo": "주작인",
+    "works": [
+      {
+        "id": "W-11",
+        "originalTitle": "改革",
+        "koreanTitle": "개혁"
+      },
+      {
+        "id": "W-12",
+        "originalTitle": "不自然淘汰",
+        "koreanTitle": "부자연적 도태"
+      },
+      {
+        "id": "W-13",
+        "originalTitle": "空太鼓",
+        "koreanTitle": "빈 북"
+      },
+      {
+        "id": "W-14",
+        "originalTitle": "摩訶末的家族",
+        "koreanTitle": "마호메트의 가족"
+      }
+    ]
+  },
+  {
+    "folder": "F-03",
+    "commonSign": "SIG-TR-03",
+    "translator": "TR-03",
+    "nameHan": "胡適",
+    "nameKo": "호적",
+    "works": [
+      {
+        "id": "W-15",
+        "originalTitle": "二漁夫",
+        "koreanTitle": "두 어부"
+      },
+      {
+        "id": "W-16",
+        "originalTitle": "關不住了",
+        "koreanTitle": "가둘 수 없네"
+      }
+    ]
+  },
+  {
+    "folder": "F-04",
+    "commonSign": "SIG-TR-07",
+    "translator": "TR-07",
+    "nameHan": "張菘年",
+    "nameKo": "장숭년",
+    "works": [
+      {
+        "id": "W-17",
+        "originalTitle": "夢與事實",
+        "koreanTitle": "꿈과 사실"
+      }
+    ]
+  }
+]

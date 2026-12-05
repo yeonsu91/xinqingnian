@@ -1,0 +1,44 @@
+{
+  "referenceGenerations": 2,
+  "approvedOriginalEdits": 0,
+  "separatelyBilledServiceCalls": 0,
+  "modelVersionAndAccountUnits": "not returned",
+  "images": [
+    {
+      "asset": "pin",
+      "tool": "OpenAI ImageGen built-in",
+      "source": "art/pin-source.png",
+      "resolution": [
+        1263,
+        1245
+      ],
+      "reference": "public/assets/art/investigation-reader.png",
+      "crop": [
+        1520,
+        90,
+        2510,
+        1070
+      ],
+      "sha256": "24fc3c066a5a3ffe3d00ebfef5727bcd03085ad52cdbf444f0516ccc08b9bab9",
+      "prompt": "Create ONE small domed brass map tack head for an old archive evidence board. Looking directly at the head, in subtle relief; round burnished shallow dome with a fine rolled rim, authentic dark edge, light hand wear and warm amber highlight at upper left like the brass in the supplied reference. Only head and a tiny hint of neck at bottom, NOT an exposed spike, no needle, no screws or other elements. Neat simple legible silhouette, entire object centered isolated in transparent RGBA, narrow even transparent margin. No lettering, background, or shadow cast on a background. Historical hand-painted realistic game sprite."
+    },
+    {
+      "asset": "plate",
+      "tool": "OpenAI ImageGen built-in",
+      "source": "art/plate-source.png",
+      "resolution": [
+        2172,
+        724
+      ],
+      "reference": "public/assets/art/investigation-reader.png",
+      "crop": [
+        1520,
+        90,
+        2510,
+        1070
+      ],
+      "sha256": "51a5e73484ba42e5f5913e3b168fde6c80d6e0eb2fa499316a646d99e114a0f9",
+      "prompt": "One single wide and low horizontal, physically pressable blank brass verification key for an early 20th-century archival instrument, front elevation viewed almost straight on. A handsome wide flat elongated capsule of brushed matte light brass with slightly clipped and curved ends, lightly tarnished, a shallow raised rim and thin dark backing lip visible below, tiny countersunk slotted screws only at far end of mounting ears. Leave a broad quiet center to receive a dark engraved inscription separately. Amber light top-left, highly realistic antique brass wear like the provided instrument reference. Subtle and functional, not ornate. One hardware object only, whole object fits with transparent margin, aspect ~4 to 1. No text, letters, digits, icon, furniture, background or external drop shadow. Isolated transparent PNG."
+    }
+  ]
+}

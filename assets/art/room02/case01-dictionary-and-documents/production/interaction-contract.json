@@ -1,0 +1,98 @@
+{
+  "scope": "CASE 01 제작 명세 / 정적 상태와 차후 입력 연결",
+  "rooms": {
+    "cabinetItem": "선택한 문서 ID를 조사 책상으로 전달",
+    "desk": "선택한 원본 1점만 중앙에 놓고 좌측에서 제외",
+    "close": "최상단 열람층만 닫고 호출 화면·작품·페이지·포커스를 복원",
+    "folders": "직접 번역 관계 6개가 검증되고 오답 0일 때 열림. F2의 우측 네 위치는 비활성"
+  },
+  "directory": {
+    "shuffle": "새 게임 한 번 15명 전체를 섞어 7·8 배분. 현재 게임의 저장값 재사용",
+    "previewOrder": "production/directory.json",
+    "selection": "플레이어가 고른 사람만 대조하고 오답은 선택 해제. 겹침·호버는 카드 등록을 유발하지 않음"
+  },
+  "marks": {
+    "states": [
+      "미확보",
+      "확보",
+      "식별"
+    ],
+    "evidenceKey": [
+      "workId",
+      "signatureId"
+    ],
+    "M-03": {
+      "act1And2": "SIG-TR-04",
+      "act3": "SIG-TR-03",
+      "sameSide": true,
+      "sequence": "free",
+      "partial": "작품 1개·식별한 사람 1명",
+      "both": "작품 1개·사람 2명·수동 번역 관계 2개 후보, 자동 연결 0"
+    },
+    "M-04": {
+      "base": "shared/signs/soft.png",
+      "lensOnly": "shared/signs/lens.png",
+      "click": "포인터를 논리 좌표로 역변환 → 렌즈 개구부 내부 및 선명 사인 알파 교차 확인 → 직접 클릭",
+      "onPass": "미확보 상태 유지",
+      "onExit": "확대경 슬롯 3 복귀",
+      "inspectionMasks": {
+        "outside": {
+          "visibleSharpAlphaFraction": 0.0,
+          "browserSharpChangedPixels": 0,
+          "changedOutsidePhysicalAperture": 0,
+          "claimOnPass": false,
+          "mask": "production/masks/M-04-outside.png",
+          "origin": [
+            1372.5,
+            640.5
+          ]
+        },
+        "partial": {
+          "visibleSharpAlphaFraction": 0.4233,
+          "browserSharpChangedPixels": 730,
+          "changedOutsidePhysicalAperture": 0,
+          "claimOnPass": false,
+          "mask": "production/masks/M-04-partial.png",
+          "origin": [
+            1136.5,
+            640.5
+          ]
+        },
+        "center": {
+          "visibleSharpAlphaFraction": 1.0,
+          "browserSharpChangedPixels": 1750,
+          "changedOutsidePhysicalAperture": 0,
+          "claimOnPass": false,
+          "mask": "production/masks/M-04-center.png",
+          "origin": [
+            1066.5,
+            640.5
+          ]
+        }
+      }
+    },
+    "M-05": {
+      "pageCount": 2,
+      "discoveryPage": 2,
+      "signature": "SIG-TR-06",
+      "page1Sharp": false,
+      "restorePageSeparatelyFromClue": true,
+      "preface": "FINAL CASE II 성공 뒤 공개"
+    }
+  },
+  "inventoryOrder": [
+    "조사 노트",
+    "판독지",
+    "확대경",
+    "페이퍼 나이프",
+    "열쇠"
+  ],
+  "unverifiedRuntime": [
+    "조작 범위 최종 촉감",
+    "선택·오답·반복·중복등록",
+    "렌즈 자유이동·직접 클릭",
+    "양방향 넘김·최상위 복귀",
+    "진행 저장·재접속·순열 유지",
+    "음향 동기화"
+  ]
+}

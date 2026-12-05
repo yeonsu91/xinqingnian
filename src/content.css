@@ -1,0 +1,121 @@
+/* CASE 03. Paper, brass and the desk stay in the 1920 × 1080 room coordinate system. */
+.r2 button.c3-next {position:absolute;right:76px;bottom:53px;padding:12px 8px 10px 26px;color:#5b412c;font:26px var(--room-ko);border-bottom:1px solid #99774d}
+.c3-next span {padding-left:12px}.b2-result {transform-origin:5% center;backface-visibility:hidden}
+.r2-x.content-report {left:1540px;top:123px}
+.c3-report h1 {margin-bottom:26px}.c3-report section+section {margin-top:30px}
+.r2 .c3-pocket {position:absolute;left:132px;bottom:64px;width:384px;height:87px;isolation:isolate;transform:rotate(-2deg);color:#533d2a;font-size:22px;letter-spacing:.035em}
+.c3-pocket::before {content:'';position:absolute;inset:0;background:#b49565 url('/xinqingnian/assets/art/room02/case01-folders-and-supplement/layers/envelope-cover.png') center bottom/135% 210%;border:1px dashed #876b42;border-top:2px solid #987343;box-shadow:0 3px 5px #442c1770;z-index:1}
+.c3-pocket span {z-index:2;position:relative}.c3-pocket-key {position:absolute;width:192px;left:12px;top:-29px;rotate:-8deg;filter:drop-shadow(1px 3px 3px #30221180)}
+.examined .c3-pocket-key {top:-43px}.c3-pocket:disabled {opacity:.78}
+.r2-slot[data-r2=slot-key] img {width:55px;height:auto;rotate:-21deg}.c3-slot-arrival .r2-slot:last-child {border-color:#d7bc87;box-shadow:0 0 9px #eac686}
+.c3-doorbox {position:absolute;container-type:inline-size;pointer-events:none}
+.c3-plate {position:absolute;left:10%;top:35.7%;width:23%;height:13%;display:grid;place-items:center;text-align:center;white-space:nowrap;font:500 1.9cqw var(--room-ko);color:#382513;text-shadow:0 .12cqw .12cqw #c7aa6d}
+.c3-depth,.c3-door {position:absolute;inset:0}
+.c3-depth {background:#2d1a0f url('/xinqingnian/assets/art/room02/case01-cabinet-runtime/empty-interior.png') center/100% 100%;box-shadow:inset 0 1cqw 2cqw #130d06}
+.c3-depth img {position:absolute;left:29%;top:52%;width:45%;height:28%;transform:perspective(500px) rotateX(26deg) rotate(-5deg);filter:brightness(.83) drop-shadow(0 2px 2px #190c09)}
+.c3-door {background:url('/xinqingnian/assets/art/room02/case03-reading/door-front.png') center/100% 100%;transform-origin:left center;border-left:.45cqw solid #35220e;box-shadow:0 0 1cqw #26170b}
+.c3-door.opened {transform:perspective(2200px) rotateY(-105deg)}
+.c3-inserted {position:absolute;left:72.5%;top:43.5%;width:8%;height:12%;transform-origin:72% 50%;filter:drop-shadow(.35cqw .3cqw .2cqw #281b0d)}
+.c3-inserted img {width:165%;height:100%;object-fit:fill;clip-path:inset(0 44% 0 0)}
+.opened .c3-inserted {rotate:90deg}
+.r2 .c3-door-target,.r2 .c3-keyhole,.r2 .c3-packet-target {position:absolute}
+.c3-keyhole {left:1230px;top:452px;width:245px;height:210px;border-radius:50%}
+.c3-packet-target {left:575px;top:503px;width:775px;height:367px}
+.r2 button.c3-close {position:absolute;right:70px;top:98px;font:41px var(--room-ko);width:60px;height:60px;color:#eee0c1;text-shadow:0 2px 4px #170e08;z-index:3}
+.c3-envelope {position:absolute;left:366px;top:220px;width:1188px;height:610px;filter:drop-shadow(7px 16px 10px #140c0999)}
+.c3-envelope.opened {left:541px;top:96px;width:838px;height:847px}
+.c3-envelope>img {width:100%;height:100%}
+.c3-envelope .c3-packet-title {position:absolute;left:22%;top:62%;width:56%;padding:15px 0;text-align:center;font:38px var(--room-ko);letter-spacing:.12em;color:#563921}
+.c3-envelope.opened .c3-packet-title {top:37%;border-bottom:1px solid #856e4c}
+.c3-envelope .c3-seam {position:absolute;left:3%;right:3%;top:-1%;height:84px;touch-action:none;cursor:crosshair}
+.c3-seam i {display:block;height:2px;margin:0 12px;border-top:2px dashed #6e4824a8}
+.c3-seam.started i,.c3-seam.drawing i {background:linear-gradient(to right,#4d260e var(--ink,8%),transparent 0);height:4px}
+.c3-heading {position:absolute;left:62px;top:65px;text-shadow:0 2px 6px #150b05}
+.c3-heading small {font:19px 'Special Elite',var(--ui);letter-spacing:.13em;color:#cfaf7e}
+.c3-heading h2 {font:normal 38px var(--room-ko);margin:7px 0;color:#f5e2be}
+.c3-files,.c3-deck {position:absolute;display:flex;flex-direction:column}
+.c3-files {left:51px;top:248px;width:295px;gap:17px}
+.r2 .c3-file,.r2 .c3-card,.r2 .c3-copy,.r2 .c3-place.attached {background:url('/xinqingnian/assets/art/room02/case01-dictionary-and-documents/layers/comparison-slip.png') center/100% 100%;filter:drop-shadow(2px 5px 4px #150b0780);color:#352519}
+.r2 .c3-file {min-height:98px;padding:12px 25px;text-align:left;transform:rotate(-1.8deg)}
+.c3-file:nth-child(even) {transform:rotate(.9deg)}
+.c3-file span {display:block;font:normal 24px/1.2 var(--han)}.c3-file small {display:block;font:19px/1.4 var(--room-ko);margin-top:3px}
+.r2 .c3-file:focus-visible {outline:2px solid #e0bf7e}
+.c3-paper {position:absolute;top:175px;height:677px;box-sizing:border-box;color:#33251a;background:url('/xinqingnian/assets/art/room02/case01-dictionary-and-documents/layers/M-02-paper.png') center/100% 100%;filter:drop-shadow(3px 7px 6px #140b0980)}
+.c3-original {left:380px;width:512px;padding:41px 45px 30px;transform:rotate(-.45deg)}.c3-ruling {left:922px;width:481px;padding:41px 34px 21px;transform:rotate(.35deg)}
+.c3-paper h2,.c3-paper h3 {margin:0;font-weight:normal}.c3-paper h2 {font-size:34px;line-height:1.4}.c3-paper h2[lang] {font-family:var(--han);font-size:38px}
+.c3-original h3 {font-size:22px}
+.c3-kicker {font:18px var(--room-ko);margin:14px 0 23px;color:#644c33;border-bottom:1px solid #89694399;padding-bottom:14px}
+.r2 .c3-line {display:block;width:100%;min-height:108px;text-align:left;font:24px/1.53 var(--room-ko);word-break:keep-all;color:#322018;touch-action:none}
+.c3-line span {padding-bottom:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.c3-line.ink span {background:linear-gradient(178deg,#953827,#ac3827 63%,#8c3022) left bottom/var(--ink,100%) 2.3px no-repeat}
+.r2 .c3-pencil {position:absolute;bottom:24px;right:21px;width:158px;height:80px;color:#6e3829;font-size:19px}
+.c3-pencil img {position:absolute;right:22px;top:-9px;width:19px;height:92px;rotate:30deg;filter:drop-shadow(2px 3px 2px #5a382e80)}
+.c3-pencil span {position:absolute;bottom:16px;left:5px}.c3-pencil[aria-pressed=true] span {text-decoration:underline;text-underline-offset:5px}
+.c3-original:has(.c3-pencil[aria-pressed=true]) .c3-line {cursor:crosshair}
+.c3-ruling h2 {font-size:30px}.c3-ruling .c3-kicker {margin:10px 0 20px}
+.c3-pair {margin:0 0 24px}.c3-pair h3 {font-size:20px;line-height:1.45;color:#6a4c34}
+.r2 .c3-copy,.c3-empty {width:100%;min-height:108px;margin:3px 0 8px;padding:11px 20px;text-align:left;font:23px/1.45 var(--room-ko);word-break:keep-all;box-sizing:border-box}
+.c3-empty {border:1px dashed #987d5870;display:flex;align-items:center;color:#755e43;font-size:20px}
+.r2 .c3-place {width:100%;height:52px;text-align:left;color:#715637;padding:6px 18px;border-bottom:1px dotted #7e633d;font-size:20px}
+.r2 .c3-place.attached {text-align:center;font-size:23px;border:0}
+.c3-copy:hover,.c3-place.attached:hover {transform:translateY(-2px)}
+.c3-board-mini {position:absolute;left:1462px;top:110px;width:352px;height:129px;pointer-events:none}
+.c3-board-mini svg {width:100%;height:100%;background:url('/xinqingnian/assets/art/investigation-board.png') center/100% 100%}
+.c3-deck {left:1441px;top:253px;width:391px;gap:8px}
+.r2 .c3-card {min-height:92px;width:100%;text-align:left;padding:9px 23px;touch-action:none;word-break:keep-all;transform:rotate(.7deg)}
+.c3-card:nth-child(even) {transform:rotate(-.65deg)}
+.c3-card strong,.c3-card small {display:block;font-weight:normal}.c3-card strong {font-size:23px}.c3-card small {font:17px/1.45 var(--room-ko);margin-top:2px;color:#57412f}
+.c3-card:disabled {filter:brightness(.77)}.r2 .c3-card[aria-pressed=true] {transform:translateX(-11px);filter:drop-shadow(0 0 4px #f2cc86)}
+.r2 .c3-floating {position:absolute;width:300px;pointer-events:none;z-index:5;opacity:.95}
+.c3-instruction {position:absolute;bottom:72px;left:410px;right:330px;text-align:center;color:#f5dfb8;font:23px/1.5 var(--room-ko);margin:0;text-shadow:0 2px 4px #1b0c03,0 0 9px #170d08;background:radial-gradient(ellipse,#22160cbc,transparent 74%);padding:8px;pointer-events:none}
+.c3-door-target:focus-visible,.c3-keyhole:focus-visible,.c3-packet-target:focus-visible {outline:2px solid #ebd19c}
+
+
+.r2 .c3-line {position:relative}
+.c3-line .c3-stroke {position:absolute;height:2.3px;background:#a03927;pointer-events:none;transform:scaleX(0);transform-origin:left center}
+.c3-original:has(.c3-pencil[aria-pressed=true]) .c3-line {cursor:url('/xinqingnian/assets/art/room02/case03-reading/pencil-cursor.png') 0 42,crosshair}
+.c3-original .c3-kicker {margin-bottom:37px}
+.r2 .c3-board-mini {pointer-events:auto;cursor:zoom-in;padding:0}
+.c3-board-mini svg {pointer-events:none}
+.c3-pad {position:absolute;left:1450px;top:822px;width:184px;height:96px;object-fit:contain;filter:drop-shadow(2px 4px 3px #20110b80)}
+.r2 .c3-stamp {position:absolute;left:1674px;top:754px;width:146px;height:198px;z-index:3;color:#f1ddba;font:21px var(--room-ko);text-shadow:0 2px 4px #261409}
+.c3-stamp img {position:absolute;left:22px;bottom:28px;width:101px;height:149px;object-fit:contain;filter:drop-shadow(2px 4px 3px #20110b80)}
+.c3-stamp span {position:absolute;bottom:0;inset-inline:0}
+.c3-verdict {font:600 17px/1.2 var(--room-ko);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.c3-verdict.confirmed {color:#365338}.c3-verdict.retry {color:#784706}
+.c3-verdict i {display:inline-block;width:7px;height:13px;transform:rotate(40deg);border:solid currentColor;border-width:0 2px 2px 0;margin:-4px 3px 0}
+.c3-copy .c3-verdict {display:flex;margin-bottom:2px}.c3-place .c3-verdict {margin-left:14px}
+.r2 .c3-copy:has(.c3-verdict) {font-size:21px;line-height:1.4}.c3-copy:disabled:hover,.c3-place:disabled:hover {transform:none}
+.c3-imprint,.c3-file-seal {color:#973c2c;border:3px double #9c4432;transform:rotate(-7deg);font:600 22px var(--room-ko);padding:3px 8px;position:absolute;right:41px;bottom:24px}
+.c3-file-seal {font-size:16px;right:19px;bottom:11px}.c3-flight {z-index:6;pointer-events:none}
+.r2-leaf.c3-verified-detail {padding-top:56px}
+.r2-leaf.c3-verified-detail h1 {margin:12px 0 22px;padding-bottom:13px;font-size:37px}
+.r2-leaf.c3-verified-detail section+section {margin-top:20px}
+.r2-leaf.c3-verified-detail section h2 {margin-bottom:6px;font-size:24px}
+.r2-leaf.c3-verified-detail section p {font:24px/1.5 var(--room-ko)}
+.r2-leaf.c3-verified-detail .c3-detail-pairs p {font:22px/1.5 var(--room-ko);margin-top:7px}
+.b2-legend .c3-theme-legend::before {border:0;border-radius:0;border-top:3px dashed #ddc27f;width:27px;height:0;background:none}
+.c3-detail-pairs {border-top:1px solid #9b805e;margin-top:12px;padding-top:6px}.c3-detail-pairs p {font-size:20px;line-height:1.38;margin:5px 0}
+.r2 .c3-register {left:68px;top:744px;width:263px;height:178px}
+.c3-register-spread {position:absolute;left:240px;top:150px;width:1148px;height:726px;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;column-gap:57px;padding:46px 68px 45px 74px;color:#3a2a1d;background:url('/xinqingnian/assets/art/room02/publication-index/layers/open-volume.png') center/100% 100%;filter:drop-shadow(5px 9px 6px #20140d88);transform-origin:45% center}
+.c3-register-spread h2 {font:31px var(--room-ko);margin:0 0 10px;color:#58412b}
+.c3-register-spread section+section h2 {font-size:23px;line-height:40px}
+.c3-register-spread ol {list-style:none;padding:0;margin:0}
+.c3-register-spread li {padding:4px 0 3px;border-top:1px solid #9b815e85;word-break:keep-all}
+.c3-register-spread li b,.c3-top-copy b {font:24px/1.18 var(--han);display:block}
+.c3-register-spread li span {display:block;font:20px/1.18 var(--room-ko)}
+.c3-register-spread li small {display:block;color:#655337;font:18px/1.18 var(--room-ko)}
+.c3-register-spread .c3-imprint {bottom:40px;left:394px;right:auto}
+.c3-copy-stack {position:absolute;left:1441px;top:349px;width:375px;height:184px}
+.c3-top-copy {position:absolute;inset:0;padding:22px 32px;background:url('/xinqingnian/assets/art/room02/case01-folders-and-supplement/layers/comparison-slip.png') center/100% 100%;color:#44301f;filter:drop-shadow(1px 3px 1px #301d14a1);display:flex;flex-direction:column;justify-content:center}
+.c3-copy-stack:not(.empty)::before {content:'';position:absolute;inset:5px -3px -5px 4px;background:inherit;background-image:url('/xinqingnian/assets/art/room02/case01-folders-and-supplement/layers/comparison-slip.png');background-size:100% 100%;transform:rotate(1deg)}
+.c3-top-copy span {font:21px/1.4 var(--room-ko)}.c3-top-copy small {font:19px var(--room-ko);margin-top:9px}
+.c3-copy-stack.empty .c3-top-copy {visibility:hidden}.c3-ledger-flight {opacity:0;z-index:2;pointer-events:none}
+.c3-returning-cover {position:absolute;left:540px;top:354px;width:557px;height:377px;opacity:0;pointer-events:none}
+.c3-register-spread:has(+.c3-copy-stack) {animation:c3-unfold .4s ease-out}
+@keyframes c3-unfold {from {opacity:.6;transform:perspective(1800px) rotateY(-13deg)} to {opacity:1;transform:none}}
+.stage[data-reduced=true] .c3-register-spread {animation:none}
+.r2 .c3-theme-lever {left:1599px}
+.r2 .r2-x.theme-result {left:1540px;top:123px}
+.c3-result h1 {margin-bottom:29px}
+.c3-card-rest {height:92px;margin:0 8px;background:linear-gradient(97deg,#3c25171c,#1f100c38);box-shadow:inset 0 1px 1px #3320153d}

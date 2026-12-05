@@ -1,0 +1,37 @@
+{
+  "unit": "1920×1080 · 실제 패턴과 마스크는 geometry.json 참조",
+  "pin": {
+    "screenRadiusAtFit": 17,
+    "precedence": "pin circle subtracts from draggable card body in local coordinates",
+    "directions": [
+      "translator to work",
+      "work to translator"
+    ],
+    "alternative": "first pin click then second pin click",
+    "cancel": "Esc, blank or same type",
+    "deduplicate": "(TRANSLATES, translatorId, workId)"
+  },
+  "edge": {
+    "pending": "동일한 보통 붉은 실. 연결 순간 피드백 없음",
+    "fixed": "검증 후 장력과 핀 감김. 삭제 불가",
+    "wrong": "일괄 검증 후에만 점선. quadratic path의 화면상 8px 이내 중 핀과 카드 몸체를 제외한 부분을 제거 영역 초안으로 사용",
+    "empty": "카드·핀·점선 밖은 화면 이동"
+  },
+  "locks": {
+    "folders": "여섯 직접 정답 모두 고정, 잔여 오답·미검증 0",
+    "degree": "다섯 문서 식별·직접 6고정·4묶음 부착·12도착·고유 ID 24/18 일치·오답/미확정/중복 0, 다음에 수동 레버"
+  },
+  "analysis": {
+    "panZoom": "이동·줌은 카메라만 변경. 전체 맞춤은 원래 보드 프레임. 종이 위치와 분석 위치 별도 보존",
+    "hover": "작품 두 제목만 1표. 툴팁 입력 없음. 공동 작품은 두 번역 관계 모두 강조. 이탈은 기존 시야·선택 복귀",
+    "click": "작품 상세로 이동. X는 호출면 복귀",
+    "leverPlacement": "lever-placement.json · 모든 자세에서 직립축과 명판의 중심 X는 503 논리 px"
+  },
+  "report": {
+    "firstAnalysis": "5.0–5.4초 최초 자동 열람 한 번",
+    "repeat": "자동 열람 없이 동일 결과에서 정지",
+    "close": "DEGREE 보드 및 기존 시야",
+    "pageCorner": "다음 장 직접 넘김으로만 CASE 02 진입"
+  },
+  "allInteractionTesting": "정적 검토용 좌표와 상태. 실제 입력·시간·저장 복구는 후속 실기"
+}

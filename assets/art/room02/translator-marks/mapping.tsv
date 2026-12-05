@@ -1,0 +1,16 @@
+인물 ID	한자	독음	사인 ID	검수용 역할	적용 위치	획의 특징	SVG	고해상도 PNG	문서 PNG	사전 PNG	렌즈 PNG
+TR-01	震瀛	진영	SIG-TR-01	graphTranslator	M-01 본문 아래, F-01	긴 되감기와 낮게 열린 끝획	masters/SIG-TR-01.svg	png/master/SIG-TR-01.png	png/document/SIG-TR-01.png	png/directory/SIG-TR-01.png	png/lens/SIG-TR-01.png
+TR-02	周作人	주작인	SIG-TR-02	graphTranslator	M-02 마지막 줄 아래, F-02	높은 왼고리 뒤로 낮아지는 두 굽이	masters/SIG-TR-02.svg	png/master/SIG-TR-02.png	png/document/SIG-TR-02.png	png/directory/SIG-TR-02.png	png/lens/SIG-TR-02.png
+TR-03	胡適	호적	SIG-TR-03	graphTranslator	M-03 제3막, F-03	층진 가로획과 길게 떨어지는 사획	masters/SIG-TR-03.svg	png/master/SIG-TR-03.png	png/document/SIG-TR-03.png	png/directory/SIG-TR-03.png	png/lens/SIG-TR-03.png
+TR-04	羅家倫	나가륜	SIG-TR-04	graphTranslator	M-03 제1·2막	왼쪽 작은 매듭과 갈라진 머리, 길게 내린 오른획	masters/SIG-TR-04.svg	png/master/SIG-TR-04.png	png/document/SIG-TR-04.png	png/directory/SIG-TR-04.png	png/lens/SIG-TR-04.png
+TR-05	劉叔雅	유숙아	SIG-TR-05	graphTranslator	M-04 렌즈 안 선명 사인 직접 조사	위가 열린 넓은 사발형 곡선과 사선 가로지름	masters/SIG-TR-05.svg	png/master/SIG-TR-05.png	png/document/SIG-TR-05.png	png/directory/SIG-TR-05.png	png/lens/SIG-TR-05.png
+TR-06	魯迅	노신	SIG-TR-06	graphTranslator	M-05 둘째 장	각지게 꺾인 두 획과 아래로 되치는 꼬리	masters/SIG-TR-06.svg	png/master/SIG-TR-06.png	png/document/SIG-TR-06.png	png/directory/SIG-TR-06.png	png/lens/SIG-TR-06.png
+TR-07	張菘年	장숭년	SIG-TR-07	graphTranslator	F-04	갈라진 두 기둥 아래의 긴 받침	masters/SIG-TR-07.svg	png/master/SIG-TR-07.png	png/document/SIG-TR-07.png	png/directory/SIG-TR-07.png	png/lens/SIG-TR-07.png
+REF-01	嚴復	엄복	SIG-REF-01	directoryOnly	사전 대조	작은 윗고리에서 떨어지는 굵은 획과 비스듬한 두 끝선	masters/SIG-REF-01.svg	png/master/SIG-REF-01.png	png/document/SIG-REF-01.png	png/directory/SIG-REF-01.png	png/lens/SIG-REF-01.png
+REF-02	陳獨秀	진독수	SIG-REF-02	directoryOnly	사전 대조	짧은 점획과 대각선으로 흘러내리는 두 단	masters/SIG-REF-02.svg	png/master/SIG-REF-02.png	png/document/SIG-REF-02.png	png/directory/SIG-REF-02.png	png/lens/SIG-REF-02.png
+REF-03	劉半農	유반농	SIG-REF-03	directoryOnly	사전 대조	낮은 왼고리와 오른쪽의 곧게 내리는 획	masters/SIG-REF-03.svg	png/master/SIG-REF-03.png	png/document/SIG-REF-03.png	png/directory/SIG-REF-03.png	png/lens/SIG-REF-03.png
+REF-04	沈性仁	심성인	SIG-REF-04	directoryOnly	사전 대조	두 번 내려찍은 획과 높게 떠나는 실선	masters/SIG-REF-04.svg	png/master/SIG-REF-04.png	png/document/SIG-REF-04.png	png/directory/SIG-REF-04.png	png/lens/SIG-REF-04.png
+REF-05	雁冰	안빙	SIG-REF-05	directoryOnly	사전 대조	긴 머리획 아래 작은 안쪽 고리와 아래꼬리	masters/SIG-REF-05.svg	png/master/SIG-REF-05.png	png/document/SIG-REF-05.png	png/directory/SIG-REF-05.png	png/lens/SIG-REF-05.png
+REF-06	凌霜	능상	SIG-REF-06	directoryOnly	사전 대조	비스듬히 포개진 좁은 고리와 위로 긴 끝획	masters/SIG-REF-06.svg	png/master/SIG-REF-06.png	png/document/SIG-REF-06.png	png/directory/SIG-REF-06.png	png/lens/SIG-REF-06.png
+REF-07	李季	이계	SIG-REF-07	directoryOnly	사전 대조	깊게 늘어진 왼쪽 세로 고리와 짧은 마침획	masters/SIG-REF-07.svg	png/master/SIG-REF-07.png	png/document/SIG-REF-07.png	png/directory/SIG-REF-07.png	png/lens/SIG-REF-07.png
+REF-08	鄭振鐸	정진탁	SIG-REF-08	directoryOnly	사전 대조	넓은 아치와 아래쪽의 서로 떨어진 두 필선	masters/SIG-REF-08.svg	png/master/SIG-REF-08.png	png/document/SIG-REF-08.png	png/directory/SIG-REF-08.png	png/lens/SIG-REF-08.png

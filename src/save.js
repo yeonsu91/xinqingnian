@@ -1,0 +1,97 @@
+import { restoreInvestigation } from './investigation-state.js';
+import { answers, dialogue, newVisit } from './story.js';
+
+const key = 'new-youth-archive:v1';
+// Another open game tab can finish a committed delivery while this tab is idle.
+let lastSnapshot;
+function readerCheckpoint(reader){
+  if(reader?.timelineReported)return 16;
+  if(reader?.timeline==='running')return 15;
+  if(reader?.batch==='filed')return 14;
+  if(reader?.batch==='sending')return 1+(reader.copies?.length||0);
+  return 0;
+}
+export const defaults = { music: 35, effects: 65, speed: 30, reduced: false };
+export const speeds = [50, 30, 15, 0];
+
+const steps = [
+  'intro', 'branch', 'common', 'waitMagazine', 'magazine', 'waitReport', 'report',
+  'mission', 'why', 'brief', 'permit', 'farewell', 'done',
+];
+
+function restoreVisit(value) {
+  if (!value || typeof value !== 'object') return newVisit();
+  const index = steps.indexOf(value.step);
+  const hasAnswer = Number.isInteger(value.answer) && Boolean(answers[value.answer]);
+  if (index < 0 || (index > 0 && !hasAnswer)) return newVisit();
+  const visit = {
+    step: value.step,
+    line: 0,
+    revealed: value.revealed === true,
+    answer: index > 0 ? value.answer : null,
+    magazine: index >= steps.indexOf('waitReport'),
+    report: index >= steps.indexOf('mission'),
+    mission: index >= steps.indexOf('brief'),
+    permit: index >= steps.indexOf('farewell'),
+    farewell: value.step === 'done',
+    stamped: index >= steps.indexOf('permit') && (value.stamped === true || index >= steps.indexOf('farewell')),
+  };
+  const length = dialogue(visit)?.length ?? 1;
+  if (Number.isInteger(value.line) && value.line >= 0 && value.line < length) visit.line = value.line;
+  return visit;
+}
+
+function volume(value, fallback) {
+  return Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : fallback;
+}
+
+export function readSave() {
+  let data;
+  try { lastSnapshot=localStorage.getItem(key);data=JSON.parse(lastSnapshot); } catch { /* storage may be disabled */ }
+  const main = restoreVisit(data?.main);
+  const completed = main.step === 'done';
+  const entered = data?.entered === true || completed;
+  const replay = completed && data?.replay ? restoreVisit(data.replay) : null;
+  const room02 = restoreInvestigation(completed ? data?.room02 : {puzzle:{study:{order:data?.room02?.puzzle?.study?.order}}});
+  const epilogue=room02.puzzle.final.report?.epilogue;
+  const current = epilogue && epilogue.phase!=='done' ? 'epilogue' : completed && room02.entered && data?.screen === 'investigation' ? 'investigation' : entered && data?.screen === 'interrogation' && (!completed || replay)
+    ? 'interrogation' : 'archive';
+  return {
+    entered,
+    room02,
+    screen: entered ? current : 'exterior',
+    main,
+    replay: replay?.step === 'done' ? null : replay,
+    settings: {
+      music: volume(data?.settings?.music, defaults.music),
+      effects: volume(data?.settings?.effects, defaults.effects),
+      speed: speeds.includes(data?.settings?.speed) ? data.settings.speed : defaults.speed,
+      reduced: data?.settings?.reduced === true,
+    },
+  };
+}
+
+export function writeSave(state) {
+  const complete = state.main.farewell && state.main.permit;
+  try {
+    const latest=localStorage.getItem(key);
+    if(latest && latest!==lastSnapshot){
+      let puzzle,previous;
+      try {puzzle=JSON.parse(latest)?.room02?.puzzle;previous=JSON.parse(lastSnapshot)?.room02?.puzzle;} catch { /* a damaged old save can be replaced */ }
+      const otherContent=puzzle?.content;
+      const newerContent=otherContent?.started && JSON.stringify(otherContent)!==JSON.stringify(previous?.content);
+      const newerFinal=puzzle?.final?.started && JSON.stringify(puzzle.final)!==JSON.stringify(previous?.final);
+      if(newerFinal || newerContent || readerCheckpoint(puzzle?.reader)>readerCheckpoint(state.room02?.puzzle?.reader)){
+        window.location.reload();
+        return false;
+      }
+    }
+    const next=JSON.stringify({
+      ...state,
+      interrogationComplete: complete,
+      cutawayVisible: complete,
+      investigationAccess: complete,
+    });
+    localStorage.setItem(key,next);lastSnapshot=next;
+  } catch { /* continue playing when storage is unavailable */ }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110e">
+  <meta name="description" content="번역 그 너머. AI 시대, 우리는 무엇을 번역할 것인가.">
+  <title>新青年 事件簿(신청년 사건부): 사상의 흔적</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/xinqingnian/src/style.css">
+  <link rel="stylesheet" href="/xinqingnian/src/investigation.css">
+  <link rel="stylesheet" href="/xinqingnian/src/content.css">
+  <link rel="stylesheet" href="/xinqingnian/src/final.css">
+  <link rel="stylesheet" href="/xinqingnian/src/research-report.css">
+  <link rel="stylesheet" href="/xinqingnian/src/epilogue.css">
+  <script type="module" src="/xinqingnian/src/app.js"></script>
+</head>
+<body>
+  <main id="stage" class="stage" data-screen="loading" aria-label="신청년 기록관">
+    <div id="scene" class="scene"></div>
+    <header id="hud" class="hud" hidden>
+      <button type="button" id="open-settings" title="설정" class="settings-button" aria-label="설정"
+              aria-haspopup="dialog" aria-controls="settings"></button>
+    </header>
+    <div id="blackout" class="blackout" aria-hidden="true"></div>
+    <div class="sr-only" role="status" id="announcer"></div>
+    <dialog id="settings" class="settings" aria-labelledby="settings-title">
+      <div class="settings-heading">
+        <h2 id="settings-title" tabindex="-1">설정</h2>
+        <button type="button" class="close-button" data-close-settings aria-label="설정 닫기">×</button>
+      </div>
+      <div class="settings-fields">
+        <label class="volume-field" for="music"><span>배경음악 볼륨</span><output id="music-value" for="music"></output><input type="range" id="music" min="0" max="100" step="1"></label>
+        <label class="volume-field" for="effects"><span>효과음 볼륨</span><output id="effects-value" for="effects"></output><input type="range" id="effects" min="0" max="100" step="1"></label>
+        <label class="setting-row" for="speed"><span>대사 출력 속도</span><select id="speed"><option value="50">느리게</option><option value="30">보통</option><option value="15">빠르게</option><option value="0">즉시</option></select></label>
+        <label class="setting-row" for="reduced"><span>점멸 및 모션 효과 줄이기</span><input type="checkbox" id="reduced"></label>
+      </div>
+      <button type="button" class="settings-action" id="fullscreen">전체 화면으로 전환</button>
+      <button type="button" class="settings-action" id="return-archive">기록관으로 돌아가기</button>
+    </dialog>
+  </main>
+</body>
+</html>

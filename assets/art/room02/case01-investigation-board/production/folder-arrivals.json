@@ -1,0 +1,276 @@
+{
+  "F-01": {
+    "translator": "TR-01",
+    "works": [
+      "W-06",
+      "W-07",
+      "W-08",
+      "W-09",
+      "W-10"
+    ],
+    "approvedReferenceFrames": [
+      {
+        "seconds": 0,
+        "arrived": []
+      },
+      {
+        "seconds": 0.25,
+        "arrived": []
+      },
+      {
+        "seconds": 0.41,
+        "arrived": []
+      },
+      {
+        "seconds": 0.5,
+        "arrived": []
+      },
+      {
+        "seconds": 0.62,
+        "arrived": [
+          "W-06"
+        ]
+      },
+      {
+        "seconds": 0.72,
+        "arrived": [
+          "W-06"
+        ]
+      },
+      {
+        "seconds": 0.74,
+        "arrived": [
+          "W-06",
+          "W-07"
+        ]
+      },
+      {
+        "seconds": 0.86,
+        "arrived": [
+          "W-06",
+          "W-07",
+          "W-08"
+        ]
+      },
+      {
+        "seconds": 0.94,
+        "arrived": [
+          "W-06",
+          "W-07",
+          "W-08"
+        ]
+      },
+      {
+        "seconds": 0.98,
+        "arrived": [
+          "W-06",
+          "W-07",
+          "W-08",
+          "W-09"
+        ]
+      },
+      {
+        "seconds": 1.1,
+        "arrived": [
+          "W-06",
+          "W-07",
+          "W-08",
+          "W-09",
+          "W-10"
+        ]
+      },
+      {
+        "seconds": 1.4,
+        "arrived": [
+          "W-06",
+          "W-07",
+          "W-08",
+          "W-09",
+          "W-10"
+        ]
+      }
+    ],
+    "rule": "기존 1.4초 콘티. 실제 개별 도착 시각은 구현 후 검수."
+  },
+  "F-02": {
+    "translator": "TR-02",
+    "works": [
+      "W-11",
+      "W-12",
+      "W-13",
+      "W-14"
+    ],
+    "approvedReferenceFrames": [
+      {
+        "seconds": 0,
+        "arrived": []
+      },
+      {
+        "seconds": 0.25,
+        "arrived": []
+      },
+      {
+        "seconds": 0.41,
+        "arrived": []
+      },
+      {
+        "seconds": 0.5,
+        "arrived": []
+      },
+      {
+        "seconds": 0.65,
+        "arrived": [
+          "W-11"
+        ]
+      },
+      {
+        "seconds": 0.72,
+        "arrived": [
+          "W-11"
+        ]
+      },
+      {
+        "seconds": 0.8,
+        "arrived": [
+          "W-11",
+          "W-12"
+        ]
+      },
+      {
+        "seconds": 0.94,
+        "arrived": [
+          "W-11",
+          "W-12"
+        ]
+      },
+      {
+        "seconds": 0.95,
+        "arrived": [
+          "W-11",
+          "W-12",
+          "W-13"
+        ]
+      },
+      {
+        "seconds": 1.1,
+        "arrived": [
+          "W-11",
+          "W-12",
+          "W-13",
+          "W-14"
+        ]
+      },
+      {
+        "seconds": 1.4,
+        "arrived": [
+          "W-11",
+          "W-12",
+          "W-13",
+          "W-14"
+        ]
+      }
+    ],
+    "rule": "기존 1.4초 콘티. 실제 개별 도착 시각은 구현 후 검수."
+  },
+  "F-03": {
+    "translator": "TR-03",
+    "works": [
+      "W-15",
+      "W-16"
+    ],
+    "approvedReferenceFrames": [
+      {
+        "seconds": 0,
+        "arrived": []
+      },
+      {
+        "seconds": 0.25,
+        "arrived": []
+      },
+      {
+        "seconds": 0.41,
+        "arrived": []
+      },
+      {
+        "seconds": 0.5,
+        "arrived": []
+      },
+      {
+        "seconds": 0.72,
+        "arrived": []
+      },
+      {
+        "seconds": 0.8,
+        "arrived": [
+          "W-15"
+        ]
+      },
+      {
+        "seconds": 0.94,
+        "arrived": [
+          "W-15"
+        ]
+      },
+      {
+        "seconds": 1.1,
+        "arrived": [
+          "W-15",
+          "W-16"
+        ]
+      },
+      {
+        "seconds": 1.4,
+        "arrived": [
+          "W-15",
+          "W-16"
+        ]
+      }
+    ],
+    "rule": "기존 1.4초 콘티. 실제 개별 도착 시각은 구현 후 검수."
+  },
+  "F-04": {
+    "translator": "TR-07",
+    "works": [
+      "W-17"
+    ],
+    "approvedReferenceFrames": [
+      {
+        "seconds": 0,
+        "arrived": []
+      },
+      {
+        "seconds": 0.25,
+        "arrived": []
+      },
+      {
+        "seconds": 0.41,
+        "arrived": []
+      },
+      {
+        "seconds": 0.5,
+        "arrived": []
+      },
+      {
+        "seconds": 0.72,
+        "arrived": []
+      },
+      {
+        "seconds": 0.94,
+        "arrived": []
+      },
+      {
+        "seconds": 1.1,
+        "arrived": [
+          "W-17"
+        ]
+      },
+      {
+        "seconds": 1.4,
+        "arrived": [
+          "W-17"
+        ]
+      }
+    ],
+    "rule": "기존 1.4초 콘티. 실제 개별 도착 시각은 구현 후 검수."
+  }
+}

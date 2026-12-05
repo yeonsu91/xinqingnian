@@ -1,0 +1,64 @@
+{
+  "logicalFrame": [
+    1920,
+    1080
+  ],
+  "stage": "min(viewWidth/1920,viewHeight/1080) · 가운데 정렬",
+  "gate": {
+    "fixedDirectKeys": [
+      "TRANSLATES:TR-01:W-01",
+      "TRANSLATES:TR-02:W-02",
+      "TRANSLATES:TR-03:W-03",
+      "TRANSLATES:TR-04:W-03",
+      "TRANSLATES:TR-05:W-04",
+      "TRANSLATES:TR-06:W-05"
+    ],
+    "incorrectOrPending": 0,
+    "order": "free"
+  },
+  "document": {
+    "layers": [
+      "layers/folder-inside.png or layers/envelope-inside.png",
+      "layers/type/F-xx.png",
+      "layers/common-mark/F-xx.png"
+    ],
+    "candidateAppearsOnSurfaceOnly": true
+  },
+  "tag": {
+    "layers": [
+      "layers/tag-paper.png",
+      "layers/tag-ink/{person}-name.png",
+      "layers/tag-ink/{person}-mark.png"
+    ],
+    "owner": "active folder only",
+    "inventorySlot": null,
+    "wrongDrop": "same folder working position",
+    "correctDrop": "attach to source · register individual copies at arrival"
+  },
+  "card": {
+    "layers": [
+      "layers/card-paper.png",
+      "layers/card-ink/{work}.png"
+    ],
+    "shadowLayers": "layers/shadows · resting / raised. All shadow canvases have 32px margin; align their origin to object origin minus 32px in both axes; optional review HTML uses scaled CSS shadows."
+  },
+  "registration": {
+    "onAttach": "commit folder ID + expected work IDs",
+    "uniqueRelation": [
+      "TRANSLATES",
+      "translatorId",
+      "workId"
+    ],
+    "onArrival": "new person only if absent; work and relation together",
+    "resume": "source keeps label; resolve only pending work IDs; reuse existing confirmed IDs",
+    "phaseSeconds": [
+      0,
+      0.25,
+      0.5,
+      1.1,
+      1.4
+    ],
+    "individualArrivalTimes": "검토 프레임 예시. 각 묶음에서 0.5 + 0.6 × (i+1)/작품 수 초."
+  },
+  "preview": "정적 콘티용 축소 스냅샷 · 게임판 구동 로직 없음"
+}

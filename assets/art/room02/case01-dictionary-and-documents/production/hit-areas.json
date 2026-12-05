@@ -1,0 +1,5466 @@
+{
+  "coordinateSystem": [
+    1920,
+    1080
+  ],
+  "rect": "x,y,width,height",
+  "priority": [
+    "top open reading layer and its close button",
+    "actual pupil×ink for M-04",
+    "active page point",
+    "desk only with empty modal stack"
+  ],
+  "scenes": {
+    "directory": {
+      "person-REF-05": {
+        "rect": [
+          427.187,
+          242.942,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-07": {
+        "rect": [
+          427.187,
+          319.967,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-04": {
+        "rect": [
+          427.187,
+          396.992,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-06": {
+        "rect": [
+          427.187,
+          474.017,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-05": {
+        "rect": [
+          427.187,
+          551.042,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-04": {
+        "rect": [
+          427.187,
+          628.067,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-03": {
+        "rect": [
+          427.187,
+          705.092,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-02": {
+        "rect": [
+          1010.523,
+          242.942,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-01": {
+        "rect": [
+          1010.523,
+          319.967,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-03": {
+        "rect": [
+          1010.523,
+          396.992,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-06": {
+        "rect": [
+          1010.523,
+          474.017,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-08": {
+        "rect": [
+          1010.523,
+          551.042,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-07": {
+        "rect": [
+          1010.523,
+          628.067,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-01": {
+        "rect": [
+          1010.523,
+          705.092,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-02": {
+        "rect": [
+          1010.523,
+          782.117,
+          477.555,
+          71.89
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1593,
+          101,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "desk-all": {
+      "desk-M-01": {
+        "rect": [
+          79,
+          290,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-02": {
+        "rect": [
+          79,
+          390,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-03": {
+        "rect": [
+          79,
+          490,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-04": {
+        "rect": [
+          79,
+          590,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-05": {
+        "rect": [
+          79,
+          690,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-directory": {
+        "rect": [
+          122,
+          803,
+          295,
+          148
+        ],
+        "role": "번역가 사전 열람",
+        "enabled": true
+      },
+      "desk-magnifier": {
+        "rect": [
+          440,
+          795,
+          75,
+          169
+        ],
+        "role": "확대경 획득",
+        "enabled": true
+      },
+      "board-preview": {
+        "rect": [
+          1445,
+          125,
+          379,
+          151
+        ],
+        "role": "수사 보드 미리보기",
+        "enabled": true
+      },
+      "reserved-F-01": {
+        "rect": [
+          1490,
+          318,
+          320,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-02": {
+        "rect": [
+          1490,
+          438,
+          304,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-03": {
+        "rect": [
+          1490,
+          558,
+          292,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-04": {
+        "rect": [
+          1490,
+          678,
+          210,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "M-01": {
+      "mark-TR-01": {
+        "rect": [
+          759.551,
+          692.036,
+          120.15,
+          74.945
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1301.09,
+          99.5,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "desk-M-01": {
+      "desk-M-02": {
+        "rect": [
+          79,
+          390,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-03": {
+        "rect": [
+          79,
+          490,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-04": {
+        "rect": [
+          79,
+          590,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-05": {
+        "rect": [
+          79,
+          690,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-directory": {
+        "rect": [
+          122,
+          803,
+          295,
+          148
+        ],
+        "role": "번역가 사전 열람",
+        "enabled": true
+      },
+      "board-preview": {
+        "rect": [
+          1445,
+          125,
+          379,
+          151
+        ],
+        "role": "수사 보드 미리보기",
+        "enabled": true
+      },
+      "reserved-F-01": {
+        "rect": [
+          1490,
+          318,
+          320,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-02": {
+        "rect": [
+          1490,
+          438,
+          304,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-03": {
+        "rect": [
+          1490,
+          558,
+          292,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-04": {
+        "rect": [
+          1490,
+          678,
+          210,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "mark-TR-01": {
+        "rect": [
+          752.886,
+          647.777,
+          94.475,
+          58.93
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1256,
+          172,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "M-02": {
+      "mark-TR-02": {
+        "rect": [
+          655.231,
+          674.837,
+          161.838,
+          99.825
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1391.5,
+          99.5,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "desk-M-02": {
+      "desk-M-01": {
+        "rect": [
+          79,
+          290,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-03": {
+        "rect": [
+          79,
+          490,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-04": {
+        "rect": [
+          79,
+          590,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-05": {
+        "rect": [
+          79,
+          690,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-directory": {
+        "rect": [
+          122,
+          803,
+          295,
+          148
+        ],
+        "role": "번역가 사전 열람",
+        "enabled": true
+      },
+      "board-preview": {
+        "rect": [
+          1445,
+          125,
+          379,
+          151
+        ],
+        "role": "수사 보드 미리보기",
+        "enabled": true
+      },
+      "reserved-F-01": {
+        "rect": [
+          1490,
+          318,
+          320,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-02": {
+        "rect": [
+          1490,
+          438,
+          304,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-03": {
+        "rect": [
+          1490,
+          558,
+          292,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-04": {
+        "rect": [
+          1490,
+          678,
+          210,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "mark-TR-02": {
+        "rect": [
+          670.859,
+          634.254,
+          127.254,
+          78.493
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1256,
+          172,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "M-03": {
+      "mark-TR-04": {
+        "rect": [
+          1033.853,
+          512.423,
+          129.243,
+          79.623
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "mark-TR-03": {
+        "rect": [
+          1033.853,
+          682.054,
+          129.243,
+          79.623
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1291.106,
+          99.5,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "desk-M-03": {
+      "desk-M-01": {
+        "rect": [
+          79,
+          290,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-02": {
+        "rect": [
+          79,
+          390,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-04": {
+        "rect": [
+          79,
+          590,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-05": {
+        "rect": [
+          79,
+          690,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-directory": {
+        "rect": [
+          122,
+          803,
+          295,
+          148
+        ],
+        "role": "번역가 사전 열람",
+        "enabled": true
+      },
+      "board-preview": {
+        "rect": [
+          1445,
+          125,
+          379,
+          151
+        ],
+        "role": "수사 보드 미리보기",
+        "enabled": true
+      },
+      "reserved-F-01": {
+        "rect": [
+          1490,
+          318,
+          320,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-02": {
+        "rect": [
+          1490,
+          438,
+          304,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-03": {
+        "rect": [
+          1490,
+          558,
+          292,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-04": {
+        "rect": [
+          1490,
+          678,
+          210,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "mark-TR-04": {
+        "rect": [
+          968.571,
+          506.546,
+          101.624,
+          62.608
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "mark-TR-03": {
+        "rect": [
+          968.571,
+          639.928,
+          101.624,
+          62.608
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1256,
+          172,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "M-04": {
+      "trace-TR-05": {
+        "rect": [
+          1105.846,
+          658.715,
+          56.308,
+          38.57
+        ],
+        "role": "흐린 흔적 조사",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1298.056,
+          95.439,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "desk-M-04": {
+      "desk-M-01": {
+        "rect": [
+          79,
+          290,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-02": {
+        "rect": [
+          79,
+          390,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-03": {
+        "rect": [
+          79,
+          490,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-05": {
+        "rect": [
+          79,
+          690,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-directory": {
+        "rect": [
+          122,
+          803,
+          295,
+          148
+        ],
+        "role": "번역가 사전 열람",
+        "enabled": true
+      },
+      "board-preview": {
+        "rect": [
+          1445,
+          125,
+          379,
+          151
+        ],
+        "role": "수사 보드 미리보기",
+        "enabled": true
+      },
+      "reserved-F-01": {
+        "rect": [
+          1490,
+          318,
+          320,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-02": {
+        "rect": [
+          1490,
+          438,
+          304,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-03": {
+        "rect": [
+          1490,
+          558,
+          292,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-04": {
+        "rect": [
+          1490,
+          678,
+          210,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "trace-TR-05": {
+        "rect": [
+          1009.818,
+          622.098,
+          53.892,
+          35.67
+        ],
+        "role": "흐린 흔적 조사",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1256,
+          172,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "M-05-p1": {
+      "leaf-corner": {
+        "rect": [
+          1400.889,
+          137.0,
+          161.778,
+          161.778
+        ],
+        "role": "종이 귀로 다음 장",
+        "enabled": true,
+        "polygon": [
+          [
+            1407.36,
+            140.24
+          ],
+          [
+            1544.87,
+            146.71
+          ],
+          [
+            1552.96,
+            272.89
+          ]
+        ],
+        "sample": "right-upper"
+      },
+      "close": {
+        "rect": [
+          1608.0,
+          118.556,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "desk-M-05-p1": {
+      "desk-M-01": {
+        "rect": [
+          79,
+          290,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-02": {
+        "rect": [
+          79,
+          390,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-03": {
+        "rect": [
+          79,
+          490,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-M-04": {
+        "rect": [
+          79,
+          590,
+          433,
+          96
+        ],
+        "role": "작품 열람",
+        "enabled": true
+      },
+      "desk-directory": {
+        "rect": [
+          122,
+          803,
+          295,
+          148
+        ],
+        "role": "번역가 사전 열람",
+        "enabled": true
+      },
+      "board-preview": {
+        "rect": [
+          1445,
+          125,
+          379,
+          151
+        ],
+        "role": "수사 보드 미리보기",
+        "enabled": true
+      },
+      "reserved-F-01": {
+        "rect": [
+          1490,
+          318,
+          320,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-02": {
+        "rect": [
+          1490,
+          438,
+          304,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-03": {
+        "rect": [
+          1490,
+          558,
+          292,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "reserved-F-04": {
+        "rect": [
+          1490,
+          678,
+          210,
+          96
+        ],
+        "role": "직접 관계 검증 전 비활성 위치",
+        "enabled": false
+      },
+      "leaf-corner": {
+        "rect": [
+          1141.622,
+          309.894,
+          84.807,
+          84.807
+        ],
+        "role": "종이 귀로 다음 장",
+        "enabled": true,
+        "polygon": [
+          [
+            1145.01,
+            311.59
+          ],
+          [
+            1217.1,
+            314.98
+          ],
+          [
+            1221.34,
+            381.13
+          ]
+        ],
+        "sample": "right-upper"
+      },
+      "close": {
+        "rect": [
+          1256,
+          172,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "M-05-p2": {
+      "mark-TR-06": {
+        "rect": [
+          1152.0,
+          585.0,
+          177.778,
+          110.222
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "leaf-corner": {
+        "rect": [
+          352.0,
+          137.0,
+          161.778,
+          161.778
+        ],
+        "role": "종이 귀로 이전 장",
+        "enabled": true,
+        "polygon": [
+          [
+            361.71,
+            272.89
+          ],
+          [
+            369.8,
+            146.71
+          ],
+          [
+            507.31,
+            140.24
+          ]
+        ],
+        "sample": "left-upper"
+      },
+      "close": {
+        "rect": [
+          1608.0,
+          118.556,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "M-04-outside": {
+      "trace-TR-05": {
+        "rect": [
+          1105.846,
+          658.715,
+          56.308,
+          38.57
+        ],
+        "role": "흐린 흔적 조사",
+        "enabled": false
+      },
+      "close": {
+        "rect": [
+          1298.056,
+          95.439,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "lens-ink": {
+        "rect": [
+          1372.5,
+          640.5,
+          135,
+          75
+        ],
+        "role": "선명 잉크 알파와 실제 렌즈 개구부의 교집합",
+        "enabled": false,
+        "clip": "layers/lens-clip.png",
+        "clipRect": [
+          858,
+          557,
+          650,
+          398
+        ],
+        "ink": "shared/signs/lens.png",
+        "test": "both alpha > 0; frame/handle excluded; direct click only"
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "M-04-partial": {
+      "trace-TR-05": {
+        "rect": [
+          1105.846,
+          658.715,
+          56.308,
+          38.57
+        ],
+        "role": "흐린 흔적 조사",
+        "enabled": false
+      },
+      "close": {
+        "rect": [
+          1298.056,
+          95.439,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "lens-ink": {
+        "rect": [
+          1136.5,
+          640.5,
+          135,
+          75
+        ],
+        "role": "선명 잉크 알파와 실제 렌즈 개구부의 교집합",
+        "enabled": true,
+        "clip": "layers/lens-clip.png",
+        "clipRect": [
+          976,
+          557,
+          650,
+          398
+        ],
+        "ink": "shared/signs/lens.png",
+        "test": "both alpha > 0; frame/handle excluded; direct click only"
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "M-04-center": {
+      "trace-TR-05": {
+        "rect": [
+          1105.846,
+          658.715,
+          56.308,
+          38.57
+        ],
+        "role": "흐린 흔적 조사",
+        "enabled": false
+      },
+      "close": {
+        "rect": [
+          1298.056,
+          95.439,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "lens-ink": {
+        "rect": [
+          1066.5,
+          640.5,
+          135,
+          75
+        ],
+        "role": "선명 잉크 알파와 실제 렌즈 개구부의 교집합",
+        "enabled": true,
+        "clip": "layers/lens-clip.png",
+        "clipRect": [
+          1011,
+          557,
+          650,
+          398
+        ],
+        "ink": "shared/signs/lens.png",
+        "test": "both alpha > 0; frame/handle excluded; direct click only"
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "compare": {
+      "mark-TR-04": {
+        "rect": [
+          532.541,
+          504.007,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "mark-TR-03": {
+        "rect": [
+          532.541,
+          648.804,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "person-REF-05": {
+        "rect": [
+          987.99,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-07": {
+        "rect": [
+          987.99,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-04": {
+        "rect": [
+          987.99,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-06": {
+        "rect": [
+          987.99,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-05": {
+        "rect": [
+          987.99,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-04": {
+        "rect": [
+          987.99,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-03": {
+        "rect": [
+          987.99,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-02": {
+        "rect": [
+          1436.71,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-01": {
+        "rect": [
+          1436.71,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-03": {
+        "rect": [
+          1436.71,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-06": {
+        "rect": [
+          1436.71,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-08": {
+        "rect": [
+          1436.71,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-07": {
+        "rect": [
+          1436.71,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-01": {
+        "rect": [
+          1436.71,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-02": {
+        "rect": [
+          1436.71,
+          675.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1840,
+          95,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "overlay-option": {
+        "rect": [
+          1120,
+          835,
+          340,
+          55
+        ],
+        "role": "선택적 사인 겹쳐보기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "manual-choice": {
+      "mark-TR-04": {
+        "rect": [
+          532.541,
+          504.007,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "mark-TR-03": {
+        "rect": [
+          532.541,
+          648.804,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "person-REF-05": {
+        "rect": [
+          987.99,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-07": {
+        "rect": [
+          987.99,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-04": {
+        "rect": [
+          987.99,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-06": {
+        "rect": [
+          987.99,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-05": {
+        "rect": [
+          987.99,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-04": {
+        "rect": [
+          987.99,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-03": {
+        "rect": [
+          987.99,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-02": {
+        "rect": [
+          1436.71,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-01": {
+        "rect": [
+          1436.71,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-03": {
+        "rect": [
+          1436.71,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-06": {
+        "rect": [
+          1436.71,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-08": {
+        "rect": [
+          1436.71,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-07": {
+        "rect": [
+          1436.71,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-01": {
+        "rect": [
+          1436.71,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-02": {
+        "rect": [
+          1436.71,
+          675.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1840,
+          95,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "overlay-option": {
+        "rect": [
+          1120,
+          835,
+          340,
+          55
+        ],
+        "role": "선택적 사인 겹쳐보기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "overlay-unlike": {
+      "mark-TR-04": {
+        "rect": [
+          532.541,
+          504.007,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "mark-TR-03": {
+        "rect": [
+          532.541,
+          648.804,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "person-REF-05": {
+        "rect": [
+          987.99,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-07": {
+        "rect": [
+          987.99,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-04": {
+        "rect": [
+          987.99,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-06": {
+        "rect": [
+          987.99,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-05": {
+        "rect": [
+          987.99,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-04": {
+        "rect": [
+          987.99,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-03": {
+        "rect": [
+          987.99,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-02": {
+        "rect": [
+          1436.71,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-01": {
+        "rect": [
+          1436.71,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-03": {
+        "rect": [
+          1436.71,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-06": {
+        "rect": [
+          1436.71,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-08": {
+        "rect": [
+          1436.71,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-07": {
+        "rect": [
+          1436.71,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-01": {
+        "rect": [
+          1436.71,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-02": {
+        "rect": [
+          1436.71,
+          675.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1840,
+          95,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "overlay-option": {
+        "rect": [
+          1110,
+          815,
+          505,
+          134
+        ],
+        "role": "선택한 표본 겹침 해제",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "overlay-alike": {
+      "mark-TR-04": {
+        "rect": [
+          532.541,
+          504.007,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "mark-TR-03": {
+        "rect": [
+          532.541,
+          648.804,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "person-REF-05": {
+        "rect": [
+          987.99,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-07": {
+        "rect": [
+          987.99,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-04": {
+        "rect": [
+          987.99,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-06": {
+        "rect": [
+          987.99,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-05": {
+        "rect": [
+          987.99,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-04": {
+        "rect": [
+          987.99,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-03": {
+        "rect": [
+          987.99,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-02": {
+        "rect": [
+          1436.71,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-01": {
+        "rect": [
+          1436.71,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-03": {
+        "rect": [
+          1436.71,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-06": {
+        "rect": [
+          1436.71,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-08": {
+        "rect": [
+          1436.71,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-07": {
+        "rect": [
+          1436.71,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-01": {
+        "rect": [
+          1436.71,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-02": {
+        "rect": [
+          1436.71,
+          675.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1840,
+          95,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "overlay-option": {
+        "rect": [
+          1110,
+          815,
+          505,
+          134
+        ],
+        "role": "선택한 표본 겹침 해제",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "one-identified": {
+      "mark-TR-04": {
+        "rect": [
+          532.541,
+          504.007,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "mark-TR-03": {
+        "rect": [
+          532.541,
+          648.804,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "person-REF-05": {
+        "rect": [
+          987.99,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-07": {
+        "rect": [
+          987.99,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-04": {
+        "rect": [
+          987.99,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-06": {
+        "rect": [
+          987.99,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-05": {
+        "rect": [
+          987.99,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-04": {
+        "rect": [
+          987.99,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-03": {
+        "rect": [
+          987.99,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-02": {
+        "rect": [
+          1436.71,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-01": {
+        "rect": [
+          1436.71,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-03": {
+        "rect": [
+          1436.71,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-06": {
+        "rect": [
+          1436.71,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-08": {
+        "rect": [
+          1436.71,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-07": {
+        "rect": [
+          1436.71,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-01": {
+        "rect": [
+          1436.71,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-02": {
+        "rect": [
+          1436.71,
+          675.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1840,
+          95,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "third-first": {
+      "mark-TR-04": {
+        "rect": [
+          532.541,
+          504.007,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "mark-TR-03": {
+        "rect": [
+          532.541,
+          648.804,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "person-REF-05": {
+        "rect": [
+          987.99,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-07": {
+        "rect": [
+          987.99,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-04": {
+        "rect": [
+          987.99,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-06": {
+        "rect": [
+          987.99,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-05": {
+        "rect": [
+          987.99,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-04": {
+        "rect": [
+          987.99,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-03": {
+        "rect": [
+          987.99,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-02": {
+        "rect": [
+          1436.71,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-01": {
+        "rect": [
+          1436.71,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-03": {
+        "rect": [
+          1436.71,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-06": {
+        "rect": [
+          1436.71,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-08": {
+        "rect": [
+          1436.71,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-07": {
+        "rect": [
+          1436.71,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-01": {
+        "rect": [
+          1436.71,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-02": {
+        "rect": [
+          1436.71,
+          675.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1840,
+          95,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "both-identified": {
+      "mark-TR-04": {
+        "rect": [
+          532.541,
+          504.007,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "mark-TR-03": {
+        "rect": [
+          532.541,
+          648.804,
+          110.322,
+          67.966
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "person-REF-05": {
+        "rect": [
+          987.99,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-07": {
+        "rect": [
+          987.99,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-04": {
+        "rect": [
+          987.99,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-06": {
+        "rect": [
+          987.99,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-05": {
+        "rect": [
+          987.99,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-04": {
+        "rect": [
+          987.99,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-03": {
+        "rect": [
+          987.99,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-02": {
+        "rect": [
+          1436.71,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-01": {
+        "rect": [
+          1436.71,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-03": {
+        "rect": [
+          1436.71,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-06": {
+        "rect": [
+          1436.71,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-08": {
+        "rect": [
+          1436.71,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-07": {
+        "rect": [
+          1436.71,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-01": {
+        "rect": [
+          1436.71,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-02": {
+        "rect": [
+          1436.71,
+          675.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1840,
+          95,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "compare-M-01": {
+      "mark-TR-01": {
+        "rect": [
+          298.397,
+          657.325,
+          102.56,
+          63.973
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "person-REF-05": {
+        "rect": [
+          987.99,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-07": {
+        "rect": [
+          987.99,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-04": {
+        "rect": [
+          987.99,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-06": {
+        "rect": [
+          987.99,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-05": {
+        "rect": [
+          987.99,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-04": {
+        "rect": [
+          987.99,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-03": {
+        "rect": [
+          987.99,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-02": {
+        "rect": [
+          1436.71,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-01": {
+        "rect": [
+          1436.71,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-03": {
+        "rect": [
+          1436.71,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-06": {
+        "rect": [
+          1436.71,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-08": {
+        "rect": [
+          1436.71,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-07": {
+        "rect": [
+          1436.71,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-01": {
+        "rect": [
+          1436.71,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-02": {
+        "rect": [
+          1436.71,
+          675.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1840,
+          95,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "overlay-option": {
+        "rect": [
+          1120,
+          835,
+          340,
+          55
+        ],
+        "role": "선택적 사인 겹쳐보기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "compare-M-02": {
+      "mark-TR-02": {
+        "rect": [
+          209.349,
+          642.645,
+          138.145,
+          85.211
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "person-REF-05": {
+        "rect": [
+          987.99,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-07": {
+        "rect": [
+          987.99,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-04": {
+        "rect": [
+          987.99,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-06": {
+        "rect": [
+          987.99,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-05": {
+        "rect": [
+          987.99,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-04": {
+        "rect": [
+          987.99,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-03": {
+        "rect": [
+          987.99,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-02": {
+        "rect": [
+          1436.71,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-01": {
+        "rect": [
+          1436.71,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-03": {
+        "rect": [
+          1436.71,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-06": {
+        "rect": [
+          1436.71,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-08": {
+        "rect": [
+          1436.71,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-07": {
+        "rect": [
+          1436.71,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-01": {
+        "rect": [
+          1436.71,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-02": {
+        "rect": [
+          1436.71,
+          675.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1840,
+          95,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "overlay-option": {
+        "rect": [
+          1120,
+          835,
+          340,
+          55
+        ],
+        "role": "선택적 사인 겹쳐보기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "compare-M-04": {
+      "trace-TR-05": {
+        "rect": [
+          579.244,
+          630.519,
+          54.653,
+          36.583
+        ],
+        "role": "흐린 흔적 조사",
+        "enabled": true
+      },
+      "person-REF-05": {
+        "rect": [
+          987.99,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-07": {
+        "rect": [
+          987.99,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-04": {
+        "rect": [
+          987.99,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-06": {
+        "rect": [
+          987.99,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-05": {
+        "rect": [
+          987.99,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-04": {
+        "rect": [
+          987.99,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-03": {
+        "rect": [
+          987.99,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-02": {
+        "rect": [
+          1436.71,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-01": {
+        "rect": [
+          1436.71,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-03": {
+        "rect": [
+          1436.71,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-06": {
+        "rect": [
+          1436.71,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-08": {
+        "rect": [
+          1436.71,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-07": {
+        "rect": [
+          1436.71,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-01": {
+        "rect": [
+          1436.71,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-02": {
+        "rect": [
+          1436.71,
+          675.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1840,
+          95,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "overlay-option": {
+        "rect": [
+          1120,
+          835,
+          340,
+          55
+        ],
+        "role": "선택적 사인 겹쳐보기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    },
+    "compare-M-05-p2": {
+      "mark-TR-06": {
+        "rect": [
+          593.25,
+          550.906,
+          114.583,
+          71.042
+        ],
+        "role": "사인 조사",
+        "enabled": true
+      },
+      "leaf-corner": {
+        "rect": [
+          77.625,
+          262.156,
+          104.271,
+          104.271
+        ],
+        "role": "종이 귀로 이전 장",
+        "enabled": true,
+        "polygon": [
+          [
+            83.88,
+            349.74
+          ],
+          [
+            89.09,
+            268.41
+          ],
+          [
+            177.73,
+            264.24
+          ]
+        ],
+        "sample": "left-upper"
+      },
+      "person-REF-05": {
+        "rect": [
+          987.99,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-07": {
+        "rect": [
+          987.99,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-04": {
+        "rect": [
+          987.99,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-06": {
+        "rect": [
+          987.99,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-05": {
+        "rect": [
+          987.99,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-04": {
+        "rect": [
+          987.99,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-03": {
+        "rect": [
+          987.99,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-02": {
+        "rect": [
+          1436.71,
+          260.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-01": {
+        "rect": [
+          1436.71,
+          319.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-03": {
+        "rect": [
+          1436.71,
+          378.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-06": {
+        "rect": [
+          1436.71,
+          438.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-08": {
+        "rect": [
+          1436.71,
+          497.34,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-07": {
+        "rect": [
+          1436.71,
+          556.59,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-REF-01": {
+        "rect": [
+          1436.71,
+          615.84,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "person-TR-02": {
+        "rect": [
+          1436.71,
+          675.09,
+          367.35,
+          55.3
+        ],
+        "role": "사전 인물 선택",
+        "enabled": true
+      },
+      "close": {
+        "rect": [
+          1840,
+          95,
+          40,
+          40
+        ],
+        "role": "호출 화면으로 닫기",
+        "enabled": true
+      },
+      "overlay-option": {
+        "rect": [
+          1120,
+          835,
+          340,
+          55
+        ],
+        "role": "선택적 사인 겹쳐보기",
+        "enabled": true
+      },
+      "hud-0": {
+        "rect": [
+          1688,
+          18,
+          58,
+          58
+        ],
+        "role": "복귀",
+        "enabled": true
+      },
+      "hud-1": {
+        "rect": [
+          1758,
+          18,
+          58,
+          58
+        ],
+        "role": "전화",
+        "enabled": true
+      },
+      "hud-2": {
+        "rect": [
+          1828,
+          18,
+          58,
+          58
+        ],
+        "role": "설정",
+        "enabled": true
+      },
+      "slot-1": {
+        "rect": [
+          24,
+          992,
+          64,
+          64
+        ],
+        "role": "조사 노트",
+        "enabled": true
+      },
+      "slot-2": {
+        "rect": [
+          96,
+          992,
+          64,
+          64
+        ],
+        "role": "판독지",
+        "enabled": true
+      },
+      "slot-3": {
+        "rect": [
+          168,
+          992,
+          64,
+          64
+        ],
+        "role": "확대경",
+        "enabled": true
+      },
+      "slot-4": {
+        "rect": [
+          240,
+          992,
+          64,
+          64
+        ],
+        "role": "페이퍼 나이프",
+        "enabled": true
+      },
+      "slot-5": {
+        "rect": [
+          312,
+          992,
+          64,
+          64
+        ],
+        "role": "열쇠",
+        "enabled": true
+      }
+    }
+  }
+}
