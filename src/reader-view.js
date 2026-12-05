@@ -37,7 +37,7 @@ function readingWindow(type,value,status,issue,full){
 // Move the photographed handle about its own axle. The two narrow masks only show during a pull.
 function leverArtwork(){
   const base='/xinqingnian/assets/art/room02/';
-  return '<svg class="b1-hardware" viewBox="0 0 960 540" aria-hidden="true"><image href="'+base+'reader-arm-bed.png" x="790" y="68" width="132" height="278"/><g class="b1-lever-motion"><image href="'+base+'reader-arm.png" x="790" y="68" width="132" height="278"/></g></svg>';
+  return '<svg class="b1-hardware" viewBox="0 0 960 540" aria-hidden="true"><image href="'+base+'reader-arm-bed.png?v=2" x="790" y="68" width="132" height="278"/><g class="b1-lever-motion"><image href="'+base+'reader-arm.png" x="790" y="68" width="132" height="278"/></g></svg>';
 }
 export function readerFace(room,data){
   const r=room.puzzle.reader;
