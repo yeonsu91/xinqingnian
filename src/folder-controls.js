@@ -1,6 +1,5 @@
 import {contents,foldersOpen,placeCards} from './board-state.js';
 import {folderArt} from './folder-view.js';
-import {boardView} from './board-view.js';
 
 export function folderControls({room,scene,stage,data,ui,render,write,run,ready,clock,reduced,sound,focus,decode}){
   let drag=null,armed=false;
@@ -29,37 +28,19 @@ export function folderControls({room,scene,stage,data,ui,render,write,run,ready,
       scene.querySelector('.a3-message')?.remove();scene.querySelector('.r2').append(status);clock.after(3200,()=>status.remove());return;
     }
     run(async()=>{
-      await Promise.all(works.map(w=>decode(folderArt+'print/cards/'+w+'.png')));
-      const fast=reduced(),scale=fast ? .22 : 1;
-      b.attached.push(id);delete b.tags[id];write();sound.effect('paperAlign');render();
-      await clock.wait(250*scale);
+      const image=folderArt+'print/cover/'+id+'-fixed.png';
+      await decode(image);
+      b.attached.push(id);delete b.tags[id];write();sound.effect('paperAlign');
       room.view='worktable';write();render();
       const surface=scene.querySelector('.r2-space'),mini=scene.querySelector('.a3-preview');
-      const row=Number(id.slice(2))-1;
-      // Reserve the same collision-free seats the live board will use at arrival.
-      const placement={...b,arrived:[...b.arrived],positions:{...b.positions}};
-      for(const work of works){placement.arrived.push(work);placeCards(placement,room.puzzle.study);}
-      const copies=works.map((w,i)=>{
-        const copy=document.createElement('img');copy.className='a5-copy';copy.src=folderArt+'print/cards/'+w+'.png';
-        copy.style.left=(1480-i*11)+'px';copy.style.top=(335+row*120-i*3)+'px';surface.append(copy);
-        return copy;
-      });
-      sound.effect('paper');
-      await Promise.all(works.map(async(w,i)=>{
-        const arrival=data().arrivals[id].approvedReferenceFrames.find(f=>f.arrived.includes(w)).seconds*1000;
-        const duration=(arrival-250)*scale;
-        const center=placement.positions[w],copy=copies[i];
-        const k=mini.offsetWidth?mini.getBoundingClientRect().width/stage.getBoundingClientRect().width:0;
-        const dx=mini.offsetLeft+center[0]*k-(copy.offsetLeft+copy.offsetWidth/2);
-        const dy=mini.offsetTop+center[1]*k-(copy.offsetTop+copy.offsetHeight/2);
-        await clock.play(copies[i].animate(fast?[{opacity:1},{opacity:0}]:[
-          {transform:'translate(0,0) rotate(-5deg) scale(.93)'},
-          {transform:'translate(-125px,-32px) rotate(-9deg) scale(1.05)',offset:Math.min(.55,240*scale/duration)},
-          {transform:'translate('+dx+'px,'+dy+'px) rotate(0) scale(.18)'}
-        ],{duration,easing:'ease-in-out',fill:'forwards'}));
-        copies[i].remove();b.arrived.push(w);placeCards(b,room.puzzle.study);write();
-        mini.querySelector('.a4-board').outerHTML=boardView(room.puzzle.study,b,data(),true);
-      }));
+      const copy=document.createElement('img');copy.className='a5-copy';copy.src=image;
+      copy.style.left='1480px';copy.style.top=(335+(Number(id.slice(2))-1)*120)+'px';surface.append(copy);
+      const dest=mini.getBoundingClientRect(),src=copy.getBoundingClientRect(),k=1920/stage.getBoundingClientRect().width;
+      const dx=(dest.x+dest.width/2-src.x-src.width/2)*k;
+      const dy=(dest.y+dest.height/2-src.y-src.height/2)*k;
+      sound.effect('paper');const scale=reduced() ? .22 : 1;
+      await clock.play(copy.animate([{transform:'rotate(-3deg)'},{transform:'translate('+dx+'px,'+dy+'px) scale(.18)'}],{duration:850*scale,easing:'ease-in-out',fill:'forwards'}));
+      copy.remove();b.arrived.push(...works.filter(w=>!b.arrived.includes(w)));placeCards(b,room.puzzle.study);write();render();
       await clock.wait(300*scale);sound.effect('putdown');focus('study-board');
     });
   }
@@ -70,11 +51,9 @@ export function folderControls({room,scene,stage,data,ui,render,write,run,ready,
     if(id==='folder-cover'){face('cover','study-close');return true;}
     if(id==='folder-compare'&&!fixed){face('compare','study-close');return true;}
     if(b.face==='compare'&&!fixed){
-      if(id==='folder-overlay'){ui.overlay=!ui.overlay;ui.candidate=null;render();focus(id);return true;}
       if(id.startsWith('person-')&&room.puzzle.study.order.includes(id.slice(7))){
-        if(ui.overlay){ui.candidate=id.slice(7);render();focus(id);}else pick(id.slice(7));return true;
+        pick(id.slice(7));return true;
       }
-      if(id==='folder-choose'&&ui.overlay&&ui.candidate){pick(ui.candidate);return true;}
     }
     if(id==='folder-tag'){armed=!armed;scene.querySelector('.a5-tag')?.setAttribute('aria-pressed',String(armed));if(armed)focus('folder-mount');return true;}
     if(id==='folder-mount'){if(armed)attach();return true;}
@@ -97,7 +76,8 @@ export function folderControls({room,scene,stage,data,ui,render,write,run,ready,
     if(!drag||e.pointerId!==drag.id)return;
     const {tag,moved}=drag;drag=null;if(!moved)return;
     tag.style.pointerEvents='none';
-    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-r2="folder-mount"]');
+    const box=scene.querySelector('[data-r2="folder-mount"]')?.getBoundingClientRect(), tagBox=tag.getBoundingClientRect();
+    const target=box&&tagBox.right>=box.left&&tagBox.left<=box.right&&tagBox.bottom>=box.top&&tagBox.top<=box.bottom;
     tag.style.pointerEvents='';const previous=tag.style.transform;tag.style.transform='';
     if(e.type==='pointerup'){
       const consume=event=>event.stopImmediatePropagation();scene.addEventListener('click',consume,{capture:true,once:true});

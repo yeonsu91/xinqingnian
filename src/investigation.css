@@ -323,3 +323,13 @@
 .b2-result section p+p {margin-top:10px}
 
 .a3-guide {position:absolute;bottom:7%;left:26%;right:22%;margin:0;text-align:center;color:#fff1d1;font:24px/1.5 var(--room-ko);text-shadow:0 1px 4px #160e08,0 0 8px #160e08;pointer-events:none}
+.room-tour {position:absolute;inset:0;z-index:20;overflow:hidden}
+.tour-focus {position:absolute;pointer-events:none;border-radius:8px;box-shadow:0 0 0 3000px #0c0906b8,0 0 14px 3px #f5d293}
+.room-tour article {position:absolute;left:535px;top:385px;width:850px;box-sizing:border-box;padding:32px 48px;background:#291f16f5;border-block:1px solid #b39a70;color:#f6ebd6;text-align:left;font:28px/1.65 var(--room-ko)}
+.room-tour h2 {margin:0;font-size:34px;color:#f0d6a5}.room-tour p {margin:12px 0 22px}
+.room-tour footer {display:flex;justify-content:space-between}.room-tour footer button {padding:7px 14px;color:#f5e7cf;font:24px var(--room-ko);border-bottom:1px solid #b39a70}
+.r2 .b1-board-open {position:absolute;left:1516px;top:878px;width:348px;height:180px;display:flex;align-items:flex-end;justify-content:center;color:#fff0cf;text-shadow:0 2px 4px #000;font:22px var(--room-ko)}
+.r2 .a3-guide {z-index:2}.r2 .board-guide {bottom:5%}
+.r2-nav {z-index:9;gap:4px}.r2-nav button {width:66px;height:66px}
+
+.stage:has(.room-tour[data-settings="false"]) > .hud {opacity:.3}

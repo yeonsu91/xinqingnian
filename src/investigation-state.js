@@ -105,6 +105,6 @@ export function restoreInvestigation(value) {
   }
   const phone = entered && ['hud','physical'].includes(value?.phone)
     ? (value.phone === 'physical' && !panel && ['room','desk'].includes(view) ? 'physical' : 'hud') : null;
-  return { puzzle, notePage:Number.isInteger(value?.notePage) ? Math.max(0,Math.min(10,value.notePage)) : 0, entered, reportRead: read, view, held, events:[...new Set([...events,...allowed])],
+  return { puzzle, tours:{room:value?.tours?.room===true,reader:value?.tours?.reader===true}, notePage:Number.isInteger(value?.notePage) ? Math.max(0,Math.min(10,value.notePage)) : 0, entered, reportRead: read, view, held, events:[...new Set([...events,...allowed])],
     panel:transferring?null:panel, phone:transferring||interruptedTheme?null:phone, hints, tab:Object.hasOwn(tabs,value?.tab) ? value.tab : 'clues' };
 }

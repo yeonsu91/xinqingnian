@@ -123,16 +123,12 @@ export function studyController({room,scene,stage,resources,decode,move,render,w
       }else capture(pid);
       return true;
     }
-    if(id==='overlay-mode'&&view==='comparison'){
-      ui.overlay=!ui.overlay;ui.candidate=null;render();focus(id);return true;
-    }
     if(id.startsWith('person-')&&['comparison','directory'].includes(view)){
       const pid=id.slice(7);if(!s.order.includes(pid))return true;
-      if(view==='directory'||ui.overlay){ui.candidate=pid;render();focus(id);}
+      if(view==='directory'){ui.candidate=pid;render();focus(id);}
       else identify(pid);
       return true;
     }
-    if(id==='confirm-person'&&view==='comparison'&&ui.overlay&&ui.candidate){identify(ui.candidate);return true;}
     return false;
   }
   function lensClick(e){

@@ -40,8 +40,9 @@ export function archiveMarkup(completed, reveal, epilogue) {
 
   return `
     <img class="plate" alt="" src="${artFiles.archive}" draggable="false">
-    <div class="archive-shade" aria-hidden="true"></div>
+    <div class="archive-shade" style="--archive-light:${(completed && !reveal ? .065 : 0)+(roomRevealed(epilogue) ? .075 : 0)}" aria-hidden="true"></div>
     ${facadeSign()}
+    ${!completed?'<p class="archive-note archive-goal">불이 켜진 취조실에서 열람 허가를 받으십시오. 기록 수사실에서 단서를 모아 수사 보드로 연구보고서를 완성합니다.</p>':''}
     <div class="doors" role="group" aria-label="기록관 공간">${rooms}</div>`;
 }
 

@@ -36,11 +36,8 @@ function readingWindow(type,value,status,issue,full){
 }
 // Move the photographed handle about its own axle. The two narrow masks only show during a pull.
 function leverArtwork(){
-  const url='/assets/art/investigation-reader.png';
-  const outline='M815 339 Q807 340 808 330 L868 132 Q849 122 853 101 Q856 78 879 76 Q901 73 910 96 Q919 119 895 134 L885 137 L823 334 Z';
-  return '<svg class="b1-hardware" viewBox="0 0 960 540" aria-hidden="true"><defs><clipPath id="b1-handle-cut"><path d="'+outline+'"/></clipPath></defs>'+
-    '<g clip-path="url(#b1-handle-cut)"><image href="'+url+'" x="50" width="960" height="540"/></g>'+
-    '<g class="b1-lever-motion"><image href="'+url+'" width="960" height="540" clip-path="url(#b1-handle-cut)"/></g></svg>';
+  const base='/assets/art/room02/';
+  return '<svg class="b1-hardware" viewBox="0 0 960 540" aria-hidden="true"><image href="'+base+'reader-arm-bed.png" x="790" y="68" width="132" height="278"/><g class="b1-lever-motion"><image href="'+base+'reader-arm.png" x="790" y="68" width="132" height="278"/></g></svg>';
 }
 export function readerFace(room,data){
   const r=room.puzzle.reader;
@@ -62,7 +59,8 @@ export function readerFace(room,data){
     ['문학','비문학'].map((f,i)=>button('reader-form-'+i,f,'b1-switch s'+i,'','aria-pressed="'+(d?.form===f)+'" '+(id?'':'disabled'))).join('')+
     leverArtwork()+lever+'<span class="b1-engraving">판독</span>'+
     '<div class="b1-preview" aria-label="수사 보드 미리보기">'+boardView(room.puzzle.study,room.puzzle.board,data.study,true)+'</div>'+
-    ledgerRack(r);
+    button('reader-board','수사 보드 열기','b1-board-open','수사 보드')+ledgerRack(r)+
+    '<p class="a3-guide">'+(r.batch==='filed'?'오른쪽 아래 수사 보드를 클릭해 TIMELINE 분석을 시작하십시오.':canPull?'오른쪽 황동 레버를 당기거나 눌러 판독하십시오.':'')+'</p>';
 }
 export function restoredDetail(room,data){
   const r=room.puzzle.reader,id=room.puzzle.board.detail,doc=publications[id];

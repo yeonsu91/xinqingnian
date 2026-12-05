@@ -3,6 +3,9 @@ const clips = {
   drawerSlide: ['drawer-slide.wav', .32],
   detent: ['brass-detent.wav', .4],
   paperAlign: ['paper-align.wav', .32],
+  case2:['case-2.m4a',.78],
+  case3:['case-3.m4a',.78],
+  case4:['case-4.m4a',.78],
   piano: ['piano.m4a', 0.7],
   tone: ['tone.m4a', 0.24],
   knob: ['knob.m4a', 0.48],
@@ -23,6 +26,8 @@ const clips = {
 export class Soundscape {
   #context;
   #music;
+  #chapterTrack='piano';
+  #trackBus;
   #ambience;
   #effects;
   #settings;
@@ -43,7 +48,7 @@ export class Soundscape {
       this.#music = this.#bus();
       this.#ambience = this.#bus();
       this.#effects = this.#bus();
-      for (const name of Object.keys(clips)) this.#load(name);
+      for (const name of Object.keys(clips)) if(!name.startsWith('case'))this.#load(name);
       this.mix(...this.#mix);
     }
     if (this.#context.state === 'suspended') this.#context.resume().catch(() => {});
@@ -79,8 +84,27 @@ export class Soundscape {
     this.#music.gain.setTargetAtTime(musicLevel * this.#settings.music / 100, now, 0.22);
     this.#ambience.gain.setTargetAtTime(roomLevel * this.#settings.effects / 100, now, 0.27);
     this.#effects.gain.setTargetAtTime(this.#settings.effects / 100, now, 0.06);
-    if (musicLevel) this.#loop('piano', this.#music);
+    if (musicLevel && !this.#trackBus) this.#startTrack();
     if (roomLevel) this.#loop('tone', this.#ambience);
+  }
+
+  chapter(n) {
+    const track=n>1?'case'+n:'piano';
+    if(track===this.#chapterTrack)return;
+    this.#chapterTrack=track;
+    if(this.#context && (this.#trackBus || this.#mix[0]))this.#startTrack();
+  }
+  #startTrack() {
+    const name=this.#chapterTrack,old=this.#trackBus;
+    const bus=this.#context.createGain(),now=this.#context.currentTime;
+    bus.gain.value=0;bus.connect(this.#music);this.#trackBus=bus;
+    if(old){old.gain.cancelScheduledValues(now);old.gain.setTargetAtTime(0,now,.35);
+      setTimeout(()=>{old.source?.stop();old.disconnect();},2000);}
+    this.#load(name).then(buffer=>{
+      if(!buffer||bus!==this.#trackBus)return;
+      bus.source=this.#playBuffer(name,buffer,bus,true);
+      bus.gain.setTargetAtTime(1,this.#context.currentTime,.45);
+    });
   }
 
   #loop(name, bus) {

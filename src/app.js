@@ -75,6 +75,7 @@ function paintExterior() {
 }
 
 function paintArchive(reveal = false) {
+  sound.chapter(1);
   setScreen('archive');
   scene.innerHTML = archiveMarkup(state.main.farewell, reveal,state.room02.puzzle.final.report?.epilogue);
   ensureRoom();
@@ -312,6 +313,7 @@ async function revealCutaway() {
   const first = find('[data-door="01"]');
   const second = find('[data-door="02"]');
   first.dataset.mode = 'opened';
+  find('.archive-shade')?.style.setProperty('--archive-light','.065');
   first.setAttribute('aria-label', '01 취조실, 완료, 재방문 가능');
   await opacity(first.querySelector('.cutaway'), 0, 1, reduced() ? 180 : 550);
   second.dataset.mode = 'lit';

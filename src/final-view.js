@@ -39,7 +39,7 @@ export function recordSheet(room,data){
   return '<article class="final-sheet" aria-label="교차 조사 기록지"><header class="final-sheet-title"><small>교차 조사 Ⅰ</small><h1>같은 문제, 서로 다른 번역</h1></header>'+
     '<p class="final-question">'+person(data.people['TR-02'])+'과 '+person(data.people['TR-01'])+'의 번역 기록을 비교해 보십시오. 서로 다른 시기에 서로 다른 형식으로 소개된 두 번역문에서 공통된 주제를 찾아보십시오.</p>'+
     [0,1,2].map(i=>recordSlot(room,data,i)).join('')+'<footer><div class="final-checks">'+status+'</div>'+
-    (f.complete?'<p class="final-success">'+doneText+'</p><b class="final-seal">조사 완료</b>'+btn('final-next','다음 장','final-next'):btn('final-verify','기록 검증','final-verify')+(Object.values(v).includes(false)?btn('final-feedback','판정 기록 펼치기','final-feedback'):'')+'<output class="final-message" aria-live="polite"></output>')+'</footer></article>';
+    (f.complete?'<p class="final-success">'+doneText+'</p><b class="final-seal">조사 완료</b>':btn('final-verify','기록 검증','final-verify')+(Object.values(v).includes(false)?btn('final-feedback','판정 기록 펼치기','final-feedback'):'')+'<output class="final-message" aria-live="polite"></output>')+'</footer></article>';
 }
 const secondNames={roles:'번역자',volumes:'게재 권',topic:'전쟁과 폭력'};
 const secondMessages={topic:'세 기록이 모두 같은 주제에 연결되어 있는지 확인하십시오.',roles:'선택한 기록의 번역자를 다시 비교해 보십시오.',volumes:'세 작품이 소개된 권을 살펴보시지요.'};

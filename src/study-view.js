@@ -85,6 +85,7 @@ function table(s,data,room,travel){
     }
     if(open)html+=btn('folder-'+id,folderNames[id]+' 열기',box);
   }
+  if(!s.doc&&(room.puzzle.board.attached.length===4||s.identified.length>=6&&!foldersOpen(room.puzzle.board)))html+='<p class="a3-guide">수사 보드를 클릭해 복원된 자료를 조사하십시오.</p>';
   if(s.doc)html+=paper(s,data,'worktable')+btn('put-record','펼친 자료 접기',[1256,172,52,52],'×','a3-close');
   if(s.doc)html+='<p class="a3-guide">책상 가운데 펼친 작품을 눌러 조사하십시오.</p>';
   return html;
@@ -118,17 +119,6 @@ export function studyControls(room,data,ui,travel=null){
       const text=identified?data.people[identified].ko+'의 사인을 확인했습니다. 한 사람 더 찾아보십시오.':
         '문서의 두 사인과 일치하는 사람을 사전에서 고르십시오.';
       out+='<p class="a3-joint-progress" role="status">'+text+'</p>';
-    }
-    out+=btn('overlay-mode',ui.overlay?'겹쳐보기 닫기':'사인 겹쳐보기',[975,823,265,66],ui.overlay?'겹쳐보기 닫기':'겹쳐보기','a3-option');
-    if(ui.overlay && ui.candidate){
-      out+=img('layers/comparison-slip.png',[1250,813,291,94]);
-      const originals=joint?marks[s.doc]:[s.mark];
-      for(const [i,id] of originals.entries()){
-        const box=joint?[1266+i*130,818,110,61]:[1320,822,126,70];
-        out+=sign(id,box,'a3-ink-a')+sign(ui.candidate,box,'a3-ink-b');
-        if(joint)out+=label(signatureAct(s.doc,id),[box[0],876,110,25],'a3-mark-status');
-      }
-      out+=btn('confirm-person','선택한 인물 식별',[1553,824,240,65],'이 인물로 식별','a3-option');
     }
   }else if(ui.lens){
     out+='<canvas class="a3-optics" width="650" height="398" aria-hidden="true"></canvas>';
