@@ -37,6 +37,7 @@ function paper(s,data,view){
   const key=pageId(s),d=data.docs[key],[w,h]=d.size,pos=paperPosition(d,view);
   let html=img('layers/'+d.paper+'-paper.png',[0,0,w,h],'a3-paper')+img('layers/type/'+key+'.png',[0,0,w,h]);
   if(view==='worktable')html+=btn('inspect',d.ko+' 자세히 살펴보기',[0,0,w,h]);
+  if(view==='document')html+=btn('inspect-page',d.signs.length?'작품에서 사인 대조하기':'다음 쪽 조사하기',[0,0,w,h]);
   for(const m of d.signs){
     const soft=m.person==='TR-05',size=soft?[45/pos[2],25/pos[2]]:m.size;
     const box=centerBox(m.center,size),[x,y,sw,sh]=box;
@@ -85,6 +86,7 @@ function table(s,data,room,travel){
     if(open)html+=btn('folder-'+id,folderNames[id]+' 열기',box);
   }
   if(s.doc)html+=paper(s,data,'worktable')+btn('put-record','펼친 자료 접기',[1256,172,52,52],'×','a3-close');
+  if(s.doc)html+='<p class="a3-guide">책상 가운데 펼친 작품을 눌러 조사하십시오.</p>';
   return html;
 }
 export function studyTargets(room,data,hit){
@@ -110,6 +112,7 @@ export function studyControls(room,data,ui,travel=null){
   if(compare){
     out+=directory(s,data,view,ui);
     const joint=s.doc==='M-03';
+    if(!joint)out+='<p class="a3-joint-progress">왼쪽 작품과 사인을 비교해 오른쪽 사전에서 같은 표식을 고르십시오.</p>';
     if(joint){
       const identified=marks[s.doc].find(id=>s.identified.includes(id));
       const text=identified?data.people[identified].ko+'의 사인을 확인했습니다. 한 사람 더 찾아보십시오.':
@@ -129,6 +132,11 @@ export function studyControls(room,data,ui,travel=null){
     }
   }else if(ui.lens){
     out+='<canvas class="a3-optics" width="650" height="398" aria-hidden="true"></canvas>';
+  }
+  if(!compare){
+    const hint=!d.signs.length?'작품을 눌러 다음 쪽을 펼치십시오.':ui.lens?'확대경을 든 채 작품을 누르면 사전을 펼칩니다.':
+      s.doc==='M-04'&&!s.captured.includes('TR-05')&&s.trace?(room.held.includes('magnifier')?'아래 소지품에서 확대경을 고른 뒤 작품을 누르십시오.':'문서를 닫고 책상 왼쪽의 확대경을 집으십시오.'):'작품의 어느 곳이든 눌러 사인을 조사하십시오.';
+    out+='<p class="a3-guide">'+hint+'</p>';
   }
   const cross=compare?[1834,92,52,52]:[x+d.size[0]*k+8,Math.max(90,y+10),52,52];
   out+=btn('study-close',compare?'사전 대조 닫기':'조사 문서 닫기',cross,'×','a3-close');

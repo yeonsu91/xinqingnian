@@ -5,23 +5,15 @@ export async function lensImages(decode,key,doc){
     ...doc.signs.map(s=>s.person==='TR-05'?'shared/signs/lens.png':'shared/signs/SIG-'+s.person+'.svg')];
   return Promise.all(files.map(file=>decode(studyArt+file)));
 }
-// The visible ink and the hit test use the same scaled bitmaps and optical transform.
-function pixels(image,w,h){
-  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
-  const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,w,h);
-  const rgba=ctx.getImageData(0,0,w,h).data;
-  return (x,y)=>x>=0&&y>=0&&x<w&&y<h&&rgba[(Math.floor(y)*w+Math.floor(x))*4+3]>20;
-}
 export function readingLens(scene,stage,data,doc,images){
   const [paper,type,clip,frame,...inks]=images;
   const [px,py,k]=paperPosition(doc,'document');
   const {center:[ax,ay],size:[w,h],magnification:m}=data.lens;
-  const inside=pixels(clip,w,h);
   const strokes=doc.signs.map((sign,i)=>{
     const [sx,sy]=sign.center;
     const scale=sign.person==='TR-05'?m:k*m;
     const iw=Math.round(sign.size[0]*scale),ih=Math.round(sign.size[1]*scale);
-    return {person:sign.person,image:inks[i],iw,ih,mx:px+sx*k,my:py+sy*k,hit:pixels(inks[i],iw,ih)};
+    return {person:sign.person,image:inks[i],iw,ih,mx:px+sx*k,my:py+sy*k};
   });
   let cx=960,cy=540;
   const canvas=scene.querySelector('.a3-optics'),ctx=canvas.getContext('2d');
@@ -38,12 +30,7 @@ export function readingLens(scene,stage,data,doc,images){
     const b=stage.getBoundingClientRect(),s=1920/b.width;
     return [(e.clientX-b.left)*s,(e.clientY-b.top)*s];
   }
-  function canClaim(x,y){
-    const lx=x-cx+ax,ly=y-cy+ay;
-    if(!inside(lx,ly))return null;
-    return strokes.find(s=>s.hit(lx-ax-m*(s.mx-cx)+s.iw/2,ly-ay-m*(s.my-cy)+s.ih/2))?.person;
-  }
   draw(cx,cy);
-  return {draw,coords,canClaim,at:()=>[cx,cy]};
+  return {draw,coords,at:()=>[cx,cy]};
 }
 

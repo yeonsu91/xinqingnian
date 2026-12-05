@@ -321,3 +321,5 @@
 .b2-result section+section {margin-top:30px}
 .b2-result section p {font-size:27px;line-height:1.6}
 .b2-result section p+p {margin-top:10px}
+
+.a3-guide {position:absolute;bottom:7%;left:26%;right:22%;margin:0;text-align:center;color:#fff1d1;font:24px/1.5 var(--room-ko);text-shadow:0 1px 4px #160e08,0 0 8px #160e08;pointer-events:none}
