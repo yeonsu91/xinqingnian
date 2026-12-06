@@ -1,7 +1,7 @@
 import { adoptionStation } from './editorial-adoption.js';
 import { representativeProof } from './editorial-proof.js';
 import { editorialTray } from './editorial-tray.js';
-import { works } from './editorial-circulation.js';
+import { works, proofPhase } from './editorial-circulation.js';
 import { manuscriptFile, chooseReplacement } from './editorial-file.js';
 import { editorialArt } from './editorial-view.js';
 
@@ -25,12 +25,12 @@ function cover(id) {
   return el;
 }
 
-export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, state, reserve, remember, adopt, viewTray, withdraw, finalize, selectRepresentative, preview}) {
+export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, state, reserve, remember, adopt, viewTray, withdraw, finalize, selectRepresentative, editProof}) {
   let desk, bell, pile, reader, station, file, notice, tray, proof;
   let loading = false, reviewing = false, retryBatch = false;
-  const stablePhase = () => state().representativeId ? 'representative-proof' : reader ? 'manuscript-reading' : state().finalManuscripts ? 'manuscripts-finalized'
+  const stablePhase = () => proofPhase(state()) ?? (reader ? 'manuscript-reading' : state().finalManuscripts ? 'manuscripts-finalized'
     : state().trayOpen ? 'adopted-tray' : state().filePage !== null ? 'manuscript-file'
-    : pile ? 'manuscripts-spread' : 'manuscripts-ready';
+    : pile ? 'manuscripts-spread' : 'manuscripts-ready');
   function sync() {
     const {trayOpen,adoptedManuscripts}=state();
     const inFile = state().filePage !== null;
@@ -38,7 +38,7 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     tray.hit.hidden = reviewing || !!reader || trayOpen;
     tray.hit.disabled = loading || adoptedManuscripts.length === 0;
     tray.hit.querySelector('.tray-index-tab').hidden = adoptedManuscripts.length !== 4 || loading;
-    tray.panel.hidden = !trayOpen || !!reader || reviewing || !!state().representativeId;
+    tray.panel.hidden = !trayOpen || !!reader || reviewing || !!state().editingId;
     const exhausted = state().deliveredManuscripts.length === works.size && !retryBatch;
     bell.hidden = reviewing || trayOpen || inFile || !!reader;
     bell.disabled = exhausted || loading;
@@ -121,6 +121,33 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
       sync();
       phase(stablePhase());
       if (state().representativeId) focus('.rep-option');
+    }
+  }
+  async function changeProof(action,id,option) {
+    if (loading) return;
+    loading = true;
+    lock(true);
+    try {
+      if (!await editProof(action,id,option)) return;
+      if (action === 'open-proof') {
+        sync();
+        proof.show(id);
+        cue('assignmentUnfold');
+        focus(state().previewOption ? '.rep-option[aria-pressed="true"]' : '.rep-option');
+      } else {
+        const rect = proof.close();
+        tray.render();
+        sync();
+        tray.spread(id,rect);
+        cue('paperAlign');
+        focus('[data-edit-work="'+id+'"]');
+        if (action === 'confirm-proof') say(works.get(id).title.ko+'의 편집안 '+option+'를 확정했습니다.');
+      }
+    } finally {
+      loading = false;
+      lock(false);
+      sync();
+      phase(stablePhase());
     }
   }
   function turn(page) {
@@ -331,8 +358,10 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     pile = reader = null;
     reviewing = retryBatch = loading = false;
     file=manuscriptFile(desk,{state,turn,openWork:openBook,onClose:()=>turn(null)});
-    proof=representativeProof(desk,{state,preview,clock,reduced,cue});
-    tray=editorialTray(desk,{state,select,open:showTray,close:closeTray,read:openBook,
+    proof=representativeProof(desk,{state,clock,reduced,cue,
+      preview:(id,option)=>!loading && editProof('preview-proof',id,option),
+      confirm:(id,option)=>changeProof('confirm-proof',id,option),back:id=>changeProof('leave-proof',id)});
+    tray=editorialTray(desk,{state,select,edit:id=>changeProof('open-proof',id),open:showTray,close:closeTray,read:openBook,
       withdraw:id=>changeSelection(id),finish:ids=>changeSelection(null,ids),clock,reduced,focus,cue});
     if (state().trayOpen) tray.render();
     notice=document.createElement('p');
@@ -361,8 +390,8 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     }
     sync();
     phase(stablePhase());
-    if (state().representativeId) {
-      proof.show(state().representativeId);
+    if (state().editingId) {
+      proof.show(state().editingId);
       focus(state().previewOption ? '.rep-option[aria-pressed="true"]' : '.rep-option');
     } else if (state().trayOpen && !reader) focus('[data-tray-work]');
   }

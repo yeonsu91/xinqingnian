@@ -1,7 +1,8 @@
 import { works } from './editorial-circulation.js';
+import { variants } from './manuscript-variants.js';
 import { editorialArt } from './editorial-view.js';
 
-function manuscriptCard(id, finalized) {
+function manuscriptCard(id, {finalManuscripts, representativeId, confirmedEdits}) {
   const work = works.get(id);
   const card = document.createElement('article');
   card.className = 'tray-manuscript';
@@ -17,7 +18,30 @@ function manuscriptCard(id, finalized) {
   read.querySelector('.tray-caption > span').textContent = work.title.zh;
   read.querySelector('strong').textContent = work.title.ko;
   card.append(read);
-  if (finalized) {
+  if (confirmedEdits[representativeId]) {
+    const option = confirmedEdits[id];
+    const lead = id === representativeId;
+    read.dataset.editWork = id;
+    read.removeAttribute('aria-haspopup');
+    read.ariaLabel = (lead ? '대표 원고 ' : '') + work.title.ko + (option ? ' '+option+'안 다시 편집' : ' 편집');
+    const status = document.createElement('span');
+    status.className = 'issue-status';
+    status.textContent = option ? '편집안 '+option+' 확정' : '기본 문안';
+    const imprint = read.querySelector('.adoption-imprint');
+    imprint.replaceWith(status);
+    if (option) {
+      const headline = document.createElement('span');
+      headline.className = 'issue-headline';
+      headline.textContent = variants[id].options[option].title;
+      status.after(headline);
+    }
+    if (lead) {
+      const ribbon = document.createElement('span');
+      ribbon.className = 'rep-ribbon';
+      ribbon.ariaLabel = '대표 원고';
+      card.append(ribbon);
+    }
+  } else if (finalManuscripts) {
     const select = document.createElement('button');
     select.type = 'button';
     select.className = 'rep-select';
@@ -37,7 +61,7 @@ function manuscriptCard(id, finalized) {
   return card;
 }
 
-export function editorialTray(desk,{state,open,close,read,withdraw,finish,select,clock,reduced,focus,cue}) {
+export function editorialTray(desk,{state,open,close,read,withdraw,finish,select,edit,clock,reduced,focus,cue}) {
   const prop = desk.querySelector('[data-editorial-prop="PROP-R03-ADOPTED-TRAY"]');
   const hit = document.createElement('button');
   hit.type = 'button';
@@ -80,7 +104,8 @@ export function editorialTray(desk,{state,open,close,read,withdraw,finish,select
     const tab = event.target.closest('[data-representative]');
     if (tab) select(tab.dataset.representative);
     if (undo) withdraw(undo.dataset.undo);
-    if (cover) read(cover.dataset.trayWork,cover);
+    if (cover?.dataset.editWork) edit(cover.dataset.editWork);
+    else if (cover) read(cover.dataset.trayWork,cover);
   };
   submit.onclick = () => {
     const { adoptedManuscripts, finalManuscripts } = state();
@@ -101,18 +126,19 @@ export function editorialTray(desk,{state,open,close,read,withdraw,finish,select
     const {adoptedManuscripts,finalManuscripts}=state();
     panel.dataset.finalized = String(!!finalManuscripts);
     cards.dataset.count = String(adoptedManuscripts.length);
-    panel.querySelector('h2').textContent = finalManuscripts ? '확정된 수록 원고' : '채택 원고';
+    panel.querySelector('h2').textContent = state().confirmedEdits[state().representativeId] ? '수록 원고 편집' : finalManuscripts ? '확정된 수록 원고' : '채택 원고';
     panel.querySelector('.tray-close').hidden = !!finalManuscripts;
     submit.hidden = adoptedManuscripts.length !== 4 || !!finalManuscripts;
-    cards.replaceChildren(...adoptedManuscripts.map(id => manuscriptCard(id,!!finalManuscripts)));
+    cards.replaceChildren(...adoptedManuscripts.map(id => manuscriptCard(id,state())));
   }
-  function spread() {
-    const origin = prop.getBoundingClientRect();
+  function spread(editedId, proofRect) {
+    const drawer = prop.getBoundingClientRect();
     for (const [index,card] of Array.from(cards.children).entries()) {
+      const origin = editedId && card.querySelector('[data-edit-work]')?.dataset.editWork === editedId ? proofRect : drawer;
       const to = card.getBoundingClientRect();
       const dx = origin.x+(origin.width-to.width)/2-to.x;
       const dy = origin.y+(origin.height-to.height)/2-to.y;
-      const start = reduced() ? {opacity:.3} : {transform:'translate('+dx+'px,'+dy+'px) scale(.48) rotate(4deg)',opacity:.5};
+      const start = reduced() ? {opacity:.3} : {transform:'translate('+dx+'px,'+dy+'px) scale('+(origin === drawer ? .48 : Math.min(1.65,origin.width/to.width))+') rotate(3deg)',opacity:.5};
       clock.play(card.animate([start,{transform:'none',opacity:1}],
         {duration:reduced()?100:360,delay:reduced()?0:index*45,fill:'backwards',easing:'ease-out'}));
     }

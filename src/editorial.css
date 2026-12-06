@@ -585,3 +585,13 @@
 .rep-option:hover,.rep-select:hover {filter:brightness(1.04)}
 @font-face {font-family:'Rep K';src:url('/xinqingnian/assets/fonts/rep-k.woff2') format('woff2');font-display:swap}
 @font-face {font-family:'Rep TC';src:url('/xinqingnian/assets/fonts/rep-tc.woff2') format('woff2');font-display:swap}
+
+.issue-actions {position:absolute;left:58.5%;width:19.4%;top:80.4%;display:flex;justify-content:flex-end;align-items:center;gap:.6cqw}
+.issue-actions button {color:#553c2d;pointer-events:auto;cursor:pointer;font:1.05cqw/1.4 MaruBuri,'Manuscript K','Rep K',serif;
+  padding:.36cqw .68cqw;border:1px solid #b09875;border-bottom:2px solid #8b453a;
+  background:#dfceb0 url('/xinqingnian/assets/art/room03/assignment/sheet.png') center/100% 100%;box-shadow:.06cqw .13cqw .18cqw #29201799}
+.issue-actions .issue-back {margin-right:auto;border-bottom:1px solid #9b865f;font-size:.95cqw}
+.issue-actions[hidden],.issue-actions [hidden],.rep-proof .rep-ribbon[hidden] {display:none}
+.issue-actions button:focus-visible {outline:2px solid #b18954;outline-offset:.14cqw}
+.issue-status {font:.92cqw/1.45 'Manuscript K','Rep K',var(--paper);color:#714c37;border-top:1px solid #bda987;margin-top:.45cqw;padding-top:.35cqw}
+.issue-headline {font:1.03cqw/1.36 MaruBuri,'Manuscript K','Rep K',serif;word-break:keep-all;overflow-wrap:anywhere}
