@@ -3,7 +3,7 @@ import { editorialArt } from './editorial-view.js';
 
 const stock = editorialArt + 'letters/';
 export const clipImages = [stock+'reader-clip.png',stock+'reader-clip-attached.png'];
-const home = [1370,850,50,88];
+const home = [1361,834,68,120];
 const makeButton = (css, label) => {
   const node = document.createElement('button');
   node.type = 'button'; node.className = css; node.ariaLabel = label;
@@ -61,8 +61,8 @@ export function readerClip({desk, row, envelopes, letters, clock, reduced, cue, 
     clip.onpointerdown = e => {
       if (e.button!==0 || drag) return;
       const [x,y] = locate(e);
-      const rect = clip.getBoundingClientRect(), bounds=desk().getBoundingClientRect();
-      drag = {id:e.pointerId,x,y,moved:false,offsetX:(e.clientX-rect.left)*1920/bounds.width,offsetY:(e.clientY-rect.top)*1080/bounds.height};
+      const rect = clip.getBoundingClientRect();
+      drag = {id:e.pointerId,x,y,moved:false,offsetX:(e.clientX-rect.left)/rect.width*home[2],offsetY:(e.clientY-rect.top)/rect.height*home[3]};
       clip.setPointerCapture(e.pointerId);
     };
     clip.onpointermove = e => {
@@ -73,7 +73,7 @@ export function readerClip({desk, row, envelopes, letters, clock, reduced, cue, 
       drag.moved=true;
       clip.dataset.dragging='true';
       dock.hidden=!progress().tentative;tab.hidden=true;
-      clip.style.cssText=place([x-drag.offsetX,y-drag.offsetY,50,88]);
+      clip.style.cssText=place([x-drag.offsetX,y-drag.offsetY,home[2],home[3]]);
     };
     clip.onpointerup = e=>settle(e);
     clip.onpointercancel = clip.onlostpointercapture = e=>settle(e,true);
@@ -96,7 +96,7 @@ export function readerClip({desk, row, envelopes, letters, clock, reduced, cue, 
   function mount() {
     armed=false;drag=null;reviewing=false;
     tools=document.createElement('div');tools.className='reader-tools';
-    dock=makeButton('clip-dock','클립을 원래 자리에 놓기');dock.style.cssText=place([home[0]-16,home[1]-10,82,108]);
+    dock=makeButton('clip-dock','클립을 원래 자리에 놓기');dock.style.cssText=place([home[0]-16,home[1]-10,home[2]+32,home[3]+20]);
     clip=makeButton('reader-clip','황동 클립');tab=makeButton('reader-confirm','이 독자 선택하기');
     tab.textContent='이 독자 선택하기';tab.onclick=confirm;
     tools.append(dock,clip,tab);desk().append(tools);
