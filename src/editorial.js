@@ -28,7 +28,7 @@ function readCheckpoint() {
       const experiment=experimentState(saved.assignment==='done' && saved.letters?.confirmed ? saved.experiment : null);
       const collection = manuscriptState(experiment.status === 'complete' ? saved : {});
       return { ...collection, experiment, inside:saved.inside, beat:saved.beat,
-        letters:readerState(saved.assignment==='done' ? saved.letters : null,experiment.status,collection.manuscripts),
+        letters:readerState(saved.assignment==='done' ? saved.letters : null,experiment.status,collection.manuscripts,collection.finalManuscripts),
         assignment: saved.beat === seated && statuses.includes(saved.assignment) ? saved.assignment : 'sealed' };
     }
   } catch { /* storage unavailable */ }
@@ -62,13 +62,13 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
     const experiment = saved.experiment.status==='complete' ? saved.experiment : nextExperiment;
     const collection = manuscriptState({
       ...currentCollection(saved),
-      filePage:checkpoint.filePage, openedManuscript:checkpoint.openedManuscript,
+      filePage:checkpoint.filePage, trayOpen:checkpoint.trayOpen, openedManuscript:checkpoint.openedManuscript,
       readManuscripts:[...saved.readManuscripts,...checkpoint.readManuscripts], ...changes
     });
     const letters = readerState({...next, confirmed:saved.letters.confirmed || next.confirmed,
       bundled:saved.letters.bundled || next.bundled,arrived:saved.letters.arrived || next.arrived,
       spread:next.spread || saved.letters.spread,
-      read:[...next.read,...saved.letters.read],current:next.current},experiment.status,collection.manuscripts);
+      read:[...next.read,...saved.letters.read],current:next.current},experiment.status,collection.manuscripts,collection.finalManuscripts);
     checkpoint = { inside, letters, experiment, ...collection, beat:Math.max(saved.beat,beat),
       assignment: statuses[Math.max(statuses.indexOf(status), statuses.indexOf(saved.assignment))] };
     try { localStorage.setItem(checkpointKey, JSON.stringify(checkpoint)); unsaved=false; }
@@ -85,13 +85,26 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
     try { sessionStorage.setItem(pendingKey,JSON.stringify(intent)); } catch { /* in-memory play */ }
     const apply = () => {
       const latest=currentCollection(readCheckpoint());
+      if (latest.finalManuscripts) return null;
+      const ids = latest.adoptedManuscripts;
+      if (intent.action === 'withdraw') {
+        if (!ids.includes(intent.id)) return false;
+        saveCollection({adoptedManuscripts:ids.filter(id => id !== intent.id),openedManuscript:null});
+        return true;
+      }
+      if (intent.action === 'finalize') {
+        if (ids.length !== 4 || !Array.isArray(intent.ids) || intent.ids.length !== 4
+            || !ids.every((id,i) => intent.ids[i] === id)) return false;
+        saveCollection({finalManuscripts:[...ids],trayOpen:true,filePage:null,openedManuscript:null});
+        return true;
+      }
       if (intent.action === 'deliver') {
         const received=latest.deliveredManuscripts;
         const next=received.length===intent.count ? nextManuscripts(checkpoint.letters.confirmed,received) : [];
         saveCollection({deliveredManuscripts:[...received,...next],openedManuscript:null,filePage:null});
         return checkpoint.manuscripts;
       }
-      const {id,replace}=intent, ids=latest.adoptedManuscripts;
+      const {id,replace}=intent;
       if (intent.action !== 'adopt' || !latest.readManuscripts.includes(id) || ids.includes(id)
           || (ids.length===4 && !ids.includes(replace))) return false;
       saveCollection({adoptedManuscripts:[...ids.filter(old => old !== replace),id],openedManuscript:null});
@@ -110,6 +123,9 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
     remember(id, filePage = checkpoint.filePage) {
       saveCollection({openedManuscript:id,filePage});
     },
+    viewTray(trayOpen) { saveCollection({trayOpen,openedManuscript:null}); },
+    withdraw(id) { return perform({action:'withdraw',id}); },
+    finalize(ids) { return perform({action:'finalize',ids}); },
     adopt(id, replace) {
       return checkpoint.openedManuscript === id && perform({action:'adopt',id,replace});
     },
@@ -126,7 +142,7 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   window.addEventListener('storage', event => {
     if (event.key !== checkpointKey) return;
     const saved = readCheckpoint();
-    if (here() && (String(saved.adoptedManuscripts) !== String(checkpoint.adoptedManuscripts) || String(saved.manuscripts) !== String(checkpoint.manuscripts) || saved.experiment.status !== checkpoint.experiment.status || saved.experiment.option !== checkpoint.experiment.option || (saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
+    if (here() && (String(saved.finalManuscripts) !== String(checkpoint.finalManuscripts) || String(saved.adoptedManuscripts) !== String(checkpoint.adoptedManuscripts) || String(saved.manuscripts) !== String(checkpoint.manuscripts) || saved.experiment.status !== checkpoint.experiment.status || saved.experiment.option !== checkpoint.experiment.option || (saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
       location.reload();
     } else if (!here()) checkpoint = saved;
   });
