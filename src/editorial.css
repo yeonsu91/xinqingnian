@@ -661,9 +661,9 @@
 .press-wrapper header {display:flex;align-items:baseline;justify-content:space-between;margin-left:4.7cqw;
   border-bottom:3px double #826e51;color:#554732;padding-bottom:.4cqw;font:1.12cqw/1.45 'Manuscript TC',var(--han)}
 .press-wrapper header small {font:.87cqw Georgia,serif}
-.press-label {margin:2.6cqw -.3cqw 0 4.7cqw;padding:.76cqw .65cqw .85cqw;border:1px solid #a08a67;
+.press-label {position:absolute;left:6.05cqw;right:1.05cqw;bottom:41%;padding:.55cqw .65cqw .64cqw;border:1px solid #a08a67;
   background:#ecdfc3 url('/assets/art/room03/assignment/sheet.png') center/cover;box-shadow:.06cqw .10cqw .1cqw #6a543d4d;
-  display:grid;gap:.36cqw;word-break:keep-all;font:1.02cqw/1.5 'Manuscript K','Rep K',var(--paper)}
+  display:grid;gap:.28cqw;word-break:keep-all;font:1.02cqw/1.5 'Manuscript K','Rep K',var(--paper)}
 .press-label small {font-size:.85cqw;color:#7d6650}.press-label strong {font:1.94cqw/1.2 MaruBuri,'Manuscript K',serif}
 .press-label span {font-size:.87cqw;border-top:1px solid #b9a786;margin-top:.2cqw;padding-top:.28cqw}
 .press-packet canvas {position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
@@ -674,3 +674,7 @@
 .press-pick:focus-visible {outline:2px solid #c1a271;outline-offset:.2cqw}
 .press-pick:hover span {color:#743d2d;background-color:#f8ebcd}
 .press-packet [hidden] {display:none}
+
+/* Frame the room inside the facade, just past the entrance door and its handle. */
+.editorial-opening {overflow:hidden}
+.editorial-cutaway {position:absolute;top:0;right:0;width:108%;height:100%;max-width:none;object-fit:cover;object-position:right center}
