@@ -1,4 +1,5 @@
 import {epiloguePlayer} from './epilogue.js';
+import { shiftArchiveLight, warmArchiveLight } from './archive-lighting.js';
 import { investigation } from './investigation.js';
 import { artFiles, doors, preload, props } from './art.js';
 import { Soundscape } from './audio.js';
@@ -72,6 +73,7 @@ function paintExterior() {
   setScreen('exterior');
   scene.innerHTML = exteriorMarkup();
   preload(artFiles.archive, ...doors.flatMap(door => door.light ? [door.light] : []));
+  warmArchiveLight(false);
 }
 
 function paintArchive(reveal = false) {
@@ -313,9 +315,12 @@ async function revealCutaway() {
   const first = find('[data-door="01"]');
   const second = find('[data-door="02"]');
   first.dataset.mode = 'opened';
-  find('.archive-shade')?.style.setProperty('--archive-light','.065');
   first.setAttribute('aria-label', '01 취조실, 완료, 재방문 가능');
-  await opacity(first.querySelector('.cutaway'), 0, 1, reduced() ? 180 : 550);
+  const duration = reduced() ? 180 : 550;
+  await Promise.all([
+    opacity(first.querySelector('.cutaway'), 0, 1, duration),
+    shiftArchiveLight(scene, clock, 'dawn', duration),
+  ]);
   second.dataset.mode = 'lit';
   second.disabled = false;
   second.setAttribute('aria-label', '02 기록 수사실, 입장 가능');
