@@ -1,0 +1,336 @@
+import { assignment, assignmentImages } from './editorial-assignment.js';
+import { nextRoomLit } from './epilogue-state.js';
+import { typeDialogue } from './timing.js';
+import { editorialArt, editorialDeskMarkup, editorialFront, editorialFrontMarkup } from './editorial-view.js';
+
+const narration = [
+  '한 세기 전, 『신청년』의 편집자들은\n수많은 글 가운데 세상에 필요한 이야기를 찾아\n새로운 언어로 독자들에게 전했습니다.',
+  '그리고 오늘,\n당신에게도 한 권의 잡지를 만들 기회가 주어졌습니다.',
+  '당신이 전하고 싶은 세계를 담아 주십시오.',
+];
+const deskReady = narration.length;
+const seated = deskReady + 1;
+const reviewKey = 'new-youth-archive:room03:step02-c-review';
+const reviewMode = location.hostname === '127.0.0.1' && location.port === '4273'
+  && new URLSearchParams(location.search).has('room03-review');
+
+const checkpointKey = reviewMode ? reviewKey : 'new-youth-archive:editorial:v1';
+const statuses = ['sealed', 'reading', 'done'];
+function readCheckpoint() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(checkpointKey));
+    if (typeof saved?.inside === 'boolean' && Number.isInteger(saved.beat)
+        && saved.beat >= 0 && saved.beat <= seated) {
+      return { inside: saved.inside, beat: saved.beat,
+        assignment: saved.beat === seated && statuses.includes(saved.assignment) ? saved.assignment : 'sealed' };
+    }
+  } catch { /* storage unavailable */ }
+  return { inside: false, beat: 0, assignment: 'sealed' };
+}
+
+export function editorial({ state, stage, scene, clock, sound, settings, reduced, lock, isBusy,
+  setScreen, paintArchive, returnToArchive, fade, say }) {
+  let checkpoint = readCheckpoint();
+  let deskArt;
+  let cancelTyping;
+  let cancelAmbience;
+  let revealed = false;
+  let running = false;
+  let ambient = false;
+  let lastAdvance = -Infinity;
+  const images = new Map();
+  const find = selector => scene.querySelector(selector);
+  const here = () => stage.dataset.screen === 'editorial';
+  const allowed = () => state.main.farewell && nextRoomLit(state.room02.puzzle.final.report?.epilogue);
+  const phase = value => { stage.dataset.editorialPhase = value; };
+  const canHear = () => running && !settings.open;
+
+  function commit(beat, inside = true, status = checkpoint.assignment) {
+    const saved = readCheckpoint();
+    checkpoint = { inside, beat: Math.max(saved.beat, beat),
+      assignment: statuses[Math.max(statuses.indexOf(status), statuses.indexOf(saved.assignment))] };
+    try { localStorage.setItem(checkpointKey, JSON.stringify(checkpoint)); } catch { /* play continues in memory */ }
+  }
+
+  const commission = assignment({ scene, clock, reduced, cue, lock, phase, focus,
+    commit: status => commit(seated, true, status) });
+  window.addEventListener('storage', event => {
+    if (event.key !== checkpointKey) return;
+    const saved = readCheckpoint();
+    if (here() && (saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
+      location.reload();
+    } else if (!here()) checkpoint = saved;
+  });
+
+  function loadImage(url) {
+    if (!images.has(url)) {
+      const image = new Image();
+      image.src = url;
+      images.set(url, image.decode().catch(error => {
+        images.delete(url);
+        throw error;
+      }));
+    }
+    return images.get(url);
+  }
+
+  function prepareDesk() {
+    if (!deskArt) {
+      deskArt = fetch(editorialArt + 'desk-layers.json').then(response => {
+        if (!response.ok) throw new Error('작업대 레이어 목록');
+        return response.json();
+      }).then(async layout => {
+        await Promise.all(assignmentImages.map(loadImage));
+        await Promise.all([layout.base, ...layout.objects.map(o => o.file)].map(file => loadImage(editorialArt + file)));
+        return layout;
+      }).catch(error => {
+        deskArt = undefined;
+        throw error;
+      });
+    }
+    return deskArt;
+  }
+
+  function warm() {
+    if (!allowed()) return;
+    loadImage(editorialFront).catch(() => {});
+    prepareDesk().catch(() => {});
+  }
+
+  function cue(name) { sound.effect(name, canHear); }
+
+  function roomMix() {
+    if (running) sound.mix(0, !settings.open && ambient ? .34 : 0);
+  }
+
+  function cadence(delay) {
+    cancelAmbience?.();
+    cancelAmbience = clock.after(delay, () => {
+      cue(Math.random() < .68 ? 'editorialType' : 'editorialPage');
+      cadence(1900 + Math.random() * 3400);
+    });
+  }
+
+  function focus(selector) {
+    if (!settings.open) find(selector)?.focus({ preventScroll: true });
+  }
+
+  function paintFront() {
+    setScreen('editorial');
+    scene.innerHTML = editorialFrontMarkup();
+  }
+
+  function finishTyping() {
+    cancelTyping?.();
+    const text = narration[checkpoint.beat];
+    find('.speech').textContent = text;
+    find('.dialogue-arrow').hidden = false;
+    revealed = true;
+    say(text);
+  }
+
+  function showParagraph() {
+    phase('intro');
+    const panel = find('.dialogue');
+    panel.hidden = false;
+    const speech = find('.speech');
+    speech.textContent = '';
+    find('.dialogue-arrow').hidden = true;
+    revealed = false;
+    cancelTyping = typeDialogue(narration[checkpoint.beat], speech, {
+      clock,
+      delay: () => state.settings.speed,
+      key: () => cue('type'),
+      finish: finishTyping,
+    });
+    focus('.conversation');
+  }
+
+  function showDeskTarget() {
+    phase('desk-ready');
+    find('.dialogue').hidden = true;
+    find('.editorial-target').hidden = false;
+    focus('[data-editorial-seat]');
+  }
+
+  function showSeated() {
+    commission.show(checkpoint.assignment);
+    if (checkpoint.assignment === 'sealed') say('최초 편집 의뢰서가 작업대에 놓여 있습니다.');
+  }
+
+  function showStable() {
+    if (checkpoint.beat === seated) showSeated();
+    else if (checkpoint.beat === deskReady) showDeskTarget();
+    else showParagraph();
+  }
+
+  function advance() {
+    if (!here() || stage.dataset.editorialPhase !== 'intro' || isBusy() || settings.open) return;
+    if (performance.now() - lastAdvance < 135) return;
+    lastAdvance = performance.now();
+    if (!revealed) {
+      finishTyping();
+      return;
+    }
+    commit(checkpoint.beat + 1);
+    showStable();
+  }
+
+  function wash(className) {
+    const node = document.createElement('div');
+    node.className = 'editorial-wash ' + className;
+    node.setAttribute('aria-hidden', 'true');
+    stage.append(node);
+    return node;
+  }
+
+  function animate(node, frames, duration) {
+    return clock.play(node.animate(frames, { duration, easing: 'ease-in-out', fill: 'forwards' }));
+  }
+
+  async function enter() {
+    if (isBusy() || !allowed() || stage.dataset.screen !== 'archive') return;
+    lock(true);
+    commit(checkpoint.beat);
+    phase('entering');
+    running = true;
+    ambient = false;
+    lastAdvance = -Infinity;
+    const short = reduced();
+    const light = wash('editorial-door-wash');
+    const start = loadImage(editorialFront).then(() => true, () => false);
+    const desk = checkpoint.beat === seated ? prepareDesk().catch(() => null) : null;
+    sound.mix(0, 0);
+    cue('knob');
+    clock.after(short ? 35 : 110, () => cue('creak'));
+    clock.after(short ? 95 : 575, () => {
+      if (!running) return;
+      ambient = true;
+      roomMix();
+      cue('editorialType');
+    });
+    clock.after(short ? 155 : 870, () => cue('editorialPage'));
+    const [hasFront] = await Promise.all([start, animate(light, [
+      { opacity: 0, maskSize: '12% 17%' },
+      { opacity: .59, maskSize: '86% 113%', offset: .5 },
+      { opacity: .97, maskSize: '250% 250%' },
+    ], short ? 180 : 1000)]);
+    let retryDesk = false;
+    if (desk) {
+      const layout = await desk;
+      if (layout) {
+        setScreen('editorial');
+        scene.innerHTML = editorialDeskMarkup(layout);
+      } else {
+        retryDesk = true;
+        paintFront();
+      }
+    } else paintFront();
+    if (!hasFront && (!desk || retryDesk)) {
+      running = false;
+      commit(checkpoint.beat, false);
+      delete stage.dataset.editorialPhase;
+      paintArchive();
+      sound.mix(.55, 0);
+      await animate(light, [{ opacity: .97 }, { opacity: 0 }], short ? 150 : 350);
+      light.remove();
+      lock(false);
+      focus('[data-door="03"]');
+      say('편집국 화면을 불러오지 못했습니다. 문을 다시 눌러 주십시오.');
+      return;
+    }
+    await animate(light, [{ opacity: .97 }, { opacity: 0 }], short ? 150 : 800);
+    light.remove();
+    cadence(1900);
+    await clock.wait(short ? 170 : 700);
+    lock(false);
+    if (retryDesk) {
+      showDeskTarget();
+      say('작업대를 불러오지 못했습니다. 다시 눌러 주십시오.');
+    } else showStable();
+  }
+
+  async function sit() {
+    if (!here() || stage.dataset.editorialPhase !== 'desk-ready' || isBusy() || settings.open) return;
+    lock(true);
+    phase('sitting');
+    const short = reduced();
+    const loading = prepareDesk().catch(() => null);
+    cue('editorialChair');
+    find('.editorial-target').hidden = true;
+    if (!short) {
+      await animate(find('.editorial-front'), [
+        { transform: 'none' }, { transform: 'translateY(-.6%) scale(1.075)' },
+      ], 450);
+    }
+    const shade = wash('editorial-seat-wash');
+    await animate(shade, [{ opacity: 0 }, { opacity: .69 }], short ? 105 : 250);
+    const layout = await loading;
+    if (!layout) {
+      shade.remove();
+      paintFront();
+      lock(false);
+      showDeskTarget();
+      say('작업대를 불러오지 못했습니다. 다시 눌러 주십시오.');
+      return;
+    }
+    scene.innerHTML = editorialDeskMarkup(layout);
+    await animate(shade, [{ opacity: .69 }, { opacity: 0 }], short ? 155 : 500);
+    shade.remove();
+    find('.editorial-desk').dataset.assignment = 'arriving';
+    await clock.wait(short ? 150 : 600);
+    commit(seated);
+    lock(false);
+    showSeated();
+  }
+
+  async function restore() {
+    if (!allowed() || !checkpoint.inside || state.screen !== 'archive') return false;
+    lock(true);
+    const layout = checkpoint.beat === seated ? await prepareDesk().catch(() => null) : null;
+    if (!layout && !(await loadImage(editorialFront).then(() => true, () => false))) {
+      lock(false);
+      return false;
+    }
+    running = true;
+    ambient = true;
+    if (layout) {
+      setScreen('editorial');
+      scene.innerHTML = editorialDeskMarkup(layout);
+    } else {
+      paintFront();
+    }
+    roomMix();
+    cadence(2400);
+    lock(false);
+    if (!layout && checkpoint.beat === seated) {
+      showDeskTarget();
+      say('작업대를 불러오지 못했습니다. 다시 눌러 주십시오.');
+    } else showStable();
+    return true;
+  }
+
+  async function leave({ completed = false } = {}) {
+    if (!here() || isBusy()) return;
+    lock(true);
+    cancelTyping?.();
+    cancelAmbience?.();
+    commit(checkpoint.beat, false);
+    running = false;
+    delete stage.dataset.editorialPhase;
+    let returned;
+    try {
+      returned = await returnToArchive({ room: '03', completed });
+    } finally {
+      lock(false);
+    }
+    if (returned) focus('[data-door="03"]');
+  }
+
+  function onSettingsClosed() {
+    roomMix();
+    if (here() && stage.dataset.editorialPhase === 'intro' && !revealed && state.settings.speed === 0) finishTyping();
+  }
+
+  return { enter, advance, sit, leave, restore, warm, roomMix, onSettingsClosed };
+}

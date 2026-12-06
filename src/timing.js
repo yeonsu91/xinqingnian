@@ -1,3 +1,24 @@
+const segmenter = new Intl.Segmenter('ko', { granularity: 'grapheme' });
+
+export function typeDialogue(text, element, { clock, delay, key, finish }) {
+  const glyphs = Array.from(segmenter.segment(text), item => item.segment);
+  let count = 0;
+  let cancel;
+  const tick = () => {
+    count += 1;
+    element.textContent = glyphs.slice(0, count).join('');
+    if (count === glyphs.length) {
+      finish();
+      return;
+    }
+    if (count % 3 === 1 && glyphs[count - 1].trim()) key();
+    cancel = clock.after(delay(), tick);
+  };
+  if (delay() === 0) finish();
+  else cancel = clock.after(delay(), tick);
+  return () => cancel?.();
+}
+
 export class SceneClock {
   #pending = new Set();
   #animations = new Set();

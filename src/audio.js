@@ -21,6 +21,12 @@ const clips = {
   stamp: ['stamp.m4a', 0.63],
   shut: ['shut.m4a', 0.53],
   unlock: ['unlock.m4a', 0.46],
+  editorialType: ['type.m4a', .14, .95, { cutoff: 1800, pan: .28 }],
+  editorialPage: ['paper.m4a', .20, .92, { cutoff: 2100, pan: .12 }],
+  assignmentSeal: ['paper-align.wav', .17, 1.18],
+  assignmentSlide: ['folder.m4a', .20, 1.1],
+  assignmentUnfold: ['paper.m4a', .26, .96],
+  editorialChair: ['drawer-slide.wav', .36, .76],
 };
 
 export class Soundscape {
@@ -117,24 +123,32 @@ export class Soundscape {
   }
 
   #playBuffer(name, buffer, bus, loop = false) {
-    const [, volume, rate = 1] = clips[name];
+    const [, volume, rate = 1, distance] = clips[name];
     const player = this.#context.createBufferSource();
     const gain = this.#context.createGain();
     player.buffer = buffer;
     player.loop = loop;
     player.playbackRate.value = rate;
     gain.gain.value = volume;
-    player.connect(gain).connect(bus);
+    player.connect(gain);
+    if (distance) {
+      const filter = this.#context.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = distance.cutoff;
+      const position = this.#context.createStereoPanner();
+      position.pan.value = distance.pan;
+      gain.connect(filter).connect(position).connect(bus);
+    } else gain.connect(bus);
     player.start();
     return player;
   }
 
-  effect(name) {
+  effect(name, active = () => true) {
     if (!this.#context || !this.#settings.effects || this.#playing.has(name)) return;
     const started = performance.now();
     this.#playing.set(name, true);
     this.#load(name).then(buffer => {
-      if (!buffer || performance.now() - started > 280) {
+      if (!buffer || !active() || performance.now() - started > 280) {
         this.#playing.delete(name);
         return;
       }

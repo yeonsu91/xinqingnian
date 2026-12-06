@@ -1,0 +1,237 @@
+{
+  "base": "art/bg_r03_desk_base_v01.png",
+  "objects": [
+    {
+      "file": "art/shadows/prop_r03_incoming_tray_v01_contact_shadow.png",
+      "logical": {
+        "x": 23.08,
+        "y": 10.38,
+        "w": 364.62,
+        "h": 496.15
+      },
+      "z": 10
+    },
+    {
+      "file": "art/shadows/prop_r03_bell_v01_contact_shadow.png",
+      "logical": {
+        "x": 85.38,
+        "y": 440.77,
+        "w": 248.08,
+        "h": 246.92
+      },
+      "z": 10
+    },
+    {
+      "file": "art/shadows/prop_r03_stamp_v01_contact_shadow.png",
+      "logical": {
+        "x": 1528.85,
+        "y": 120,
+        "w": 182.31,
+        "h": 196.15
+      },
+      "z": 10
+    },
+    {
+      "file": "art/shadows/prop_r03_inkpad_v01_contact_shadow.png",
+      "logical": {
+        "x": 1677.69,
+        "y": 111.92,
+        "w": 213.46,
+        "h": 205.38
+      },
+      "z": 10
+    },
+    {
+      "file": "art/shadows/prop_r03_red_pencil_v01_contact_shadow.png",
+      "logical": {
+        "x": 1533.46,
+        "y": 310.38,
+        "w": 338.08,
+        "h": 175.38
+      },
+      "z": 10
+    },
+    {
+      "file": "art/shadows/prop_r03_fountain_pen_v01_contact_shadow.png",
+      "logical": {
+        "x": 1531.15,
+        "y": 385.38,
+        "w": 319.62,
+        "h": 155.77
+      },
+      "z": 10
+    },
+    {
+      "file": "art/shadows/prop_r03_adopted_tray_v01_contact_shadow.png",
+      "logical": {
+        "x": 1504.62,
+        "y": 491.54,
+        "w": 413.08,
+        "h": 573.46
+      },
+      "z": 10
+    },
+    {
+      "file": "art/shadows/prop_r03_assignment_envelope_v01_contact_shadow.png",
+      "logical": {
+        "x": 763.85,
+        "y": 396.92,
+        "w": 385.38,
+        "h": 278.08
+      },
+      "z": 10
+    },
+    {
+      "id": "PROP-R03-INCOMING-TRAY",
+      "file": "art/prop_r03_incoming_tray_v01.png",
+      "logical": {
+        "x": 73.85,
+        "y": 61.15,
+        "w": 263.08,
+        "h": 394.62
+      },
+      "z": 20
+    },
+    {
+      "id": "PROP-R03-BELL",
+      "file": "art/prop_r03_bell_v01.png",
+      "logical": {
+        "x": 122.31,
+        "y": 477.69,
+        "w": 174.23,
+        "h": 173.08
+      },
+      "z": 20
+    },
+    {
+      "id": "PROP-R03-STAMP",
+      "file": "art/prop_r03_stamp_v01.png",
+      "logical": {
+        "x": 1562.31,
+        "y": 153.46,
+        "w": 115.38,
+        "h": 129.23
+      },
+      "z": 20
+    },
+    {
+      "id": "PROP-R03-INKPAD",
+      "file": "art/prop_r03_inkpad_v01.png",
+      "logical": {
+        "x": 1711.15,
+        "y": 145.38,
+        "w": 146.54,
+        "h": 138.46
+      },
+      "z": 20
+    },
+    {
+      "id": "PROP-R03-RED-PENCIL",
+      "file": "art/prop_r03_red_pencil_v01.png",
+      "logical": {
+        "x": 1562.31,
+        "y": 339.23,
+        "w": 280.38,
+        "h": 117.69
+      },
+      "z": 20
+    },
+    {
+      "id": "PROP-R03-FOUNTAIN-PEN",
+      "file": "art/prop_r03_fountain_pen_v01.png",
+      "logical": {
+        "x": 1560,
+        "y": 414.23,
+        "w": 261.92,
+        "h": 98.08
+      },
+      "z": 20
+    },
+    {
+      "id": "PROP-R03-ADOPTED-TRAY",
+      "file": "art/prop_r03_adopted_tray_v01.png",
+      "logical": {
+        "x": 1556.54,
+        "y": 543.46,
+        "w": 309.23,
+        "h": 469.62
+      },
+      "z": 20
+    },
+    {
+      "id": "PROP-R03-ASSIGNMENT-ENVELOPE",
+      "file": "art/prop_r03_assignment_envelope_v01.png",
+      "logical": {
+        "x": 792.69,
+        "y": 425.77,
+        "w": 327.69,
+        "h": 220.38
+      },
+      "z": 20
+    },
+    {
+      "file": "art/shadows/prop_r03_incoming_letters_v01_contact_shadow.png",
+      "logical": {
+        "x": 85.38,
+        "y": 110.77,
+        "w": 240,
+        "h": 324.23
+      },
+      "z": 22
+    },
+    {
+      "file": "art/shadows/prop_r03_bell_button_v01_contact_shadow.png",
+      "logical": {
+        "x": 174.23,
+        "y": 519.23,
+        "w": 68.08,
+        "h": 77.31
+      },
+      "z": 22
+    },
+    {
+      "id": "PROP-R03-INCOMING-LETTERS",
+      "file": "art/prop_r03_incoming_letters_v01.png",
+      "logical": {
+        "x": 101.54,
+        "y": 126.92,
+        "w": 207.69,
+        "h": 291.92
+      },
+      "z": 24
+    },
+    {
+      "id": "PROP-R03-BELL-BUTTON",
+      "file": "art/prop_r03_bell_button_v01.png",
+      "logical": {
+        "x": 190.38,
+        "y": 535.38,
+        "w": 35.77,
+        "h": 45
+      },
+      "z": 24
+    },
+    {
+      "id": "PROP-R03-INCOMING-TRAY-FRONT-RIM",
+      "file": "art/prop_r03_incoming_tray_front_rim_v01.png",
+      "logical": {
+        "x": 75,
+        "y": 411.92,
+        "w": 261.92,
+        "h": 43.85
+      },
+      "z": 25
+    },
+    {
+      "id": "PROP-R03-ADOPTED-TRAY-FRONT-RIM",
+      "file": "art/prop_r03_adopted_tray_front_rim_v01.png",
+      "logical": {
+        "x": 1558.85,
+        "y": 964.62,
+        "w": 305.77,
+        "h": 48.46
+      },
+      "z": 25
+    }
+  ]
+}

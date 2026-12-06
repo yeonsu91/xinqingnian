@@ -1,10 +1,12 @@
 import {epiloguePlayer} from './epilogue.js';
+import { archiveReturn } from './archive-return.js';
+import { editorial } from './editorial.js';
 import { investigation } from './investigation.js';
 import { artFiles, doors, preload, props } from './art.js';
 import { Soundscape } from './audio.js';
 import { readSave, writeSave } from './save.js';
 import { canCloseEvidence, choices, dialogue, evidence, newVisit, updateVisit } from './story.js';
-import { SceneClock } from './timing.js';
+import { SceneClock, typeDialogue } from './timing.js';
 import { archiveMarkup, evidenceMarkup, exteriorMarkup, roomMarkup } from './view.js';
 
 const byId = id => document.getElementById(id);
@@ -22,13 +24,12 @@ const clock = new SceneClock();
 const state = readSave();
 const sound = new Soundscape(state.settings);
 const ease = 'cubic-bezier(0.23, 1, 0.32, 1)';
-const segmenter = new Intl.Segmenter('ko', { granularity: 'grapheme' });
+const returnableScreens = ['interrogation', 'investigation', 'editorial'];
 
 let busy = false;
 let opening = false;
 let activeLine = '';
 let typingCancel;
-let typedCount = 0;
 let activeEvidence;
 let activeChoices = false;
 let permitVisible = false;
@@ -59,13 +60,13 @@ function setBusy(value) {
   busy = value;
   scene.inert = value;
   stage.dataset.busy = value;
-  returnButton.disabled = value || !['interrogation','investigation'].includes(stage.dataset.screen);
+  returnButton.disabled = value || !returnableScreens.includes(stage.dataset.screen);
 }
 
 function setScreen(screen) {
   stage.dataset.screen = screen;
   hud.hidden = screen === 'exterior';
-  returnButton.disabled = busy || !['interrogation','investigation'].includes(screen);
+  returnButton.disabled = busy || !returnableScreens.includes(screen);
 }
 
 function paintExterior() {
@@ -74,11 +75,13 @@ function paintExterior() {
   preload(artFiles.archive, ...doors.flatMap(door => door.light ? [door.light] : []));
 }
 
-function paintArchive(reveal = false) {
+function paintArchive(reveal = false, transition) {
   sound.chapter(1);
   setScreen('archive');
-  scene.innerHTML = archiveMarkup(state.main.farewell, reveal, state.room02.puzzle.final.report?.epilogue, state.archiveReturn);
+  scene.innerHTML = archiveMarkup(state.main.farewell, reveal, state.room02.puzzle.final.report?.epilogue,
+    state.archiveReturn, transition);
   ensureRoom();
+  roomThree.warm();
 }
 
 function resetRoomView() {
@@ -177,22 +180,6 @@ function finishTyping() {
   send({ type: 'reveal' });
 }
 
-function queueTyping(text, element) {
-  const glyphs = Array.from(segmenter.segment(text), item => item.segment);
-  const tick = () => {
-    typedCount += 1;
-    element.textContent = glyphs.slice(0, typedCount).join('');
-    if (typedCount < glyphs.length) {
-      if (typedCount % 3 === 1 && glyphs[typedCount - 1].trim()) sound.effect('type');
-      typingCancel = clock.after(state.settings.speed, tick);
-    } else {
-      finishTyping();
-    }
-  };
-  if (state.settings.speed === 0) finishTyping();
-  else typingCancel = clock.after(state.settings.speed, tick);
-}
-
 function updateRoom() {
   if (opening) return;
   const progress = visit();
@@ -209,7 +196,6 @@ function updateRoom() {
   if (newLine) {
     typingCancel?.();
     activeLine = key;
-    typedCount = 0;
     speech.textContent = '';
   }
   syncEvidence(progress);
@@ -226,7 +212,12 @@ function updateRoom() {
     speech.textContent = text;
     say('수사관. ' + text);
   } else if (text && newLine) {
-    queueTyping(text, speech);
+    typingCancel = typeDialogue(text, speech, {
+      clock,
+      delay: () => state.settings.speed,
+      key: () => sound.effect('type'),
+      finish: finishTyping,
+    });
   }
 }
 
@@ -346,6 +337,10 @@ const ending=epiloguePlayer({state,scene,settings,clock,sound,write,paintArchive
   fade:(from,to,ms)=>opacity(blackout,from,to,ms),reduced});
 const roomTwo = investigation({state,scene,stage,clock,sound,settings,reduced,lock:setBusy,
   fade:(from,to,ms)=>opacity(blackout,from,to,ms),setScreen,paintArchive,write,say,isBusy:()=>busy,ending});
+const returnToArchive = archiveReturn({ state, scene, clock, sound, reduced, paintArchive, write,
+  fade: (from, to, ms) => opacity(blackout, from, to, ms) });
+const roomThree = editorial({ state, stage, scene, clock, sound, settings, reduced, lock: setBusy,
+  isBusy: () => busy, setScreen, paintArchive, returnToArchive, fade: (from, to, ms) => opacity(blackout, from, to, ms), say });
 
 function acceptPermit() {
   if (!permitReady || visit().step !== 'permit') return;
@@ -366,11 +361,11 @@ scene.addEventListener('click', event => {
   else if (button?.dataset.door === '01') enterRoom();
   else if (button?.dataset.door === '02') {
     roomTwo.enter();
-  } else if(button?.dataset.door==='03'&&button.dataset.mode==='lit'){
-    find('.archive-note')?.remove();
-    const note=document.createElement('p');note.className='archive-note';note.setAttribute('role','status');
-    note.textContent='편집국은 다음 장에서 이어집니다.';scene.append(note);
-    clock.after(3200,()=>note.remove());
+  } else if (button?.dataset.door === '03' && button.dataset.mode === 'lit') roomThree.enter();
+  else if (stage.dataset.screen === 'editorial') {
+    if (button?.matches('[data-editorial-seat]')) roomThree.sit();
+    else if (button?.matches('[data-editorial-back]')) roomThree.leave();
+    else if (button?.matches('.conversation')) roomThree.advance();
   } else if (button?.dataset.choice !== undefined) {
     sound.effect('select');
     send({ type: 'choose', index: Number(button.dataset.choice) });
@@ -414,12 +409,14 @@ settingsButton.addEventListener('click', () => {
   clock.pause();
   stage.dataset.paused = 'true';
   settings.showModal();
+  if (stage.dataset.screen === 'editorial' || stage.dataset.editorialPhase === 'entering') roomThree.roomMix();
   byId('settings-title').focus();
 });
 settings.querySelector('[data-close-settings]').addEventListener('click', () => settings.close());
 settings.addEventListener('close', () => {
   stage.dataset.paused = 'false';
   clock.resume();ending.resumeMedia();
+  if (stage.dataset.screen === 'editorial' || stage.dataset.editorialPhase === 'entering') roomThree.onSettingsClosed();
   if (!opening && stage.dataset.screen === 'interrogation' && !busy && !visit().revealed
       && state.settings.speed === 0 && dialogue(visit())) finishTyping();
   if (stage.dataset.screen === 'interrogation' && !busy) focusGame();
@@ -437,6 +434,7 @@ settings.addEventListener('input', event => {
 returnButton.addEventListener('click', () => {
   settings.close();
   if (stage.dataset.screen === 'investigation') roomTwo.leave();
+  else if (stage.dataset.screen === 'editorial') roomThree.leave();
   else leaveRoom(false);
 });
 fullscreenButton.addEventListener('click', toggleFullscreen);
@@ -458,7 +456,10 @@ document.addEventListener('keydown', event => {
     return;
   }
   if (event.target.closest('button, a, input, select, textarea')) return;
-  if (stage.dataset.screen === 'interrogation') {
+  if (stage.dataset.screen === 'editorial') {
+    event.preventDefault();
+    roomThree.advance();
+  } else if (stage.dataset.screen === 'interrogation') {
     event.preventDefault();
     advance();
   }
@@ -481,8 +482,11 @@ syncSettings();
 if(state.screen==='epilogue')ending.restore();
 else if (state.screen === 'exterior') paintExterior();
 else if (state.screen === 'archive') {
-  paintArchive();
-  sound.mix(.55, 0);
+  roomThree.restore().then(restored => {
+    if (restored) return;
+    paintArchive();
+    sound.mix(.55, 0);
+  });
 } else if (state.screen === 'investigation') {
   resumeInvestigation();
 } else {
