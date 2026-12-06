@@ -24,7 +24,7 @@ export function showIssueResult(desk,result) {
   report.className = 'issue-result';
   report.setAttribute('aria-labelledby','result-name');
   report.innerHTML = '<section class="result-portrait"><header><span lang="zh-Hant">新青年 編輯部</span><small>2026</small></header>'
-    +'<figure class="result-plate"><figcaption></figcaption></figure><div class="result-nameplate">'
+    +'<figure class="result-plate"></figure><div class="result-nameplate">'
     +'<p>이번 특별호에서 당신은</p><h2 id="result-name" tabindex="-1"></h2><p class="result-description"></p></div></section>'
     +'<section class="result-records"><header><h3>나의 편집 기록</h3></header>'
     +'<section class="result-entry result-reader"><h4>나의 출발점</h4><strong></strong><p></p></section>'
@@ -40,7 +40,6 @@ export function showIssueResult(desk,result) {
   portrait.draggable = false;
   portrait.dataset.profilePlate = plateId;
   report.querySelector('.result-plate').prepend(portrait);
-  set('figcaption',motif);
   set('h2',result.profile);
   set('.result-description',result.description);
   set('.result-reader strong',result.reader.purpose);
