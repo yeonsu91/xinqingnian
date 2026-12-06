@@ -26,11 +26,13 @@ function readCheckpoint() {
         && saved.beat >= 0 && saved.beat <= seated) {
       const experiment=experimentState(saved.assignment==='done' && saved.letters?.confirmed ? saved.experiment : null);
       const manuscripts = experiment.status === 'complete' ? validBatch(saved.manuscripts) : null;
-      return { manuscripts, experiment, inside:saved.inside, beat:saved.beat, letters:readerState(saved.assignment==='done' ? saved.letters : null,experiment.status,manuscripts),
+      const openedManuscript = manuscripts?.includes(saved.openedManuscript) ? saved.openedManuscript : null;
+      const readManuscripts = manuscripts?.filter(id => Array.isArray(saved.readManuscripts) && saved.readManuscripts.includes(id)) ?? [];
+      return { openedManuscript, readManuscripts, manuscripts, experiment, inside:saved.inside, beat:saved.beat, letters:readerState(saved.assignment==='done' ? saved.letters : null,experiment.status,manuscripts),
         assignment: saved.beat === seated && statuses.includes(saved.assignment) ? saved.assignment : 'sealed' };
     }
   } catch { /* storage unavailable */ }
-  return { manuscripts:null, experiment:experimentState(null), inside: false, beat: 0, assignment: 'sealed', letters:readerState(null) };
+  return { openedManuscript:null, readManuscripts:[], manuscripts:null, experiment:experimentState(null), inside: false, beat: 0, assignment: 'sealed', letters:readerState(null) };
 }
 
 export function editorial({ state, stage, scene, clock, sound, settings, reduced, lock, isBusy,
@@ -58,13 +60,21 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
       bundled:saved.letters.bundled || next.bundled,arrived:saved.letters.arrived || next.arrived,
       spread:next.spread || saved.letters.spread,
       read:[...next.read,...saved.letters.read],current:next.current},experiment.status,batch);
-    checkpoint = { inside, letters, experiment, manuscripts:batch, beat: Math.max(saved.beat, beat),
+    const openedManuscript = batch?.includes(checkpoint.openedManuscript) ? checkpoint.openedManuscript : null;
+    const readManuscripts = (batch ?? []).filter(id => saved.readManuscripts.includes(id)
+      || checkpoint.readManuscripts.includes(id) || id === openedManuscript);
+    checkpoint = { inside, letters, experiment, openedManuscript, readManuscripts, manuscripts:batch, beat: Math.max(saved.beat, beat),
       assignment: statuses[Math.max(statuses.indexOf(status), statuses.indexOf(saved.assignment))] };
     try { localStorage.setItem(checkpointKey, JSON.stringify(checkpoint)); } catch { /* play continues in memory */ }
   }
 
   const delivery = manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say,
     progress: () => checkpoint.manuscripts,
+    opened: () => checkpoint.openedManuscript,
+    remember(id) {
+      checkpoint.openedManuscript = id;
+      commit(seated);
+    },
     reserve() {
       const batch = checkpoint.manuscripts ?? firstManuscripts(checkpoint.letters.confirmed);
       commit(seated, true, 'done', checkpoint.letters, checkpoint.experiment, batch);

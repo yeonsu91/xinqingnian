@@ -310,8 +310,10 @@
 .experiment-papers [lang=zh-Hant],.task-instruction [lang=zh-Hant] {font-family:'Experiment TC','Source Han Serif TC',serif}
 .task-option strong,.proof-title p,.task-slip,.proof-confirm,.task-instruction h2 {font-family:MaruBuri,'Experiment K',serif}
 
-/* The cover faces stay blind until the later reading task. */
-.manuscript-bell {border-radius:50%}
+/* Keep the hit area and the contact shadow aligned with the raised brass plunger. */
+.editorial-desk-layer[src*="/prop_r03_bell_button_"] {margin-top:-.9375%}
+.manuscript-bell {border-radius:50%;margin-top:-.9375%}
+.editorial-desk:has(.manuscript-bell:is(:hover,:focus-visible)) [data-editorial-prop=PROP-R03-BELL-BUTTON] {filter:brightness(1.15) drop-shadow(0 0 .18cqw #ffdc96)}
 .manuscript-bell[hidden],.manuscript-spread[hidden] {display:none}
 .editorial-desk:has(.manuscript-bell:not([hidden])) [data-editorial-prop=PROP-R03-BELL] {
   filter:drop-shadow(0 0 .32cqw #ebc983b0)
@@ -322,7 +324,7 @@
 }
 .manuscript-spread:focus {outline:none}
 .manuscript-cover {
-  position:relative;box-sizing:border-box;min-width:0;padding:1.15cqw .95cqw 1.6cqw;
+  position:relative;box-sizing:border-box;min-width:0;text-align:left;cursor:pointer;padding:1.15cqw .95cqw 1.6cqw;
   display:flex;flex-direction:column;align-items:stretch;color:#392d20;
   background:linear-gradient(105deg,#bfa57828,transparent 12%,#99794b10),
     url('/xinqingnian/assets/art/room03/assignment/sheet.png') center/100% 100% no-repeat,#efe4ca;
@@ -332,8 +334,40 @@
 .manuscript-cover:nth-child(2) {rotate:.6deg}
 .manuscript-cover:nth-child(3) {rotate:-.45deg}
 .manuscript-cover img {display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
-.manuscript-cover p {margin:1.3cqw .12cqw 0;font:1.25cqw/1.55 var(--serif);word-break:keep-all}
+.manuscript-cover .cover-line {margin:1.3cqw .12cqw 0;font:1.25cqw/1.55 var(--serif);word-break:keep-all}
 .manuscript-cover small {
   margin:auto .12cqw 0;padding-top:.65cqw;border-top:1px solid #ac9774;
   color:#66533f;font:.83cqw/1.4 var(--paper);overflow-wrap:anywhere;
 }
+.manuscript-cover:is(:hover,:focus-visible) {outline:1px solid #a78d60;outline-offset:.14cqw}
+@font-face {font-family:'Manuscript K';src:url('/xinqingnian/assets/fonts/manuscript-k.woff2') format('woff2');font-display:swap}
+@font-face {font-family:'Manuscript TC';src:url('/xinqingnian/assets/fonts/manuscript-tc.woff2') format('woff2');font-display:swap}
+.manuscript-reader {
+  position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:#1e1a1369;
+}
+.manuscript-book {
+  position:relative;width:73%;height:82%;display:grid;grid-template-columns:1fr 1fr;
+  color:#3d3024;background:#cbba96;box-shadow:0 .17cqw #cfbc9c,0 .29cqw #ad9777,.3cqw .75cqw 1.65cqw #211a12ab;
+}
+.book-plate,.book-text {
+  background:#efe5d0 url('/xinqingnian/assets/art/room03/assignment/sheet.png') center/100% 100%;
+  box-sizing:border-box;min-width:0;min-height:0;
+}
+.book-plate {display:grid;place-items:center;padding:2.7cqw;transform-origin:right center}
+.book-plate img {width:100%;height:100%;min-height:0;object-fit:contain;display:block}
+.book-text {display:flex;flex-direction:column;justify-content:center;padding:2.6cqw 3.3cqw;word-break:keep-all}
+.manuscript-book::after {
+  content:'';pointer-events:none;position:absolute;top:0;bottom:0;left:48%;width:4%;
+  background:linear-gradient(90deg,transparent,#81674827 44%,#72583b65 49%,#fff2d87d 52%,#92785920 62%,transparent);
+}
+.book-original {font:1.5cqw/1.4 'Manuscript TC',var(--han);color:#786044}
+.book-text h2 {font:2.35cqw/1.25 MaruBuri,'Manuscript K',serif;margin:.42cqw 0 .72cqw;text-wrap:balance}
+.book-author,.book-region,.book-intro {font-family:'Manuscript K','Manuscript TC',var(--paper)}
+.book-author {font-size:1.08cqw;line-height:1.5;margin:0;color:#6c5540}
+.book-intro {border-top:1px solid #a48d69;margin-top:1.3cqw;padding-top:1.2cqw;font-size:1.26cqw;line-height:1.72}
+.book-intro p {margin:0 0 .8em}
+.book-intro p:last-child {margin-bottom:0}
+.book-region {font-size:.84cqw;line-height:1.4;margin-top:1.35cqw;color:#756146}
+.book-close {position:absolute;top:.7cqw;right:.75cqw;z-index:1;padding:.1cqw .65cqw;
+  font:2.1cqw/1.25 Georgia,serif;color:#59432f;background:transparent;border:0;cursor:pointer}
+.book-close:focus-visible {outline:1px solid #927552}

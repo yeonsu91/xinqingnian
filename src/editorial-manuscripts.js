@@ -25,13 +25,17 @@ export function firstManuscripts(letter) {
 
 function cover(id) {
   const work = byId.get(id);
-  const el = document.createElement('article');
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.dataset.manuscript = id;
+  el.setAttribute('aria-haspopup', 'dialog');
   el.className = 'manuscript-cover';
   const art = new Image();
   art.src = editorialArt + 'manuscripts/' + work.art;
   art.alt = '';
   art.draggable = false;
-  const line = document.createElement('p');
+  const line = document.createElement('span');
+  line.className = 'cover-line';
   line.textContent = work.coverLine;
   const region = document.createElement('small');
   region.textContent = work.region;
@@ -39,11 +43,11 @@ function cover(id) {
   return el;
 }
 
-export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, progress, reserve}) {
-  let desk, bell, pile;
+export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, progress, reserve, opened, remember}) {
+  let desk, bell, pile, reader;
   let loading = false;
   let reviewing = false;
-  const stablePhase = () => pile ? 'manuscripts-spread' : 'manuscripts-ready';
+  const stablePhase = () => reader ? 'manuscript-reading' : pile ? 'manuscripts-spread' : 'manuscripts-ready';
   function review(active) {
     reviewing = active;
     if (bell) bell.hidden = active || !!pile;
@@ -59,12 +63,79 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
       focus('.manuscript-bell');
     }
   }
+  function openBook(button, restore = false) {
+    if (reader || reviewing || loading || !button) return;
+    const work = byId.get(button.dataset.manuscript);
+    const overlay = document.createElement('div');
+    overlay.className = 'manuscript-reader';
+    overlay.innerHTML = `<article class="manuscript-book" role="dialog" aria-labelledby="manuscript-title">
+      <div class="book-plate"></div>
+      <div class="book-text">
+        <header><div lang="zh-Hant" class="book-original"></div><h2 id="manuscript-title"></h2>
+          <p class="book-author"></p></header>
+        <div class="book-intro"></div><footer class="book-region"></footer>
+      </div>
+      <button class="book-close" type="button" aria-label="원고 닫기">×</button>
+    </article>`;
+    const find = selector => overlay.querySelector(selector);
+    const art = button.querySelector('img').cloneNode();
+    art.alt = work.title.ko + ' 삽화';
+    find('.book-plate').append(art);
+    find('.book-original').textContent = work.title.zh;
+    find('h2').textContent = work.title.ko;
+    find('.book-author').textContent = work.author;
+    find('.book-region').textContent = work.region;
+    for (const paragraph of work.intro.split(/\n\s*\n/)) {
+      const p = document.createElement('p');
+      p.textContent = paragraph;
+      find('.book-intro').append(p);
+    }
+
+    const bundle = desk.querySelector('.bundle-hit');
+    pile.inert = true;
+    if (bundle) bundle.inert = true;
+    desk.append(overlay);
+    reader = overlay;
+    if (!restore) {
+      remember(work.id);
+      cue('assignmentUnfold');
+      if (!reduced()) {
+        const book = find('.manuscript-book');
+        const from = button.getBoundingClientRect(), to = book.getBoundingClientRect();
+        const dx = from.left + from.width / 2 - to.left - to.width / 2;
+        const dy = from.top + from.height / 2 - to.top - to.height / 2;
+        clock.play(book.animate([
+          {transform:'translate('+dx+'px,'+dy+'px) scale(.32,.66)', opacity:.6},
+          {transform:'none',opacity:1}
+        ], {duration:320,easing:'ease-out'}));
+        clock.play(find('.book-plate').animate([
+          {transform:'perspective(1300px) rotateY(68deg)'},{transform:'none'}
+        ], {duration:320,easing:'ease-out'}));
+      }
+    }
+    phase(stablePhase());
+    find('.book-close').onclick = () => {
+      remember(null);
+      reader.remove();
+      reader = null;
+      pile.inert = false;
+      if (bundle) bundle.inert = false;
+      cue('editorialPage');
+      phase(stablePhase());
+      focus('[data-manuscript="'+work.id+'"]');
+    };
+    focus('.book-close');
+  }
   function layout(ids) {
     const row = document.createElement('section');
     row.className = 'manuscript-spread';
     row.tabIndex = -1;
     row.ariaLabel = '새로 도착한 원고 세 편';
     row.append(...ids.map(cover));
+    row.onclick = event => {
+      const button = event.target.closest('.manuscript-cover');
+      if (button && !row.inert) openBook(button);
+    };
     desk.append(row);
     pile = row;
     return row;
@@ -112,6 +183,7 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
   function bind(surface) {
     desk = surface;
     pile = null;
+    reader = null;
     reviewing = false;
     const prop = desk.querySelector('[data-editorial-prop="PROP-R03-BELL"]');
     bell = document.createElement('button');
@@ -124,8 +196,9 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     if (progress()) {
       const row = layout(progress());
       bell.hidden = true;
+      if (opened()) openBook(row.querySelector('[data-manuscript="'+opened()+'"]'), true);
       Promise.all(Array.from(row.querySelectorAll('img'), img => img.decode())).catch(() => {
-        if (row.isConnected && pile === row) retry();
+        if (row.isConnected && pile === row && !reader) retry();
       });
     }
     phase(stablePhase());
