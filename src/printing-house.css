@@ -1,0 +1,13 @@
+.print-doorway {
+  position:absolute;inset:0;overflow:hidden;perspective:22cqw;pointer-events:none;
+  background:radial-gradient(ellipse at 40% 50%,#f2d491 0%,#cc9e61 35%,#5c432f 80%,#36251b);
+}
+.print-doorway i {position:absolute;inset:0 50% 0 0;transform-origin:left center;background-repeat:no-repeat}
+.print-doorway i + i {inset:0 0 0 50%;transform-origin:right center}
+.door:has(.print-doorway) .door-mark {opacity:0}
+.printing-room {position:absolute;inset:0;outline:0}
+.printing-room .press-packet {
+  left:calc(33% - 9.2cqw);top:calc(61% - 11.5cqw);pointer-events:none;
+  transform:perspective(78cqw) rotate(-4deg) skewX(11deg) rotateX(52deg) scale(.65);
+  box-shadow:.12cqw .45cqw .4cqw -.15cqw #372211a1;
+}

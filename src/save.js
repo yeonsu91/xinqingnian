@@ -56,12 +56,13 @@ export function readSave() {
   const replay = completed && data?.replay ? restoreVisit(data.replay) : null;
   const room02 = restoreInvestigation(completed ? data?.room02 : {puzzle:{study:{order:data?.room02?.puzzle?.study?.order}}});
   const epilogue=room02.puzzle.final.report?.epilogue;
-  const current = epilogue && epilogue.phase!=='done' ? 'epilogue' : completed && room02.entered && data?.screen === 'investigation' ? 'investigation' : entered && data?.screen === 'interrogation' && (!completed || replay)
+  const lastReturn = nextRoomLit(epilogue) && archiveReturnIndex(data?.archiveReturn) >= 0 ? data.archiveReturn : null;
+  const current = epilogue && epilogue.phase!=='done' ? 'epilogue' : data?.screen === 'printing' && lastReturn ? 'printing' : completed && room02.entered && data?.screen === 'investigation' ? 'investigation' : entered && data?.screen === 'interrogation' && (!completed || replay)
     ? 'interrogation' : 'archive';
   return {
     entered,
     room02,
-    ...(nextRoomLit(epilogue) && archiveReturnIndex(data?.archiveReturn) >= 0 ? { archiveReturn: data.archiveReturn } : {}),
+    ...(lastReturn ? { archiveReturn:lastReturn } : {}),
     screen: entered ? current : 'exterior',
     main,
     replay: replay?.step === 'done' ? null : replay,
@@ -72,6 +73,21 @@ export function readSave() {
       reduced: data?.settings?.reduced === true,
     },
   };
+}
+
+// Settings in an older tab must not move a player out of the room they just entered.
+export function writeSettings(state) {
+  try {
+    const latest = localStorage.getItem(key);
+    if (latest) {
+      const saved = JSON.parse(latest);
+      const next = JSON.stringify({...saved,settings:state.settings});
+      localStorage.setItem(key,next);
+      if (latest === lastSnapshot) lastSnapshot = next;
+      return;
+    }
+  } catch { /* use the normal in-memory save path */ }
+  return writeSave(state);
 }
 
 export function writeSave(state) {
