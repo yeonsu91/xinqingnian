@@ -12,17 +12,21 @@ export function manuscriptState(saved = {}) {
     && new Set(history).size === history.length && history.every(id => works.has(id));
   const deliveredManuscripts = validHistory ? history : validBatch(saved.manuscripts) ? saved.manuscripts : [];
   const manuscripts = deliveredManuscripts.length ? deliveredManuscripts.slice(-3) : null;
-  const adoptedManuscripts = [...new Set(Array.isArray(saved.adoptedManuscripts) ? saved.adoptedManuscripts : [])]
+  const final = saved.finalManuscripts;
+  const finalManuscripts = Array.isArray(final) && final.length === 4 && new Set(final).size === 4
+    && final.every(id => deliveredManuscripts.includes(id)) ? [...final] : null;
+  const adoptedManuscripts = finalManuscripts ?? [...new Set(Array.isArray(saved.adoptedManuscripts) ? saved.adoptedManuscripts : [])]
     .filter(id => deliveredManuscripts.includes(id)).slice(0,4);
   const vacatedSlots = (manuscripts ?? []).filter(id => adoptedManuscripts.includes(id)
     || (Array.isArray(saved.vacatedSlots) && saved.vacatedSlots.includes(id)));
-  const filePage = deliveredManuscripts.length && Number.isInteger(saved.filePage)
+  const trayOpen = !!finalManuscripts || (adoptedManuscripts.length > 0 && saved.trayOpen === true);
+  const filePage = !finalManuscripts && deliveredManuscripts.length && Number.isInteger(saved.filePage)
     ? Math.max(0,Math.min(saved.filePage,Math.ceil(deliveredManuscripts.length/filePageSize)-1)) : null;
-  const readable = filePage !== null ? deliveredManuscripts : (manuscripts ?? []).filter(id => !vacatedSlots.includes(id));
+  const readable = trayOpen ? adoptedManuscripts : filePage !== null ? deliveredManuscripts : (manuscripts ?? []).filter(id => !vacatedSlots.includes(id));
   const openedManuscript = readable.includes(saved.openedManuscript) ? saved.openedManuscript : null;
   const readManuscripts = deliveredManuscripts.filter(id => adoptedManuscripts.includes(id) || id === openedManuscript
     || (Array.isArray(saved.readManuscripts) && saved.readManuscripts.includes(id)));
-  return { deliveredManuscripts, manuscripts, adoptedManuscripts, vacatedSlots, filePage, openedManuscript, readManuscripts };
+  return { deliveredManuscripts, manuscripts, adoptedManuscripts, vacatedSlots, filePage, openedManuscript, readManuscripts, trayOpen, finalManuscripts };
 }
 
 function shuffled(items) {

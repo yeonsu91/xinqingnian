@@ -1,4 +1,5 @@
 import { adoptionStation } from './editorial-adoption.js';
+import { editorialTray } from './editorial-tray.js';
 import { works } from './editorial-circulation.js';
 import { manuscriptFile, chooseReplacement } from './editorial-file.js';
 import { editorialArt } from './editorial-view.js';
@@ -23,34 +24,89 @@ function cover(id) {
   return el;
 }
 
-export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, state, reserve, remember, adopt}) {
-  let desk, bell, pile, reader, station, file, notice;
+export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, state, reserve, remember, adopt, viewTray, withdraw, finalize}) {
+  let desk, bell, pile, reader, station, file, notice, tray;
   let loading = false, reviewing = false, retryBatch = false;
-  const stablePhase = () => reader ? 'manuscript-reading' : state().filePage !== null ? 'manuscript-file'
+  const stablePhase = () => reader ? 'manuscript-reading' : state().finalManuscripts ? 'manuscripts-finalized'
+    : state().trayOpen ? 'adopted-tray' : state().filePage !== null ? 'manuscript-file'
     : pile ? 'manuscripts-spread' : 'manuscripts-ready';
   function sync() {
+    const {trayOpen,adoptedManuscripts}=state();
     const inFile = state().filePage !== null;
+    desk.classList.toggle('viewing-tray',trayOpen);
+    tray.hit.hidden = reviewing || !!reader || trayOpen;
+    tray.hit.disabled = loading || adoptedManuscripts.length === 0;
+    tray.hit.querySelector('.tray-index-tab').hidden = adoptedManuscripts.length !== 4 || loading;
+    tray.panel.hidden = !trayOpen || !!reader || reviewing;
     const exhausted = state().deliveredManuscripts.length === works.size && !retryBatch;
-    bell.hidden = reviewing || inFile || !!reader;
+    bell.hidden = reviewing || trayOpen || inFile || !!reader;
     bell.disabled = exhausted || loading;
     file.tab.hidden = !state().manuscripts || reviewing;
-    file.tab.inert = inFile || !!reader || loading;
-    file.panel.hidden = !inFile || !!reader || reviewing;
-    notice.hidden = !exhausted || reviewing || inFile || !!reader || loading;
+    file.tab.inert = inFile || trayOpen || !!reader || loading;
+    file.panel.hidden = !inFile || trayOpen || !!reader || reviewing;
+    notice.hidden = !exhausted || reviewing || trayOpen || inFile || !!reader || loading;
     if (pile) {
-      pile.hidden = reviewing || inFile;
+      pile.hidden = reviewing || inFile || trayOpen;
       pile.inert = !!reader || loading;
       for (const card of pile.children) card.disabled = state().vacatedSlots.includes(card.dataset.manuscript);
     }
     const bundle = desk.querySelector('.bundle-hit');
-    if (bundle) bundle.inert = inFile || !!reader || loading;
+    if (bundle) bundle.inert = trayOpen || inFile || !!reader || loading;
   }
   function review(active) {
     reviewing = active;
     sync();
   }
+  function showTray() {
+    if (loading || reviewing || reader || state().trayOpen || !state().adoptedManuscripts.length) return;
+    viewTray(true);
+    tray.render();
+    sync();
+    tray.spread();
+    phase(stablePhase());
+    cue('assignmentUnfold');
+    focus('[data-tray-work]');
+  }
+
+  function closeTray() {
+    if (loading || reader || state().finalManuscripts) return;
+    viewTray(false);
+    file.render();
+    sync();
+    phase(stablePhase());
+    cue('editorialPage');
+    focus('.tray-hit');
+  }
+
+  async function changeSelection(id, expected) {
+    if (loading || !state().trayOpen || state().finalManuscripts) return;
+    loading = true;
+    lock(true);
+    try {
+      const changed = id ? await withdraw(id) : await finalize(expected);
+      if (!changed) return;
+      if (id) {
+        desk.querySelector('[data-filed="'+id+'"]')?.remove();
+        say(works.get(id).title.ko + '의 채택을 취소했습니다.');
+      } else {
+        say('특별호에 수록할 원고 네 편을 확정했습니다.');
+      }
+      reader?.remove();
+      reader = null;
+      cue('paperAlign');
+    } finally {
+      tray.resetPrompt();
+      tray.render();
+      file.render();
+      loading = false;
+      lock(false);
+      sync();
+      phase(stablePhase());
+      focus(state().trayOpen ? '[data-tray-work]' : state().filePage !== null ? '.file-entry' : '.manuscript-file-tab');
+    }
+  }
   function turn(page) {
-    if (loading || reader || reviewing) return;
+    if (loading || reader || reviewing || state().trayOpen) return;
     remember(null,page);
     file.render();
     sync();
@@ -69,7 +125,8 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
   function openBook(id, button, restore = false) {
     if (reader || reviewing || loading || !button || button.disabled) return;
     const work = works.get(id);
-    const fromFile = state().filePage !== null;
+    const fromTray = state().trayOpen;
+    const fromFile = !fromTray && state().filePage !== null;
     const wasAdopted = state().adoptedManuscripts.includes(id);
     const overlay = document.createElement('div');
     overlay.className = 'manuscript-reader';
@@ -96,7 +153,7 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
       find('.book-intro').append(p);
     }
 
-    const returnTarget = fromFile ? '[data-file-work="'+id+'"]' : '[data-manuscript="'+id+'"]';
+    const returnTarget = fromTray ? '[data-tray-work="'+id+'"]' : fromFile ? '[data-file-work="'+id+'"]' : '[data-manuscript="'+id+'"]';
     async function stamp(replace) {
       if (loading || reader !== overlay) return;
       loading = true;
@@ -119,6 +176,14 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     }
     if (wasAdopted) {
       find('.book-text').insertAdjacentHTML('beforeend','<span class="adoption-imprint book-imprint signed" lang="zh-Hant">採用</span>');
+      if (fromTray && !state().finalManuscripts) {
+        const undo = document.createElement('button');
+        undo.type = 'button';
+        undo.className = 'tray-undo book-undo';
+        undo.textContent = '채택 취소';
+        undo.onclick = () => changeSelection(id);
+        find('.book-text').append(undo);
+      }
     } else {
       station.prepare(overlay, () => {
         if (loading || overlay.querySelector('.manuscript-exchange')) return;
@@ -205,6 +270,7 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     const previous=pile;
     try {
       const ids = retryBatch && state().manuscripts ? state().manuscripts : await reserve();
+      if (!ids) return;
       cue('editorialBell');
       const cap = desk.querySelector('[data-editorial-prop="PROP-R03-BELL-BUTTON"]');
       const press = clock.play(cap.animate([{transform:'scale(1)'},{transform:'scale(.90)',offset:.36},{transform:'scale(1)'}],
@@ -247,6 +313,9 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     pile = reader = null;
     reviewing = retryBatch = loading = false;
     file=manuscriptFile(desk,{state,turn,openWork:openBook,onClose:()=>turn(null)});
+    tray=editorialTray(desk,{state,open:showTray,close:closeTray,read:openBook,
+      withdraw:id=>changeSelection(id),finish:ids=>changeSelection(null,ids),clock,reduced,focus,cue});
+    if (state().trayOpen) tray.render();
     notice=document.createElement('p');
     notice.className='manuscript-exhausted';
     notice.textContent='모든 원고가 도착했습니다. 열람 원고 파일에서 이전 원고를 다시 확인할 수 있습니다.';
@@ -264,15 +333,16 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
       file.render();
       const id=state().openedManuscript;
       if (id) {
-        const selector=state().filePage !== null ? '[data-file-work="'+id+'"]' : '[data-manuscript="'+id+'"]';
+        const selector=state().trayOpen ? '[data-tray-work="'+id+'"]' : state().filePage !== null ? '[data-file-work="'+id+'"]' : '[data-manuscript="'+id+'"]';
         openBook(id,desk.querySelector(selector),true);
       }
       Promise.all(Array.from(row.querySelectorAll('img'), img => img.decode())).catch(() => {
-        if (row.isConnected && pile === row && !reader) retry();
+        if (row.isConnected && pile === row && !reader && !state().trayOpen) retry();
       });
     }
     sync();
     phase(stablePhase());
+    if (state().trayOpen && !reader) focus('[data-tray-work]');
   }
   return {bind, review, stablePhase};
 }

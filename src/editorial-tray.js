@@ -1,0 +1,111 @@
+import { works } from './editorial-circulation.js';
+import { editorialArt } from './editorial-view.js';
+
+function manuscriptCard(id, finalized) {
+  const work = works.get(id);
+  const card = document.createElement('article');
+  card.className = 'tray-manuscript';
+  const read = document.createElement('button');
+  read.className = 'tray-cover';
+  read.type = 'button';
+  read.dataset.trayWork = id;
+  read.ariaLabel = work.title.ko + ' 열람';
+  read.setAttribute('aria-haspopup','dialog');
+  read.innerHTML = '<img alt="" draggable="false"><span class="tray-caption"><span lang="zh-Hant"></span>'
+    + '<strong></strong><span class="adoption-imprint" lang="zh-Hant">採用</span></span>';
+  read.querySelector('img').src = editorialArt + 'manuscripts/' + work.art;
+  read.querySelector('.tray-caption > span').textContent = work.title.zh;
+  read.querySelector('strong').textContent = work.title.ko;
+  card.append(read);
+  if (!finalized) {
+    const undo = document.createElement('button');
+    undo.type = 'button';
+    undo.className = 'tray-undo';
+    undo.dataset.undo = id;
+    undo.ariaLabel = work.title.ko + ' 채택 취소';
+    undo.textContent = '채택 취소';
+    card.append(undo);
+  }
+  return card;
+}
+
+export function editorialTray(desk,{state,open,close,read,withdraw,finish,clock,reduced,focus,cue}) {
+  const prop = desk.querySelector('[data-editorial-prop="PROP-R03-ADOPTED-TRAY"]');
+  const hit = document.createElement('button');
+  hit.type = 'button';
+  hit.className = 'tray-hit';
+  hit.style.cssText = prop.style.cssText;
+  hit.style.zIndex = 30;
+  hit.ariaLabel = hit.title = '채택 원고함 열기';
+  hit.setAttribute('aria-haspopup','dialog');
+  hit.innerHTML = '<span class="tray-index-tab" hidden>원고 확인</span>';
+  hit.onclick = open;
+
+  const panel = document.createElement('section');
+  panel.className = 'tray-selection';
+  panel.setAttribute('role','dialog');
+  panel.setAttribute('aria-labelledby','tray-heading');
+  panel.hidden = true;
+  panel.innerHTML = '<header><h2 id="tray-heading"></h2><button type="button" class="tray-close" aria-label="채택 원고함 닫기">×</button></header>'
+    + '<div class="tray-cards"></div><button type="button" class="tray-finalize">수록 원고 확정</button>';
+  const cards = panel.querySelector('.tray-cards');
+  const submit = panel.querySelector('.tray-finalize');
+  const prompt = document.createElement('div');
+  prompt.className = 'tray-prompt';
+  prompt.setAttribute('role','dialog');
+  prompt.setAttribute('aria-labelledby','selection-question');
+  prompt.innerHTML = '<section><header><span lang="zh-Hant">新青年</span> 2026</header><h2>수록 원고 확인</h2>'
+    + '<p id="selection-question">선택한 네 편의 이야기를 특별호에 담으시겠습니까?</p>'
+    + '<footer><button type="button" class="tray-explore">조금 더 둘러보기</button>'
+    + '<button type="button" class="tray-commit">이 원고로 편집하기</button></footer></section>';
+  prompt.hidden = true;
+  let proposed = null;
+  function resetPrompt() {
+    proposed = null;
+    panel.inert = false;
+    prompt.hidden = true;
+  }
+  panel.querySelector('.tray-close').onclick = close;
+  panel.onclick = event => {
+    const undo = event.target.closest('[data-undo]');
+    const cover = event.target.closest('[data-tray-work]');
+    if (undo) withdraw(undo.dataset.undo);
+    if (cover) read(cover.dataset.trayWork,cover);
+  };
+  submit.onclick = () => {
+    const { adoptedManuscripts, finalManuscripts } = state();
+    if (!state().trayOpen || adoptedManuscripts.length !== 4 || finalManuscripts || proposed) return;
+    proposed = [...adoptedManuscripts];
+    prompt.hidden = false;
+    panel.inert = true;
+    cue('editorialPage');
+    focus('.tray-explore');
+  };
+  prompt.querySelector('.tray-explore').onclick = () => {resetPrompt(); close();};
+  prompt.querySelector('.tray-commit').onclick = () => {
+    if (proposed) finish([...proposed]);
+  };
+  desk.append(hit,panel,prompt);
+
+  function render() {
+    const {adoptedManuscripts,finalManuscripts}=state();
+    panel.dataset.finalized = String(!!finalManuscripts);
+    cards.dataset.count = String(adoptedManuscripts.length);
+    panel.querySelector('h2').textContent = finalManuscripts ? '확정된 수록 원고' : '채택 원고';
+    panel.querySelector('.tray-close').hidden = !!finalManuscripts;
+    submit.hidden = adoptedManuscripts.length !== 4 || !!finalManuscripts;
+    cards.replaceChildren(...adoptedManuscripts.map(id => manuscriptCard(id,!!finalManuscripts)));
+  }
+  function spread() {
+    const origin = prop.getBoundingClientRect();
+    for (const [index,card] of Array.from(cards.children).entries()) {
+      const to = card.getBoundingClientRect();
+      const dx = origin.x+(origin.width-to.width)/2-to.x;
+      const dy = origin.y+(origin.height-to.height)/2-to.y;
+      const start = reduced() ? {opacity:.3} : {transform:'translate('+dx+'px,'+dy+'px) scale(.48) rotate(4deg)',opacity:.5};
+      clock.play(card.animate([start,{transform:'none',opacity:1}],
+        {duration:reduced()?100:360,delay:reduced()?0:index*45,fill:'backwards',easing:'ease-out'}));
+    }
+  }
+  return {hit,panel,render,spread,resetPrompt};
+}
