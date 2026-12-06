@@ -17,7 +17,15 @@ function manuscriptCard(id, finalized) {
   read.querySelector('.tray-caption > span').textContent = work.title.zh;
   read.querySelector('strong').textContent = work.title.ko;
   card.append(read);
-  if (!finalized) {
+  if (finalized) {
+    const select = document.createElement('button');
+    select.type = 'button';
+    select.className = 'rep-select';
+    select.dataset.representative = id;
+    select.ariaLabel = work.title.ko + ' 대표 원고로 선택';
+    select.textContent = '대표 원고로 선택';
+    card.append(select);
+  } else {
     const undo = document.createElement('button');
     undo.type = 'button';
     undo.className = 'tray-undo';
@@ -29,7 +37,7 @@ function manuscriptCard(id, finalized) {
   return card;
 }
 
-export function editorialTray(desk,{state,open,close,read,withdraw,finish,clock,reduced,focus,cue}) {
+export function editorialTray(desk,{state,open,close,read,withdraw,finish,select,clock,reduced,focus,cue}) {
   const prop = desk.querySelector('[data-editorial-prop="PROP-R03-ADOPTED-TRAY"]');
   const hit = document.createElement('button');
   hit.type = 'button';
@@ -69,6 +77,8 @@ export function editorialTray(desk,{state,open,close,read,withdraw,finish,clock,
   panel.onclick = event => {
     const undo = event.target.closest('[data-undo]');
     const cover = event.target.closest('[data-tray-work]');
+    const tab = event.target.closest('[data-representative]');
+    if (tab) select(tab.dataset.representative);
     if (undo) withdraw(undo.dataset.undo);
     if (cover) read(cover.dataset.trayWork,cover);
   };

@@ -28,7 +28,7 @@ function readCheckpoint() {
       const experiment=experimentState(saved.assignment==='done' && saved.letters?.confirmed ? saved.experiment : null);
       const collection = manuscriptState(experiment.status === 'complete' ? saved : {});
       return { ...collection, experiment, inside:saved.inside, beat:saved.beat,
-        letters:readerState(saved.assignment==='done' ? saved.letters : null,experiment.status,collection.manuscripts,collection.finalManuscripts),
+        letters:readerState(saved.assignment==='done' ? saved.letters : null,experiment.status,collection.manuscripts,collection.finalManuscripts,collection.representativeId),
         assignment: saved.beat === seated && statuses.includes(saved.assignment) ? saved.assignment : 'sealed' };
     }
   } catch { /* storage unavailable */ }
@@ -68,7 +68,7 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
     const letters = readerState({...next, confirmed:saved.letters.confirmed || next.confirmed,
       bundled:saved.letters.bundled || next.bundled,arrived:saved.letters.arrived || next.arrived,
       spread:next.spread || saved.letters.spread,
-      read:[...next.read,...saved.letters.read],current:next.current},experiment.status,collection.manuscripts,collection.finalManuscripts);
+      read:[...next.read,...saved.letters.read],current:next.current},experiment.status,collection.manuscripts,collection.finalManuscripts,collection.representativeId);
     checkpoint = { inside, letters, experiment, ...collection, beat:Math.max(saved.beat,beat),
       assignment: statuses[Math.max(statuses.indexOf(status), statuses.indexOf(saved.assignment))] };
     try { localStorage.setItem(checkpointKey, JSON.stringify(checkpoint)); unsaved=false; }
@@ -85,6 +85,11 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
     try { sessionStorage.setItem(pendingKey,JSON.stringify(intent)); } catch { /* in-memory play */ }
     const apply = () => {
       const latest=currentCollection(readCheckpoint());
+      if (intent.action === 'representative') {
+        if (latest.representativeId || !latest.finalManuscripts?.includes(intent.id)) return false;
+        saveCollection({representativeId:intent.id,previewOption:null,openedManuscript:null});
+        return true;
+      }
       if (latest.finalManuscripts) return null;
       const ids = latest.adoptedManuscripts;
       if (intent.action === 'withdraw') {
@@ -125,6 +130,12 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
     },
     viewTray(trayOpen) { saveCollection({trayOpen,openedManuscript:null}); },
     withdraw(id) { return perform({action:'withdraw',id}); },
+    selectRepresentative(id) { return perform({action:'representative',id}); },
+    preview(id,option) {
+      if (currentCollection(readCheckpoint()).representativeId !== id) return false;
+      saveCollection({previewOption:option});
+      return true;
+    },
     finalize(ids) { return perform({action:'finalize',ids}); },
     adopt(id, replace) {
       return checkpoint.openedManuscript === id && perform({action:'adopt',id,replace});
@@ -142,9 +153,13 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   window.addEventListener('storage', event => {
     if (event.key !== checkpointKey) return;
     const saved = readCheckpoint();
-    if (here() && (String(saved.finalManuscripts) !== String(checkpoint.finalManuscripts) || String(saved.adoptedManuscripts) !== String(checkpoint.adoptedManuscripts) || String(saved.manuscripts) !== String(checkpoint.manuscripts) || saved.experiment.status !== checkpoint.experiment.status || saved.experiment.option !== checkpoint.experiment.option || (saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
+    if (here() && (saved.representativeId !== checkpoint.representativeId || String(saved.finalManuscripts) !== String(checkpoint.finalManuscripts) || String(saved.adoptedManuscripts) !== String(checkpoint.adoptedManuscripts) || String(saved.manuscripts) !== String(checkpoint.manuscripts) || saved.experiment.status !== checkpoint.experiment.status || saved.experiment.option !== checkpoint.experiment.option || (saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
       location.reload();
     } else if (!here()) checkpoint = saved;
+    else if (saved.representativeId && saved.previewOption !== checkpoint.previewOption) {
+      checkpoint.previewOption = saved.previewOption;
+      delivery.refreshProof();
+    }
   });
 
   function loadImage(url) {

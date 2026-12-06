@@ -1,4 +1,5 @@
 import { adoptionStation } from './editorial-adoption.js';
+import { representativeProof } from './editorial-proof.js';
 import { editorialTray } from './editorial-tray.js';
 import { works } from './editorial-circulation.js';
 import { manuscriptFile, chooseReplacement } from './editorial-file.js';
@@ -24,10 +25,10 @@ function cover(id) {
   return el;
 }
 
-export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, state, reserve, remember, adopt, viewTray, withdraw, finalize}) {
-  let desk, bell, pile, reader, station, file, notice, tray;
+export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, state, reserve, remember, adopt, viewTray, withdraw, finalize, selectRepresentative, preview}) {
+  let desk, bell, pile, reader, station, file, notice, tray, proof;
   let loading = false, reviewing = false, retryBatch = false;
-  const stablePhase = () => reader ? 'manuscript-reading' : state().finalManuscripts ? 'manuscripts-finalized'
+  const stablePhase = () => state().representativeId ? 'representative-proof' : reader ? 'manuscript-reading' : state().finalManuscripts ? 'manuscripts-finalized'
     : state().trayOpen ? 'adopted-tray' : state().filePage !== null ? 'manuscript-file'
     : pile ? 'manuscripts-spread' : 'manuscripts-ready';
   function sync() {
@@ -37,7 +38,7 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     tray.hit.hidden = reviewing || !!reader || trayOpen;
     tray.hit.disabled = loading || adoptedManuscripts.length === 0;
     tray.hit.querySelector('.tray-index-tab').hidden = adoptedManuscripts.length !== 4 || loading;
-    tray.panel.hidden = !trayOpen || !!reader || reviewing;
+    tray.panel.hidden = !trayOpen || !!reader || reviewing || !!state().representativeId;
     const exhausted = state().deliveredManuscripts.length === works.size && !retryBatch;
     bell.hidden = reviewing || trayOpen || inFile || !!reader;
     bell.disabled = exhausted || loading;
@@ -103,6 +104,23 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
       sync();
       phase(stablePhase());
       focus(state().trayOpen ? '[data-tray-work]' : state().filePage !== null ? '.file-entry' : '.manuscript-file-tab');
+    }
+  }
+  async function select(id) {
+    if (loading || reader || !state().finalManuscripts?.includes(id) || state().representativeId) return;
+    loading = true;
+    lock(true);
+    try {
+      if (!await selectRepresentative(id)) return;
+      phase('representative-selecting');
+      await proof.unfold(id,tray.panel);
+      say(works.get(id).title.ko + ' 대표 원고의 편집안을 비교할 수 있습니다.');
+    } finally {
+      loading = false;
+      lock(false);
+      sync();
+      phase(stablePhase());
+      if (state().representativeId) focus('.rep-option');
     }
   }
   function turn(page) {
@@ -313,7 +331,8 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     pile = reader = null;
     reviewing = retryBatch = loading = false;
     file=manuscriptFile(desk,{state,turn,openWork:openBook,onClose:()=>turn(null)});
-    tray=editorialTray(desk,{state,open:showTray,close:closeTray,read:openBook,
+    proof=representativeProof(desk,{state,preview,clock,reduced,cue});
+    tray=editorialTray(desk,{state,select,open:showTray,close:closeTray,read:openBook,
       withdraw:id=>changeSelection(id),finish:ids=>changeSelection(null,ids),clock,reduced,focus,cue});
     if (state().trayOpen) tray.render();
     notice=document.createElement('p');
@@ -342,7 +361,10 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     }
     sync();
     phase(stablePhase());
-    if (state().trayOpen && !reader) focus('[data-tray-work]');
+    if (state().representativeId) {
+      proof.show(state().representativeId);
+      focus(state().previewOption ? '.rep-option[aria-pressed="true"]' : '.rep-option');
+    } else if (state().trayOpen && !reader) focus('[data-tray-work]');
   }
-  return {bind, review, stablePhase};
+  return {bind, review, stablePhase, refreshProof:()=>proof?.renderChoice()};
 }
