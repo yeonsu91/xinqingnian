@@ -1,3 +1,4 @@
+import { finishIssue } from './issue-result.js';
 import { manuscriptDelivery } from './editorial-manuscripts.js';
 import { manuscriptState, nextManuscripts } from './editorial-circulation.js';
 import { editorialExperiment, experimentState } from './editorial-experiment.js';
@@ -86,6 +87,16 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
     try { sessionStorage.setItem(pendingKey,token); } catch { /* in-memory play */ }
     const apply = () => {
       const latest=currentCollection(readCheckpoint());
+      if (latest.issueResult) return false;
+      if (intent.action === 'finish-issue') {
+        const final = latest.finalManuscripts;
+        if (!final || latest.representativeId!==intent.lead || !final.every((id,i)=>
+          intent.ids?.[i]===id && (latest.confirmedEdits[id] ?? null)===intent.options?.[i])) return false;
+        const issueResult = finishIssue(latest);
+        if (!issueResult) return false;
+        saveCollection({issueResult,editingId:null,previewOption:null});
+        return true;
+      }
       if (intent.action === 'representative') {
         if (latest.representativeId || !latest.finalManuscripts?.includes(intent.id)) return false;
         saveCollection({representativeId:intent.id,previewOption:null,openedManuscript:null});
@@ -152,6 +163,10 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
     remember(id, filePage = checkpoint.filePage) {
       saveCollection({openedManuscript:id,filePage});
     },
+    completeIssue() {
+      const {finalManuscripts:ids, representativeId:lead, confirmedEdits} = checkpoint;
+      return perform({action:'finish-issue',ids,lead,options:ids.map(id=>confirmedEdits[id] ?? null)});
+    },
     viewTray(trayOpen) { saveCollection({trayOpen,openedManuscript:null}); },
     withdraw(id) { return perform({action:'withdraw',id}); },
     selectRepresentative(id) { return perform({action:'representative',id}); },
@@ -173,7 +188,7 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   window.addEventListener('storage', event => {
     if (event.key !== checkpointKey) return;
     const saved = readCheckpoint();
-    if (here() && (saved.representativeId !== checkpoint.representativeId || saved.editingId !== checkpoint.editingId || JSON.stringify(saved.confirmedEdits) !== JSON.stringify(checkpoint.confirmedEdits) || String(saved.finalManuscripts) !== String(checkpoint.finalManuscripts) || String(saved.adoptedManuscripts) !== String(checkpoint.adoptedManuscripts) || String(saved.manuscripts) !== String(checkpoint.manuscripts) || saved.experiment.status !== checkpoint.experiment.status || saved.experiment.option !== checkpoint.experiment.option || (saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
+    if (here() && (!!saved.issueResult !== !!checkpoint.issueResult || saved.representativeId !== checkpoint.representativeId || saved.editingId !== checkpoint.editingId || JSON.stringify(saved.confirmedEdits) !== JSON.stringify(checkpoint.confirmedEdits) || String(saved.finalManuscripts) !== String(checkpoint.finalManuscripts) || String(saved.adoptedManuscripts) !== String(checkpoint.adoptedManuscripts) || String(saved.manuscripts) !== String(checkpoint.manuscripts) || saved.experiment.status !== checkpoint.experiment.status || saved.experiment.option !== checkpoint.experiment.option || (saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
       location.reload();
     } else if (!here()) checkpoint = saved;
     else if (saved.representativeId && saved.previewOption !== checkpoint.previewOption) {
