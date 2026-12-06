@@ -284,7 +284,9 @@
 .task-option[data-option=C] {top:52%;rotate:-.55deg}
 .option-letter {font:2.2cqw 'Cormorant Garamond',serif;color:#725b43;border-right:1px solid #a28c71;padding-right:.8cqw}
 .task-option small,.task-slip span {display:block;font-size:.8cqw;color:#755a44;letter-spacing:.13em;margin-bottom:.28cqw}
-.task-option strong {font:1.12cqw/1.4 MaruBuri,serif}
+.task-option > span:last-child {display:grid;row-gap:.06cqw}
+.task-option small {line-height:1.05;margin-bottom:0}
+.task-option strong {font:1.12cqw/1.16 MaruBuri,serif}
 .task-option[aria-pressed=true] {border-left:.22cqw solid #874a3b}
 .task-option[aria-pressed=true] .option-letter {color:#8d4938}
 .task-slip {left:61%;top:71%;width:15%;height:9.8%;padding:.6cqw 1.25cqw;font:1.05cqw MaruBuri,serif;rotate:2deg}
