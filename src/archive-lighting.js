@@ -1,32 +1,42 @@
 import { artFiles, preload } from './art.js';
-import { roomRevealed } from './epilogue-state.js';
+import { nextRoomLit, roomRevealed } from './epilogue-state.js';
 
-const morningArt = '/assets/art/archive-light/morning-approved.png';
+const plates = {
+  morning: '/assets/art/archive-light/morning-approved.png',
+  noon: '/assets/art/archive-light/noon-v2.webp',
+  afternoon: '/assets/art/archive-light/afternoon-v2.webp',
+  sunset: '/assets/art/archive-light/sunset-v2.webp',
+};
+const completedReturns = ['03', '04', '05'];
+const returnTimes = ['noon', 'afternoon', 'sunset'];
 
-export function warmArchiveLight() {
-  return preload(morningArt);
+export function archiveReturnIndex(room) {
+  return completedReturns.indexOf(room);
 }
 
-export function archiveLightingMarkup(epilogue) {
-  const time = roomRevealed(epilogue) ? 'morning' : 'night';
+export function archiveTime(epilogue, lastReturn) {
+  const laterTime = returnTimes[archiveReturnIndex(lastReturn)];
+  if (laterTime && nextRoomLit(epilogue)) return laterTime;
+  return roomRevealed(epilogue) ? 'morning' : 'night';
+}
+
+export function archiveCompletionLighting(room, epilogue, lastReturn) {
+  const index = archiveReturnIndex(room);
+  if (!nextRoomLit(epilogue) || index < 0 || index !== archiveReturnIndex(lastReturn) + 1) return null;
+  return { from: archiveTime(epilogue, lastReturn), to: returnTimes[index] };
+}
+
+export function warmArchiveLight(time) {
+  return preload(plates[time]);
+}
+
+export function archiveLightingMarkup(epilogue, lastReturn, transition) {
+  const time = transition?.from ?? archiveTime(epilogue, lastReturn);
+  const next = transition?.to ?? (time === 'night' && epilogue?.phase === 'returning' ? 'morning' : null);
+  const layers = [...new Set([time, next])].filter(layer => Object.hasOwn(plates, layer));
   return `<div class="archive-lighting" data-daylight="${time}" aria-hidden="true">
     <img class="plate" src="${artFiles.archive}" alt="" draggable="false">
-    ${epilogue ? `<img class="plate" src="${morningArt}" data-light="morning" alt="" draggable="false">` : ''}
+    ${layers.map(layer => `<img class="plate" src="${plates[layer]}" data-light="${layer}" ${layer === time ? 'data-active' : ''} alt="" draggable="false">`).join('')}
     <div class="archive-shade"></div>
   </div>`;
-}
-
-export function shiftArchiveToMorning(scene, clock, duration) {
-  const lighting = scene.querySelector('.archive-lighting');
-  if (!lighting || lighting.dataset.daylight === 'morning') return Promise.resolve();
-  const layer = lighting.querySelector('[data-light="morning"]');
-  if (!layer?.naturalWidth) return Promise.resolve();
-  const shade = lighting.querySelector('.archive-shade');
-  const previousShade = getComputedStyle(shade).opacity;
-  lighting.dataset.daylight = 'morning';
-  const options = { duration, easing: 'ease-in-out' };
-  return Promise.all([
-    clock.play(layer.animate([{ opacity: 0 }, { opacity: 1 }], options)),
-    clock.play(shade.animate([{ opacity: previousShade }, { opacity: getComputedStyle(shade).opacity }], options)),
-  ]);
 }

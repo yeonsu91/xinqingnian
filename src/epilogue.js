@@ -1,6 +1,7 @@
 import {chapterFrames,finalQuestion} from './epilogue-state.js';
 import {artFiles,doors,preload} from './art.js';
-import {shiftArchiveToMorning,warmArchiveLight} from './archive-lighting.js';
+import {warmArchiveLight} from './archive-lighting.js';
+import {shiftArchiveLight} from './archive-return.js';
 
 const film='/assets/epilogue/ny-1915.mp4';
 const still='/assets/epilogue/last-frame.png';
@@ -98,7 +99,7 @@ export function epiloguePlayer({state,scene,settings,clock,sound,write,paintArch
     try{
       await Promise.all([
         preload(artFiles.archive,artFiles.cutaway,artFiles.roomTwoCutaway,...doors.map(d=>d.light).filter(Boolean)),
-        warmArchiveLight(),
+        warmArchiveLight('morning'),
       ]);
       await fade(0,1,short(280));paintArchive();await fade(1,0,short(320));
       if(!e.revisit){
@@ -108,7 +109,7 @@ export function epiloguePlayer({state,scene,settings,clock,sound,write,paintArch
           const duration=short(1400);
           await Promise.all([
             clock.play(opening.animate([{opacity:0},{opacity:1}],{duration,fill:'forwards'})),
-            shiftArchiveToMorning(scene,clock,duration),
+            shiftArchiveLight(scene,clock,'morning',duration),
           ]);
           e.phase='revealed';if(write()===false)return;
           paintArchive();

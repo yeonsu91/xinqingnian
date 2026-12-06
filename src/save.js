@@ -1,3 +1,5 @@
+import { archiveReturnIndex } from './archive-lighting.js';
+import { nextRoomLit } from './epilogue-state.js';
 import { restoreInvestigation } from './investigation-state.js';
 import { answers, dialogue, newVisit } from './story.js';
 
@@ -59,6 +61,7 @@ export function readSave() {
   return {
     entered,
     room02,
+    ...(nextRoomLit(epilogue) && archiveReturnIndex(data?.archiveReturn) >= 0 ? { archiveReturn: data.archiveReturn } : {}),
     screen: entered ? current : 'exterior',
     main,
     replay: replay?.step === 'done' ? null : replay,
@@ -76,12 +79,18 @@ export function writeSave(state) {
   try {
     const latest=localStorage.getItem(key);
     if(latest && latest!==lastSnapshot){
-      let puzzle,previous;
-      try {puzzle=JSON.parse(latest)?.room02?.puzzle;previous=JSON.parse(lastSnapshot)?.room02?.puzzle;} catch { /* a damaged old save can be replaced */ }
+      let puzzle,previous,newerArchive;
+      try {
+        const saved = JSON.parse(latest);
+        puzzle = saved?.room02?.puzzle;
+        previous = JSON.parse(lastSnapshot)?.room02?.puzzle;
+        newerArchive = nextRoomLit(puzzle?.final?.report?.epilogue)
+          && archiveReturnIndex(saved?.archiveReturn) > archiveReturnIndex(state.archiveReturn);
+      } catch { /* a damaged old save can be replaced */ }
       const otherContent=puzzle?.content;
       const newerContent=otherContent?.started && JSON.stringify(otherContent)!==JSON.stringify(previous?.content);
       const newerFinal=puzzle?.final?.started && JSON.stringify(puzzle.final)!==JSON.stringify(previous?.final);
-      if(newerFinal || newerContent || readerCheckpoint(puzzle?.reader)>readerCheckpoint(state.room02?.puzzle?.reader)){
+      if(newerArchive || newerFinal || newerContent || readerCheckpoint(puzzle?.reader)>readerCheckpoint(state.room02?.puzzle?.reader)){
         window.location.reload();
         return false;
       }
