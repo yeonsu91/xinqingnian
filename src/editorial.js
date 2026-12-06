@@ -1,4 +1,5 @@
-import { firstManuscripts, manuscriptDelivery, validBatch } from './editorial-manuscripts.js';
+import { manuscriptDelivery } from './editorial-manuscripts.js';
+import { manuscriptState, nextManuscripts } from './editorial-circulation.js';
 import { editorialExperiment, experimentState } from './editorial-experiment.js';
 import { readerLetters, readerState, readerImages } from './editorial-letters.js';
 import { assignment, assignmentImages } from './editorial-assignment.js';
@@ -25,21 +26,19 @@ function readCheckpoint() {
     if (typeof saved?.inside === 'boolean' && Number.isInteger(saved.beat)
         && saved.beat >= 0 && saved.beat <= seated) {
       const experiment=experimentState(saved.assignment==='done' && saved.letters?.confirmed ? saved.experiment : null);
-      const manuscripts = experiment.status === 'complete' ? validBatch(saved.manuscripts) : null;
-      const adoptedManuscripts = Array.isArray(saved.adoptedManuscripts)
-        ? [...new Set(saved.adoptedManuscripts)].filter(id => manuscripts?.includes(id)) : [];
-      const openedManuscript = manuscripts?.includes(saved.openedManuscript) && !adoptedManuscripts.includes(saved.openedManuscript) ? saved.openedManuscript : null;
-      const readManuscripts = manuscripts?.filter(id => adoptedManuscripts.includes(id) || (Array.isArray(saved.readManuscripts) && saved.readManuscripts.includes(id))) ?? [];
-      return { adoptedManuscripts, openedManuscript, readManuscripts, manuscripts, experiment, inside:saved.inside, beat:saved.beat, letters:readerState(saved.assignment==='done' ? saved.letters : null,experiment.status,manuscripts),
+      const collection = manuscriptState(experiment.status === 'complete' ? saved : {});
+      return { ...collection, experiment, inside:saved.inside, beat:saved.beat,
+        letters:readerState(saved.assignment==='done' ? saved.letters : null,experiment.status,collection.manuscripts),
         assignment: saved.beat === seated && statuses.includes(saved.assignment) ? saved.assignment : 'sealed' };
     }
   } catch { /* storage unavailable */ }
-  return { adoptedManuscripts:[], openedManuscript:null, readManuscripts:[], manuscripts:null, experiment:experimentState(null), inside: false, beat: 0, assignment: 'sealed', letters:readerState(null) };
+  return { ...manuscriptState(), experiment:experimentState(null), inside: false, beat: 0, assignment: 'sealed', letters:readerState(null) };
 }
 
 export function editorial({ state, stage, scene, clock, sound, settings, reduced, lock, isBusy,
   setScreen, paintArchive, returnToArchive, fade, say }) {
   let checkpoint = readCheckpoint();
+  let unsaved = false;
   let deskArt;
   let cancelTyping;
   let cancelAmbience;
@@ -54,43 +53,68 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   const phase = value => { stage.dataset.editorialPhase = value; };
   const canHear = () => running && !settings.open;
 
-  function commit(beat, inside = true, status = checkpoint.assignment, next = checkpoint.letters, nextExperiment = checkpoint.experiment, manuscripts = checkpoint.manuscripts) {
+  function currentCollection(saved) {
+    return unsaved || saved.deliveredManuscripts.length < checkpoint.deliveredManuscripts.length ? checkpoint : saved;
+  }
+
+  function commit(beat, inside = true, status = checkpoint.assignment, next = checkpoint.letters, nextExperiment = checkpoint.experiment, changes = {}) {
     const saved = readCheckpoint();
     const experiment = saved.experiment.status==='complete' ? saved.experiment : nextExperiment;
-    const batch = saved.manuscripts ?? manuscripts;
+    const collection = manuscriptState({
+      ...currentCollection(saved),
+      filePage:checkpoint.filePage, openedManuscript:checkpoint.openedManuscript,
+      readManuscripts:[...saved.readManuscripts,...checkpoint.readManuscripts], ...changes
+    });
     const letters = readerState({...next, confirmed:saved.letters.confirmed || next.confirmed,
       bundled:saved.letters.bundled || next.bundled,arrived:saved.letters.arrived || next.arrived,
       spread:next.spread || saved.letters.spread,
-      read:[...next.read,...saved.letters.read],current:next.current},experiment.status,batch);
-    const adoptedManuscripts = [...new Set([...saved.adoptedManuscripts, ...checkpoint.adoptedManuscripts])]
-      .filter(id => batch?.includes(id));
-    const openedManuscript = batch?.includes(checkpoint.openedManuscript) && !adoptedManuscripts.includes(checkpoint.openedManuscript) ? checkpoint.openedManuscript : null;
-    const readManuscripts = (batch ?? []).filter(id => saved.readManuscripts.includes(id)
-      || checkpoint.readManuscripts.includes(id) || id === openedManuscript || adoptedManuscripts.includes(id));
-    checkpoint = { inside, letters, experiment, adoptedManuscripts, openedManuscript, readManuscripts, manuscripts:batch, beat: Math.max(saved.beat, beat),
+      read:[...next.read,...saved.letters.read],current:next.current},experiment.status,collection.manuscripts);
+    checkpoint = { inside, letters, experiment, ...collection, beat:Math.max(saved.beat,beat),
       assignment: statuses[Math.max(statuses.indexOf(status), statuses.indexOf(saved.assignment))] };
-    try { localStorage.setItem(checkpointKey, JSON.stringify(checkpoint)); } catch { /* play continues in memory */ }
+    try { localStorage.setItem(checkpointKey, JSON.stringify(checkpoint)); unsaved=false; }
+    catch { unsaved=true; }
+  }
+
+  function saveCollection(changes) {
+    commit(seated,true,'done',checkpoint.letters,checkpoint.experiment,changes);
+  }
+  const pendingKey = checkpointKey + ':pending-manuscript';
+  // Remember the click in this tab before waiting for another tab's write lock.
+  // The expected delivery count and chosen IDs make replay after reload idempotent.
+  function perform(intent) {
+    try { sessionStorage.setItem(pendingKey,JSON.stringify(intent)); } catch { /* in-memory play */ }
+    const apply = () => {
+      const latest=currentCollection(readCheckpoint());
+      if (intent.action === 'deliver') {
+        const received=latest.deliveredManuscripts;
+        const next=received.length===intent.count ? nextManuscripts(checkpoint.letters.confirmed,received) : [];
+        saveCollection({deliveredManuscripts:[...received,...next],openedManuscript:null,filePage:null});
+        return checkpoint.manuscripts;
+      }
+      const {id,replace}=intent, ids=latest.adoptedManuscripts;
+      if (intent.action !== 'adopt' || !latest.readManuscripts.includes(id) || ids.includes(id)
+          || (ids.length===4 && !ids.includes(replace))) return false;
+      saveCollection({adoptedManuscripts:[...ids.filter(old => old !== replace),id],openedManuscript:null});
+      return true;
+    };
+    const finish = () => {
+      const result=apply();
+      try { sessionStorage.removeItem(pendingKey); } catch { /* in-memory play */ }
+      return result;
+    };
+    return navigator.locks ? navigator.locks.request(checkpointKey + ':manuscripts', finish) : finish();
   }
 
   const delivery = manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say,
-    progress: () => checkpoint.manuscripts,
-    opened: () => checkpoint.openedManuscript,
-    adopted: () => checkpoint.adoptedManuscripts,
-    adopt(id) {
-      if (checkpoint.openedManuscript !== id || checkpoint.adoptedManuscripts.includes(id)) return false;
-      checkpoint.openedManuscript = null;
-      checkpoint.adoptedManuscripts.push(id);
-      commit(seated);
-      return true;
+    state: () => checkpoint,
+    remember(id, filePage = checkpoint.filePage) {
+      saveCollection({openedManuscript:id,filePage});
     },
-    remember(id) {
-      checkpoint.openedManuscript = id;
-      commit(seated);
+    adopt(id, replace) {
+      return checkpoint.openedManuscript === id && perform({action:'adopt',id,replace});
     },
     reserve() {
-      const batch = checkpoint.manuscripts ?? firstManuscripts(checkpoint.letters.confirmed);
-      commit(seated, true, 'done', checkpoint.letters, checkpoint.experiment, batch);
-      return checkpoint.manuscripts;
+      return perform({action:'deliver',count:checkpoint.deliveredManuscripts.length});
     }
   });
   const experiment = editorialExperiment({delivery,clock, lock, phase, focus, cue, reduced,
@@ -331,6 +355,9 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
 
   async function restore() {
     if (!allowed() || !checkpoint.inside || state.screen !== 'archive') return false;
+    let pending;
+    try { pending=JSON.parse(sessionStorage.getItem(pendingKey)); } catch { /* storage unavailable */ }
+    if (pending && checkpoint.experiment.status === 'complete') await perform(pending);
     lock(true);
     const layout = checkpoint.beat === seated ? await prepareDesk().catch(() => null) : null;
     if (!layout && !(await loadImage(editorialFront).then(() => true, () => false))) {
