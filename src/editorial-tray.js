@@ -61,7 +61,7 @@ function manuscriptCard(id, {finalManuscripts, representativeId, confirmedEdits}
   return card;
 }
 
-export function editorialTray(desk,{state,open,close,read,withdraw,finish,select,edit,clock,reduced,focus,cue}) {
+export function editorialTray(desk,{state,open,close,read,withdraw,finish,select,edit,complete,clock,reduced,focus,cue}) {
   const prop = desk.querySelector('[data-editorial-prop="PROP-R03-ADOPTED-TRAY"]');
   const hit = document.createElement('button');
   hit.type = 'button';
@@ -80,6 +80,13 @@ export function editorialTray(desk,{state,open,close,read,withdraw,finish,select
   panel.hidden = true;
   panel.innerHTML = '<header><h2 id="tray-heading"></h2><button type="button" class="tray-close" aria-label="채택 원고함 닫기">×</button></header>'
     + '<div class="tray-cards"></div><button type="button" class="tray-finalize">수록 원고 확정</button>';
+  const completeButton = document.createElement('button');
+  completeButton.type = 'button';
+  completeButton.className = 'tray-finalize issue-finish';
+  completeButton.textContent = '최종 편집 완료';
+  completeButton.onclick = complete;
+  completeButton.hidden = true;
+  panel.append(completeButton);
   const cards = panel.querySelector('.tray-cards');
   const submit = panel.querySelector('.tray-finalize');
   const prompt = document.createElement('div');
@@ -128,6 +135,7 @@ export function editorialTray(desk,{state,open,close,read,withdraw,finish,select
     cards.dataset.count = String(adoptedManuscripts.length);
     panel.querySelector('h2').textContent = state().confirmedEdits[state().representativeId] ? '수록 원고 편집' : finalManuscripts ? '확정된 수록 원고' : '채택 원고';
     panel.querySelector('.tray-close').hidden = !!finalManuscripts;
+    completeButton.hidden = !state().confirmedEdits[state().representativeId] || !!state().editingId || !!state().issueResult;
     submit.hidden = adoptedManuscripts.length !== 4 || !!finalManuscripts;
     cards.replaceChildren(...adoptedManuscripts.map(id => manuscriptCard(id,state())));
   }

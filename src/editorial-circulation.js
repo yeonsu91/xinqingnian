@@ -1,5 +1,7 @@
 import { catalog } from './manuscript-catalog.js';
 
+import { savedIssue } from './issue-result.js';
+
 export const works = new Map(catalog.map(work => [work.id, work]));
 export const filePageSize = 6;
 
@@ -8,7 +10,8 @@ const validBatch = ids => Array.isArray(ids) && ids.length === 3 && new Set(ids)
 
 const validOption = key => ['A','B','C'].includes(key);
 
-export function proofPhase({representativeId,editingId}) {
+export function proofPhase({representativeId,editingId,issueResult}) {
+  if (issueResult) return 'issue-result';
   if (!representativeId) return null;
   if (!editingId) return 'issue-editing';
   return editingId === representativeId ? 'representative-proof' : 'manuscript-proof';
@@ -33,6 +36,8 @@ export function manuscriptState(saved = {}) {
     }
     editingId = finalManuscripts.includes(saved.editingId) ? saved.editingId : null;
   }
+  const issueResult = savedIssue(saved.issueResult,finalManuscripts,representativeId,confirmedEdits);
+  if (issueResult) editingId = null;
   const previewOption = editingId && validOption(saved.previewOption) ? saved.previewOption : null;
   const adoptedManuscripts = finalManuscripts ?? [...new Set(Array.isArray(saved.adoptedManuscripts) ? saved.adoptedManuscripts : [])]
     .filter(id => deliveredManuscripts.includes(id)).slice(0,4);
@@ -45,7 +50,7 @@ export function manuscriptState(saved = {}) {
   const openedManuscript = !representativeId && readable.includes(saved.openedManuscript) ? saved.openedManuscript : null;
   const readManuscripts = deliveredManuscripts.filter(id => adoptedManuscripts.includes(id) || id === openedManuscript
     || (Array.isArray(saved.readManuscripts) && saved.readManuscripts.includes(id)));
-  return { deliveredManuscripts, manuscripts, adoptedManuscripts, vacatedSlots, filePage, openedManuscript, readManuscripts, trayOpen, finalManuscripts, representativeId, confirmedEdits, editingId, previewOption };
+  return { deliveredManuscripts, manuscripts, adoptedManuscripts, vacatedSlots, filePage, openedManuscript, readManuscripts, trayOpen, finalManuscripts, representativeId, confirmedEdits, editingId, previewOption, issueResult };
 }
 
 function shuffled(items) {

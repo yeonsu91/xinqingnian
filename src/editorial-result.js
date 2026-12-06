@@ -1,0 +1,56 @@
+import { works } from './editorial-circulation.js';
+import { editorialArt } from './editorial-view.js';
+
+function plate(item) {
+  const img = new Image();
+  img.src = editorialArt+'manuscripts/'+works.get(item.id).art;
+  img.alt = item.workTitle+' 삽화';
+  img.draggable = false;
+  return img;
+}
+
+export function showIssueResult(desk,result) {
+  const lead = result.items.find(item=>item.id===result.representativeId);
+  const report = document.createElement('article');
+  report.className = 'issue-result';
+  report.setAttribute('aria-labelledby','result-name');
+  report.innerHTML = '<section class="result-portrait"><header><span lang="zh-Hant">新青年 編輯部</span><small>2026</small></header>'
+    +'<figure class="result-plate"><figcaption></figcaption></figure><div class="result-nameplate">'
+    +'<p>이번 특별호에서 당신은</p><h2 id="result-name" tabindex="-1"></h2><p class="result-description"></p></div></section>'
+    +'<section class="result-records"><header><h3>나의 편집 기록</h3></header>'
+    +'<section class="result-entry result-reader"><h4>나의 출발점</h4><strong></strong><p></p></section>'
+    +'<section class="result-entry result-delivery"><h4>나의 전달 방식</h4><strong></strong><p></p></section>'
+    +'<section class="result-entry result-world"><h4>내가 발견한 세계</h4><ol></ol></section>'
+    +'<section class="result-entry result-story"><h4>내가 전하고 싶은 이야기</h4><strong></strong><p></p></section>'
+    +'<footer><button type="button" disabled title="발행 준비는 다음 제작 단계에서 열립니다">발행 준비하기</button></footer></section>';
+  const set=(selector,value)=>{report.querySelector(selector).textContent=value;};
+  report.querySelector('.result-plate').prepend(plate(lead));
+  set('figcaption','대표 원고 / '+lead.workTitle);
+  set('h2',result.profile);
+  set('.result-description',result.description);
+  set('.result-reader strong',result.reader.purpose);
+  set('.result-reader p','“'+result.reader.heading+'”');
+  set('.result-delivery strong',result.delivery.method);
+  set('.result-delivery p','타란텔라 '+result.delivery.option+'안 / '+result.delivery.label);
+  set('.result-story strong',lead.title);
+  set('.result-story p','편집안 '+lead.option+' / '+lead.viewpoint);
+  const list = report.querySelector('ol');
+  for (const item of result.items) {
+    const card = document.createElement('li');
+    card.dataset.resultWork = item.id;
+    const title = document.createElement('strong');
+    const state = document.createElement('small');
+    title.textContent = item.workTitle;
+    state.textContent = item.option ? '편집안 '+item.option : '기본 문안';
+    card.append(plate(item),title,state);
+    if (item.id===lead.id) {
+      const ribbon = document.createElement('span');
+      ribbon.className = 'rep-ribbon';
+      ribbon.setAttribute('role','img');
+      ribbon.ariaLabel = '대표 원고';
+      card.append(ribbon);
+    }
+    list.append(card);
+  }
+  desk.append(report);
+}
