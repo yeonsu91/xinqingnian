@@ -1,5 +1,6 @@
 import {roomRevealed,nextRoomLit} from './epilogue-state.js';
 import { artFiles, doors, place, props } from './art.js';
+import { archiveLightingMarkup } from './archive-lighting.js';
 
 function mark() {
   return '<span lang="zh-Hant">新青年 記錄館</span>';
@@ -39,8 +40,7 @@ export function archiveMarkup(completed, reveal, epilogue) {
   }).join('');
 
   return `
-    <img class="plate" alt="" src="${artFiles.archive}" draggable="false">
-    <div class="archive-shade" style="--archive-light:${(completed && !reveal ? .065 : 0)+(roomRevealed(epilogue) ? .075 : 0)}" aria-hidden="true"></div>
+    ${archiveLightingMarkup(completed, reveal, epilogue)}
     ${facadeSign()}
     ${!completed?'<p class="archive-note archive-goal">불이 켜진 취조실에서 열람 허가를 받으십시오. 기록 수사실에서 단서를 모아 수사 보드로 연구보고서를 완성합니다.</p>':''}
     <div class="doors" role="group" aria-label="기록관 공간">${rooms}</div>`;

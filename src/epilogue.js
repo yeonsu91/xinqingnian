@@ -1,5 +1,6 @@
 import {chapterFrames,finalQuestion} from './epilogue-state.js';
 import {artFiles,doors,preload} from './art.js';
+import {shiftArchiveLight,warmArchiveLight} from './archive-lighting.js';
 
 const film='/assets/epilogue/ny-1915.mp4';
 const still='/assets/epilogue/last-frame.png';
@@ -95,13 +96,20 @@ export function epiloguePlayer({state,scene,settings,clock,sound,write,paintArch
     if(!restoring){e.phase='returning';if(write()===false)return;}
     lock(true);
     try{
-      await preload(artFiles.archive,artFiles.cutaway,artFiles.roomTwoCutaway,...doors.map(d=>d.light).filter(Boolean));
+      await Promise.all([
+        preload(artFiles.archive,artFiles.cutaway,artFiles.roomTwoCutaway,...doors.map(d=>d.light).filter(Boolean)),
+        warmArchiveLight(true),
+      ]);
       await fade(0,1,short(280));paintArchive();await fade(1,0,short(320));
       if(!e.revisit){
         const door=scene.querySelector('[data-door="02"]');
         if(e.phase==='returning'){
           const opening=door.querySelector('.cutaway');
-          await clock.play(opening.animate([{opacity:0},{opacity:1}],{duration:short(1400),fill:'forwards'}));
+          const duration=short(1400);
+          await Promise.all([
+            clock.play(opening.animate([{opacity:0},{opacity:1}],{duration,fill:'forwards'})),
+            shiftArchiveLight(scene,clock,'morning',duration),
+          ]);
           e.phase='revealed';if(write()===false)return;
           paintArchive();
         }
