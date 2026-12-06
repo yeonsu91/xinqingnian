@@ -1,5 +1,6 @@
 import { letters } from './reader-letter-text.js';
 import { editorialArt } from './editorial-view.js';
+import { readerClip, clipImages } from './editorial-clip.js';
 import { place } from './art.js';
 
 // Logical desktop coordinates and the physical dimensions of each envelope.
@@ -14,10 +15,17 @@ const ids = letters.map(letter => letter.id);
 export function readerState(raw) {
   const spread = raw?.spread === true;
   const read = ids.filter(id => spread && Array.isArray(raw.read) && raw.read.includes(id));
-  return { spread, read, current: read.includes(raw?.current) ? raw.current : null };
+  const confirmed = read.length===ids.length && read.includes(raw?.confirmed) ? raw.confirmed : null;
+  const tentative = confirmed || (read.includes(raw?.tentative) ? raw.tentative : null);
+  const bundled = !!confirmed && raw.bundled===true;
+  const arrived = bundled && raw.arrived===true;
+  return { spread, read, current: read.includes(raw?.current) ? raw.current : null,
+    tentative, confirmed, selectionFinal:!!confirmed, readerPurpose:letters.find(l=>l.id===confirmed)?.readerPurpose ?? null,
+    bundled, arrived, task:arrived?'tarantella-inbox':confirmed?'filing-letters':spread?'reader-letters':'awaiting-letters' };
+
 }
 const stationery = editorialArt + 'assignment/';
-export const readerImages = ['sheet','folded','seal','seal-released'].map(name => stationery + name + '.png');
+export const readerImages = ['sheet','folded','seal','seal-released'].map(name => stationery + name + '.png').concat(clipImages);
 function envelope(letter) {
   return `<i class="post-base"></i><i class="post-lid-wrap"><i class="post-lid"></i></i>
     <img class="post-insert" alt="" draggable="false" src="${stationery}folded.png">
@@ -41,6 +49,7 @@ export function readerLetters({scene, clock, reduced, cue, lock, phase, focus, p
   const motion = (node, frames, duration) => clock.play(node.animate(frames, {
     duration: reduced() ? Math.round(duration*.17) : duration, easing:'ease-in-out',
   }));
+  const selection = readerClip({desk,row,envelopes,letters,clock,reduced,cue,lock,phase,focus,progress,save});
   function mount() {
     desk().querySelector('[data-assignment-target=inbox]')?.remove();
     desk().querySelector('[data-editorial-prop="PROP-R03-INCOMING-LETTERS"]').hidden = true;
@@ -56,7 +65,7 @@ export function readerLetters({scene, clock, reduced, cue, lock, phase, focus, p
       node.dataset.read = String(progress().read.includes(letter.id));
       node.ariaLabel = letter.id + ' ' + letter.heading;
       node.innerHTML = envelope(letter);
-      node.onclick = () => open(letter);
+      node.onclick = () => { if (!selection.clicked(letter.id)) open(letter); };
       group.append(node);
     }
     desk().append(group);
@@ -80,18 +89,21 @@ export function readerLetters({scene, clock, reduced, cue, lock, phase, focus, p
       }));
       cue('paperAlign');
       save({spread:true,read:[],current:null});
+      selection.mount();
       phase('letters-ready');
     } finally { lock(false); }
     focus('[data-letter="LETTER-01"]');
   }
   function showPage(letter) {
     row().inert = true;
+    selection.block(true);
     desk().insertAdjacentHTML('beforeend','<div class="post-overlay commission-overlay"><div class="commission-dimmer"></div>'+paper(letter)+'</div>');
     desk().querySelector('[data-assignment-close]').onclick = () => {
       save({...progress(),current:null});
       desk().querySelector('.post-overlay').remove();
       row().inert = false;
-      phase('letters-ready');
+      selection.block(false);
+      phase(selection.stable());
       focus('[data-letter="'+letter.id+'"]');
     };
   }
@@ -99,6 +111,7 @@ export function readerLetters({scene, clock, reduced, cue, lock, phase, focus, p
     if (row().inert || desk().querySelector('.post-overlay')) return;
     lock(true);
     row().inert = true;
+    selection.block(true);
     phase('letter-opening');
     const node = button(letter.id);
     const first = !progress().read.includes(letter.id);
@@ -121,17 +134,18 @@ export function readerLetters({scene, clock, reduced, cue, lock, phase, focus, p
         motion(sheet,[{transform:'translate('+dx+'px,'+dy+'px) scale(.34,.24)'},{transform:'none'}],first?240:160),
         motion(desk().querySelector('.post-overlay .commission-dimmer'),[{opacity:0},{opacity:1}],first?240:160),
       ]);
-      save({spread:true,read:[...new Set([...progress().read,letter.id])],current:letter.id});
+      save({...progress(),spread:true,read:[...new Set([...progress().read,letter.id])],current:letter.id});
       phase('letter-reading');
     } finally { lock(false); }
     focus('[data-assignment-close]');
   }
   function resume() {
     mount();
+    if (progress().confirmed) selection.restore(); else selection.mount();
     const current = letters.find(letter=>letter.id===progress().current);
     if (current) {
       showPage(current);phase('letter-reading');focus('[data-assignment-close]');
-    } else { phase('letters-ready');focus('[data-letter="LETTER-01"]'); }
+    } else if (!progress().confirmed) { phase('letters-ready');focus('[data-letter="LETTER-01"]'); }
   }
   return {spread,resume};
 }

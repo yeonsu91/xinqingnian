@@ -48,7 +48,9 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
 
   function commit(beat, inside = true, status = checkpoint.assignment, next = checkpoint.letters) {
     const saved = readCheckpoint();
-    const letters = readerState({spread:next.spread || saved.letters.spread,
+    const letters = readerState({...next, confirmed:saved.letters.confirmed || next.confirmed,
+      bundled:saved.letters.bundled || next.bundled,arrived:saved.letters.arrived || next.arrived,
+      spread:next.spread || saved.letters.spread,
       read:[...next.read,...saved.letters.read],current:next.current});
     checkpoint = { inside, letters, beat: Math.max(saved.beat, beat),
       assignment: statuses[Math.max(statuses.indexOf(status), statuses.indexOf(saved.assignment))] };
@@ -62,7 +64,7 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   window.addEventListener('storage', event => {
     if (event.key !== checkpointKey) return;
     const saved = readCheckpoint();
-    if (here() && ((saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
+    if (here() && ((saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
       location.reload();
     } else if (!here()) checkpoint = saved;
   });
