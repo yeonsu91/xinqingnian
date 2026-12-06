@@ -642,3 +642,35 @@
 .result-plate [data-profile-plate=p01] {filter:saturate(1.19) brightness(1.016)}
 .result-plate [data-profile-plate=p02] {filter:saturate(1.17) brightness(1.045)}
 .result-plate [data-profile-plate=p04] {filter:saturate(1.22) brightness(1.018)}
+
+.result-records footer button:not(:disabled) {cursor:pointer;color:#553828;border-color:#987d59;border-bottom:2px solid #874b37;
+  box-shadow:.05cqw .12cqw .14cqw #4835235c}
+.result-records footer button:is(:hover,:focus-visible):not(:disabled) {background:#efe0c2}
+.press-packet {position:absolute;z-index:38;width:18.4cqw;height:23cqw;left:calc(50% - 9.2cqw);top:calc(50% - 11.5cqw);isolation:isolate;color:#503b2c}
+.press-sheet,.press-wrapper {box-sizing:border-box;position:absolute;inset:0;border:1px solid #ae9878;
+  background:#eee1c7 url('/xinqingnian/assets/art/room03/assignment/sheet.png') center / 100% 100%;
+  box-shadow:.08cqw .12cqw #cab795,.12cqw .23cqw #a89473,.14cqw .3cqw .32cqw #281e168f}
+.press-sheet {transform:var(--rest);padding:1.2cqw 1.35cqw;display:flex;flex-direction:column;align-items:center;gap:.4cqw}
+.press-sheet.spread {transform:translate(var(--spread-x),var(--spread-y)) scale(.67) rotate(var(--tilt))}
+.press-sheet img {flex:1;min-height:0;width:100%;object-fit:contain}
+.press-sheet strong {font:1.5cqw/1.4 MaruBuri,'Manuscript K',serif;text-align:center}
+.press-sheet small {font:1cqw/1.4 'Manuscript K','Rep K',serif;text-align:center}
+.press-wrapper {z-index:6;inset:.19cqw .11cqw .18cqw -.08cqw;padding:1.2cqw 1.35cqw;
+  background-color:#ceb78e;background-blend-mode:multiply;transform-origin:center bottom;
+  box-shadow:inset .35cqw 0 .20cqw -.23cqw #7b603e,.10cqw .16cqw .11cqw #523d2855}
+.press-wrapper header {display:flex;align-items:baseline;justify-content:space-between;margin-left:4.7cqw;
+  border-bottom:3px double #826e51;color:#554732;padding-bottom:.4cqw;font:1.12cqw/1.45 'Manuscript TC',var(--han)}
+.press-wrapper header small {font:.87cqw Georgia,serif}
+.press-label {margin:2.6cqw -.3cqw 0 4.7cqw;padding:.76cqw .65cqw .85cqw;border:1px solid #a08a67;
+  background:#ecdfc3 url('/xinqingnian/assets/art/room03/assignment/sheet.png') center/cover;box-shadow:.06cqw .10cqw .1cqw #6a543d4d;
+  display:grid;gap:.36cqw;word-break:keep-all;font:1.02cqw/1.5 'Manuscript K','Rep K',var(--paper)}
+.press-label small {font-size:.85cqw;color:#7d6650}.press-label strong {font:1.94cqw/1.2 MaruBuri,'Manuscript K',serif}
+.press-label span {font-size:.87cqw;border-top:1px solid #b9a786;margin-top:.2cqw;padding-top:.28cqw}
+.press-packet canvas {position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
+.press-pick {position:absolute;inset:-.35cqw;z-index:9;border:0;background:transparent;cursor:grab;color:#5c4430}
+.press-pick span {position:absolute;left:50%;top:calc(100% + .42cqw);translate:-50% 0;white-space:nowrap;
+  padding:.28cqw .76cqw;border:1px solid #ad9976;box-shadow:.05cqw .12cqw .16cqw #33291d88;
+  background:#e6d8bc url('/xinqingnian/assets/art/room03/assignment/sheet.png') center/cover;font:1.06cqw/1.45 MaruBuri,'Manuscript K',serif}
+.press-pick:focus-visible {outline:2px solid #c1a271;outline-offset:.2cqw}
+.press-pick:hover span {color:#743d2d;background-color:#f8ebcd}
+.press-packet [hidden] {display:none}
