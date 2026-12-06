@@ -60,15 +60,19 @@ export function roomMarkup() {
     ${objects}
     <div class="evidence-layer" hidden></div>
     <div class="permit-layer" hidden>${permitMarkup()}</div>
-    <section class="dialogue" aria-label="수사관과의 대화" hidden>
-      <div class="choices" role="group" aria-label="답변 선택" hidden></div>
+    ${dialogueMarkup({ label: '수사관과의 대화', speaker: '수사관', choices: true })}
+    <p class="permit-notice" role="status" hidden>기록 열람 허가증을 획득했습니다.</p>`;
+}
+
+export function dialogueMarkup({ label, speaker, choices = false }) {
+  return `<section class="dialogue" aria-label="${label}" hidden>
+      ${choices ? '<div class="choices" role="group" aria-label="답변 선택" hidden></div>' : ''}
       <button class="conversation" type="button" aria-label="대사 진행">
-        <span class="speaker">수사관</span>
+        ${speaker ? `<span class="speaker">${speaker}</span>` : ''}
         <span class="speech" aria-hidden="true"></span>
         <span class="dialogue-arrow" aria-hidden="true" hidden></span>
       </button>
-    </section>
-    <p class="permit-notice" role="status" hidden>기록 열람 허가증을 획득했습니다.</p>`;
+    </section>`;
 }
 
 export function evidenceMarkup(name) {
