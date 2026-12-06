@@ -376,7 +376,8 @@
 .manuscript-reader[hidden] {display:none}
 .manuscript-cover:disabled {visibility:hidden;pointer-events:none}
 .manuscript-reader .manuscript-book {left:-6%}
-.editorial-desk:has(.manuscript-reader:not([hidden])) [data-editorial-prop="PROP-R03-STAMP"] {visibility:hidden}
+.editorial-desk:has(.manuscript-reader:not([hidden])) :is([data-editorial-prop="PROP-R03-STAMP"],
+  img[src$="/prop_r03_stamp_v01_contact_shadow.png"]) {visibility:hidden}
 .adoption-stamp {position:absolute;padding:0;border:0;background:transparent;cursor:pointer;border-radius:.45cqw}
 .adoption-stamp img {display:block;width:100%;height:100%;filter:drop-shadow(.08cqw .18cqw .15cqw #38271788)}
 .adoption-stamp:is(:hover,:focus-visible) img {filter:brightness(1.12) drop-shadow(0 0 .25cqw #edd0a2)}
