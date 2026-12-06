@@ -1,33 +1,546 @@
-// Blind-cover metadata from the approved ROOM 03 manuscripts and reader attributes.
+// Approved ROOM 03 manuscript text, artwork and reader attributes.
 export const catalog = [
-  {"id": "MSS-001", "art": "mss-001-v02.webp", "coverLine": "두 노인이 간직한, 세상에서 잊혀가는 춤.", "region": "프랑스에서 온 이야기", "nonfiction": false, "high": ["LETTER-02", "LETTER-04"]},
-  {"id": "MSS-002", "art": "mss-002-v02.webp", "coverLine": "여행길에서 마주친, 인생을 바꿀 단 한 번의 사랑.", "region": "러시아에서 온 이야기", "nonfiction": false, "high": ["LETTER-01", "LETTER-02", "LETTER-04"]},
-  {"id": "MSS-003", "art": "mss-003-v02.webp", "coverLine": "완벽한 남편에게 숨겨진 완벽하지 않은 과거.", "region": "영국 문학에서 온 이야기", "nonfiction": false, "high": ["LETTER-02", "LETTER-03", "LETTER-05"]},
-  {"id": "MSS-004", "art": "mss-004-v01.webp", "coverLine": "문을 닫아도, 마음까지 가둘 수는 없었다.", "region": "미국에서 온 이야기", "nonfiction": false, "high": ["LETTER-02", "LETTER-04"]},
-  {"id": "MSS-005", "art": "mss-005-v02.webp", "coverLine": "하루도 당신을 꿈꾸지 않은 밤이 없었습니다.", "region": "독일에서 온 이야기", "nonfiction": false, "high": ["LETTER-01", "LETTER-02", "LETTER-04", "LETTER-05"]},
-  {"id": "MSS-006", "art": "mss-006-v01.webp", "coverLine": "우리가 원하는 모습으로 세상을 다시 만들 수 있다면?", "region": "페르시아에서 온 이야기", "nonfiction": false, "high": ["LETTER-01", "LETTER-03", "LETTER-04", "LETTER-05"]},
-  {"id": "MSS-007", "art": "mss-007-v02.webp", "coverLine": "아버지가 없던 아이에게 찾아온 뜻밖의 인연.", "region": "FRANCE / 프랑스에서 온 이야기", "nonfiction": false, "high": ["LETTER-02", "LETTER-03", "LETTER-04", "LETTER-05"]},
-  {"id": "MSS-008", "art": "mss-008-v02.webp", "coverLine": "어른이 되어서도 잊을 수 없는 어린 시절의 어느 날.", "region": "JAPAN / 일본에서 온 이야기", "nonfiction": false, "high": ["LETTER-01", "LETTER-02", "LETTER-04"]},
-  {"id": "MSS-009", "art": "mss-009-v01.webp", "coverLine": "재산을 잃은 노인과 그의 당나귀.", "region": "GREECE / 그리스에서 온 이야기", "nonfiction": false, "high": ["LETTER-01", "LETTER-02"]},
-  {"id": "MSS-010", "art": "mss-010-v01.webp", "coverLine": "작은 성냥불 속에 펼쳐지는 따뜻한 세계.", "region": "DENMARK / 덴마크에서 온 이야기", "nonfiction": false, "high": ["LETTER-02", "LETTER-03", "LETTER-04", "LETTER-05"]},
-  {"id": "MSS-011", "art": "mss-011-v01.webp", "coverLine": "좋은 혈통은 정말 좋은 인간을 만들어 낼까?", "region": "SWEDEN / 스웨덴에서 온 이야기", "nonfiction": false, "high": ["LETTER-01", "LETTER-03", "LETTER-05"]},
-  {"id": "MSS-012", "art": "mss-012-v02.webp", "coverLine": "사람들을 움직이는 기묘한 북소리의 비밀.", "region": "RUSSIA / 러시아에서 온 이야기", "nonfiction": false, "high": ["LETTER-01", "LETTER-03", "LETTER-05"]},
-  {"id": "MSS-013", "art": "mss-013-v01.webp", "coverLine": "세상의 고통보다 자신의 치통이 더 중요했던 사람.", "region": "RUSSIA / 러시아에서 온 이야기", "nonfiction": false, "high": ["LETTER-01", "LETTER-02", "LETTER-03", "LETTER-05"]},
-  {"id": "MSS-014", "art": "mss-014-v01.webp", "coverLine": "꿈속에서 발견한 자유를 향한 머나먼 길.", "region": "SOUTH AFRICA / 남아프리카에서 온 이야기", "nonfiction": false, "high": ["LETTER-01", "LETTER-03", "LETTER-04", "LETTER-05"]},
-  {"id": "MSS-015", "art": "mss-015-v01.webp", "coverLine": "그녀는 왜 모든 것을 두고 집을 떠났을까?", "region": "NORWAY / 노르웨이에서 온 이야기", "nonfiction": false, "high": ["LETTER-02", "LETTER-03", "LETTER-04", "LETTER-05"]},
-  {"id": "MSS-016", "art": "mss-016-v01.webp", "coverLine": "모두가 반대해도 진실을 말할 수 있을까?", "region": "NORWAY / 노르웨이에서 온 이야기", "nonfiction": false, "high": ["LETTER-03", "LETTER-05"]},
-  {"id": "MSS-017", "art": "mss-017-v01.webp", "coverLine": "부채 하나에 얽힌 비밀과 오해.", "region": "BRITISH & IRISH LITERATURE", "nonfiction": false, "high": ["LETTER-01", "LETTER-02", "LETTER-03", "LETTER-05"]},
-  {"id": "MSS-018", "art": "mss-018-v01.webp", "coverLine": "전쟁 중에도 다시 낚시를 하고 싶었던 두 친구.", "region": "FRANCE / 프랑스에서 온 이야기", "nonfiction": false, "high": ["LETTER-02", "LETTER-03", "LETTER-04"]},
-  {"id": "MSS-019", "art": "mss-019-v01.webp", "coverLine": "한 청년은 어떻게 자신의 인생을 만들어 갔을까?", "region": "UNITED STATES", "nonfiction": true, "high": ["LETTER-01", "LETTER-03"]},
-  {"id": "MSS-020", "art": "mss-020-v02.webp", "coverLine": "천재는 태어나는 걸까, 만들어지는 걸까?", "region": "UNITED STATES", "nonfiction": true, "high": ["LETTER-02", "LETTER-03", "LETTER-05"]},
-  {"id": "MSS-021", "art": "mss-021-v01.webp", "coverLine": "오늘의 습관이 내일의 나를 만든다면.", "region": "UNITED STATES", "nonfiction": true, "high": ["LETTER-03", "LETTER-05"]},
-  {"id": "MSS-022", "art": "mss-022-v01.webp", "coverLine": "100여 년 전 미국의 아이들은 무엇을 배웠을까?", "region": "BRITISH AUTHOR / AMERICAN LIFE", "nonfiction": true, "high": ["LETTER-01", "LETTER-03"]},
-  {"id": "MSS-023", "art": "mss-023-v01.webp", "coverLine": "설명할 수 없는 현상을 우리는 어떻게 이해해야 할까?", "region": "GERMANY / 독일에서 온 글", "nonfiction": true, "high": ["LETTER-01", "LETTER-03", "LETTER-05"]},
-  {"id": "MSS-024", "art": "mss-024-v02.webp", "coverLine": "믿고 싶은 것과 실제 사실은 얼마나 다를까?", "region": "UNITED KINGDOM", "nonfiction": true, "high": ["LETTER-01", "LETTER-03", "LETTER-04", "LETTER-05"]},
-  {"id": "MSS-025", "art": "mss-025-v02.webp", "coverLine": "과학적으로 생각한다는 것은 무엇일까?", "region": "UNITED KINGDOM", "nonfiction": true, "high": ["LETTER-01", "LETTER-03"]},
-  {"id": "MSS-026", "art": "mss-026-v01.webp", "coverLine": "연극 한 편이 세상을 바꿀 수 있을까?", "region": "UNITED STATES", "nonfiction": true, "high": ["LETTER-01", "LETTER-03", "LETTER-04", "LETTER-05"]},
-  {"id": "MSS-027", "art": "mss-027-v01.webp", "coverLine": "아름다운 예술품은 누구의 것이어야 할까?", "region": "SOVIET RUSSIA", "nonfiction": true, "high": ["LETTER-01", "LETTER-03", "LETTER-04", "LETTER-05"]},
-  {"id": "MSS-028", "art": "mss-028-v01.webp", "coverLine": "세계적인 작가는 왜 자신의 집을 떠났을까?", "region": "RUSSIA / 러시아에서 온 이야기", "nonfiction": true, "high": ["LETTER-01", "LETTER-02", "LETTER-03", "LETTER-04"]},
-  {"id": "MSS-029", "art": "mss-029-v02.webp", "coverLine": "일한 만큼 보상받는다는 것은 어떤 의미일까?", "region": "UNITED KINGDOM", "nonfiction": true, "high": ["LETTER-01", "LETTER-03", "LETTER-05"]},
-  {"id": "MSS-030", "art": "mss-030-v01.webp", "coverLine": "우리는 어디까지 자유롭게 말할 수 있을까?", "region": "UNITED KINGDOM", "nonfiction": true, "high": ["LETTER-03", "LETTER-05"]}
+  {
+    "id": "MSS-001",
+    "art": "mss-001-v02.webp",
+    "coverLine": "두 노인이 간직한, 세상에서 잊혀가는 춤.",
+    "region": "프랑스에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-02",
+      "LETTER-04"
+    ],
+    "title": {
+      "zh": "梅呂哀",
+      "ko": "미뉴에트"
+    },
+    "author": "기 드 모파상 (Guy de Maupassant)",
+    "intro": "파리의 한 정원에서 산책하던 청년은 독특한 몸짓을 하는 노인을 만납니다. 노인은 한때 화려한 궁정의 시대를 살았던 무용수였습니다.\n\n어느 날 노인은 아내와 함께 이제는 거의 잊힌 춤, 미뉴에트를 보여줍니다. 아무도 찾지 않는 정원에서 다시 춤을 추는 두 사람. 청년은 그들의 모습에서 설명하기 어려운 아름다움과 슬픔을 느낍니다."
+  },
+  {
+    "id": "MSS-002",
+    "art": "mss-002-v02.webp",
+    "coverLine": "여행길에서 마주친, 인생을 바꿀 단 한 번의 사랑.",
+    "region": "러시아에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-01",
+      "LETTER-02",
+      "LETTER-04"
+    ],
+    "title": {
+      "zh": "春潮",
+      "ko": "봄의 물결"
+    },
+    "author": "이반 투르게네프",
+    "intro": "러시아로 돌아가던 청년 사닌은 독일 프랑크푸르트의 한 과자점에 들렀다가 우연히 소녀 젬마를 만납니다. 잠시 머물 예정이었던 여행지는 어느새 떠나기 아쉬운 곳이 됩니다.\n\n서로에게 마음을 열어가는 두 사람. 그러나 사랑과 함께 찾아온 새로운 선택들은 사닌의 인생을 전혀 예상하지 못한 방향으로 이끌기 시작합니다."
+  },
+  {
+    "id": "MSS-003",
+    "art": "mss-003-v02.webp",
+    "coverLine": "완벽한 남편에게 숨겨진 완벽하지 않은 과거.",
+    "region": "영국 문학에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-02",
+      "LETTER-03",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "意中人",
+      "ko": "이상적인 남편"
+    },
+    "author": "오스카 와일드",
+    "intro": "정직하고 유능한 정치인으로 존경받는 로버트는 아내에게도 이상적인 남편입니다. 그러나 어느 날 한 여성이 그가 숨겨 온 과거의 비밀을 손에 넣고 찾아옵니다.\n\n명예와 사랑을 모두 잃을 위기에 놓인 로버트. 화려한 런던 사교계를 배경으로 펼쳐지는 이 희극은 완벽한 사람을 사랑한다는 것이 과연 가능한 일인지 묻습니다."
+  },
+  {
+    "id": "MSS-004",
+    "art": "mss-004-v01.webp",
+    "coverLine": "문을 닫아도, 마음까지 가둘 수는 없었다.",
+    "region": "미국에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-02",
+      "LETTER-04"
+    ],
+    "title": {
+      "zh": "關不住了",
+      "ko": "가둘 수 없네"
+    },
+    "author": "세라 티즈데일 (Sara Teasdale)",
+    "intro": "사랑 때문에 더 이상 마음이 흔들리지 않기를 바라는 화자는 자신의 마음을 문처럼 닫아 버립니다.\n\n그러나 지붕 너머에서 불어오는 5월의 바람과 거리의 음악, 방 안을 가득 채우는 햇살은 그 마음을 다시 움직입니다. 아무리 억누르려 해도 사라지지 않는 감정을 일상의 아름다운 풍경을 통해 표현한 시입니다."
+  },
+  {
+    "id": "MSS-005",
+    "art": "mss-005-v02.webp",
+    "coverLine": "하루도 당신을 꿈꾸지 않은 밤이 없었습니다.",
+    "region": "독일에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-01",
+      "LETTER-02",
+      "LETTER-04",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "德國農歌",
+      "ko": "독일 농요"
+    },
+    "author": "미상",
+    "intro": "숲에 나무가 있고 바다에 물이 있듯, 사랑하는 사람이 꿈속에 나타나는 일은 화자에게 너무나 당연한 일입니다.\n\n단 네 줄의 짧은 노래는 거창한 사랑의 약속 대신 자연의 익숙한 모습을 통해 그리움을 표현합니다. 오랜 세월과 낯선 언어를 건너온 소박한 사랑의 마음을 만날 수 있는 작품입니다."
+  },
+  {
+    "id": "MSS-006",
+    "art": "mss-006-v01.webp",
+    "coverLine": "우리가 원하는 모습으로 세상을 다시 만들 수 있다면?",
+    "region": "페르시아에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-01",
+      "LETTER-03",
+      "LETTER-04",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "希望",
+      "ko": "희망"
+    },
+    "author": "오마르 하이얌",
+    "intro": "만약 우리가 세상을 만드는 존재와 함께할 수 있다면 어떨까요? 시의 화자는 지금의 세계를 부수고, 자신의 마음이 바라는 모습으로 다시 만들고 싶다고 이야기합니다.\n\n짧은 네 줄에 현실을 향한 불만과 더 나은 세계를 꿈꾸는 상상력이 함께 담겨 있습니다. 우리가 살아가는 세계를 당연하게 받아들이지 않는 데서 출발하는 시입니다."
+  },
+  {
+    "id": "MSS-007",
+    "art": "mss-007-v02.webp",
+    "coverLine": "아버지가 없던 아이에게 찾아온 뜻밖의 인연.",
+    "region": "FRANCE / 프랑스에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-02",
+      "LETTER-03",
+      "LETTER-04",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "西門底爸爸",
+      "ko": "시몽의 아버지"
+    },
+    "author": "기 드 모파상",
+    "intro": "아버지가 없다는 이유로 친구들에게 놀림을 받는 소년 시몽. 상처받은 아이는 홀로 강가를 찾아갑니다. 그곳에서 만난 대장장이 필리프는 시몽의 이야기에 귀를 기울입니다.\n\n아버지가 되어 달라는 아이의 뜻밖의 부탁에서 시작된 인연은 시몽과 그의 어머니, 그리고 마을 사람들의 관계에 작은 변화를 가져옵니다."
+  },
+  {
+    "id": "MSS-008",
+    "art": "mss-008-v02.webp",
+    "coverLine": "어른이 되어서도 잊을 수 없는 어린 시절의 어느 날.",
+    "region": "JAPAN / 일본에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-01",
+      "LETTER-02",
+      "LETTER-04"
+    ],
+    "title": {
+      "zh": "少年的悲哀",
+      "ko": "소년의 슬픔"
+    },
+    "author": "구니키다 돗포(國木田獨步)",
+    "intro": "한 남자가 시골에서 보냈던 어린 시절을 떠올립니다. 산과 숲, 강을 자유롭게 뛰어다니던 소년에게 세상은 아름답고 즐거운 곳이었습니다.\n\n그러던 어느 날, 집안에서 일하던 도쿠지로를 따라 나선 소년은 자신과는 다른 삶을 살아가는 사람들을 만나게 됩니다. 그날의 경험은 어른이 된 뒤에도 마음속에 오래 남습니다."
+  },
+  {
+    "id": "MSS-009",
+    "art": "mss-009-v01.webp",
+    "coverLine": "재산을 잃은 노인과 그의 당나귀.",
+    "region": "GREECE / 그리스에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-01",
+      "LETTER-02"
+    ],
+    "title": {
+      "zh": "楊尼斯老爹和他驢子的故事",
+      "ko": "야니스 영감과 당나귀 이야기"
+    },
+    "author": "아르기리스 에프탈리오티스(Argyris Eftaliotis)",
+    "intro": "재산을 잃고 생계를 이어가야 하는 야니스 영감. 그의 일상에는 당나귀와 노동이 함께합니다. 화려하거나 특별한 영웅이 아닌, 평범한 한 사람의 삶이 이야기의 중심에 놓여 있습니다.\n\n그리스의 한 노인을 따라가며 우리가 쉽게 지나치는 일상과 살아간다는 것의 무게를 만나보는 작품입니다."
+  },
+  {
+    "id": "MSS-010",
+    "art": "mss-010-v01.webp",
+    "coverLine": "작은 성냥불 속에 펼쳐지는 따뜻한 세계.",
+    "region": "DENMARK / 덴마크에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-02",
+      "LETTER-03",
+      "LETTER-04",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "賣火柴的女兒",
+      "ko": "성냥팔이 소녀"
+    },
+    "author": "한스 크리스티안 안데르센",
+    "intro": "추운 섣달그믐날, 성냥을 팔지 못한 소녀는 거리의 한구석에 앉아 성냥에 불을 붙입니다. 작은 불꽃 속에서 따뜻한 난로와 맛있는 음식, 아름다운 크리스마스트리가 모습을 드러냅니다.\n\n성냥불이 꺼질 때마다 현실로 돌아오는 소녀. 짧은 동화 속에는 소박한 바람과 따뜻함에 대한 그리움이 담겨 있습니다."
+  },
+  {
+    "id": "MSS-011",
+    "art": "mss-011-v01.webp",
+    "coverLine": "좋은 혈통은 정말 좋은 인간을 만들어 낼까?",
+    "region": "SWEDEN / 스웨덴에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-01",
+      "LETTER-03",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "不自然淘汰",
+      "ko": "부자연스러운 도태"
+    },
+    "author": "아우구스트 스트린드베리",
+    "intro": "귀족의 혈통과 사회적 지위를 중요하게 생각하는 사람들. 그러나 아이를 기르고 가정을 유지하는 실제 생활에서는 그들이 자랑하는 혈통만으로 모든 문제가 해결되지는 않습니다.\n\n스트린드베리는 육아와 유모 고용을 둘러싼 상황을 통해 인간의 가치를 계급으로 판단하는 사람들의 모순을 풍자합니다."
+  },
+  {
+    "id": "MSS-012",
+    "art": "mss-012-v02.webp",
+    "coverLine": "사람들을 움직이는 기묘한 북소리의 비밀.",
+    "region": "RUSSIA / 러시아에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-01",
+      "LETTER-03",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "空大鼓",
+      "ko": "빈 북"
+    },
+    "author": "레프 톨스토이",
+    "intro": "평범한 농부 예멜리안의 아내를 탐낸 왕은 그에게 하루 만에 성당을 짓는 등 불가능해 보이는 명령을 내립니다. 하지만 예멜리안은 아내의 도움으로 어려움을 헤쳐 나갑니다.\n\n마침내 어디인지도 모르는 곳에서 무엇인지도 모르는 물건을 가져오라는 명령을 받은 그는 여행길에서 신기한 북을 발견합니다."
+  },
+  {
+    "id": "MSS-013",
+    "art": "mss-013-v01.webp",
+    "coverLine": "세상의 고통보다 자신의 치통이 더 중요했던 사람.",
+    "region": "RUSSIA / 러시아에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-01",
+      "LETTER-02",
+      "LETTER-03",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "齒痛",
+      "ko": "치통"
+    },
+    "author": "레오니트 안드레예프",
+    "intro": "예수가 십자가에 못 박히던 날, 예루살렘의 상인 벤토비트는 극심한 치통에 시달립니다. 그의 머릿속은 자신이 느끼는 고통으로 가득 차 있습니다.\n\n같은 날 같은 도시에서 벌어지는 두 종류의 고통. 안드레예프는 그 극적인 대비를 통해 인간이 자신의 고통과 다른 사람의 고통을 어떻게 바라보는지 보여줍니다."
+  },
+  {
+    "id": "MSS-014",
+    "art": "mss-014-v01.webp",
+    "coverLine": "꿈속에서 발견한 자유를 향한 머나먼 길.",
+    "region": "SOUTH AFRICA / 남아프리카에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-01",
+      "LETTER-03",
+      "LETTER-04",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "沙漠間的三個夢",
+      "ko": "사막에서의 세 가지 꿈"
+    },
+    "author": "올리브 슈라이너",
+    "intro": "아프리카의 뜨거운 사막을 여행하던 화자는 나무 아래에서 잠이 듭니다. 꿈속에서 오랜 세월 무거운 짐을 짊어진 존재와 자유를 향해 나아가는 여성의 모습을 마주합니다.\n\n세 가지 꿈은 현실의 고통과 새로운 가능성을 상징적인 풍경으로 보여줍니다. 사막을 건너는 여정에는 자유로운 삶을 향한 열망이 담겨 있습니다."
+  },
+  {
+    "id": "MSS-015",
+    "art": "mss-015-v01.webp",
+    "coverLine": "그녀는 왜 모든 것을 두고 집을 떠났을까?",
+    "region": "NORWAY / 노르웨이에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-02",
+      "LETTER-03",
+      "LETTER-04",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "娜拉",
+      "ko": "인형의 집"
+    },
+    "author": "헨리크 입센",
+    "intro": "남편과 아이들과 행복한 가정을 꾸리고 있다고 믿었던 노라. 하지만 그녀에게는 남편을 구하기 위해 몰래 돈을 빌렸던 과거가 있습니다.\n\n비밀이 드러날 위기에 처하자 노라는 남편이 자신을 진정으로 이해하고 있는지 의문을 품기 시작합니다. 누군가의 딸이자 아내로 살아온 그녀는 마침내 자신만의 삶이 무엇인지 고민하게 됩니다."
+  },
+  {
+    "id": "MSS-016",
+    "art": "mss-016-v01.webp",
+    "coverLine": "모두가 반대해도 진실을 말할 수 있을까?",
+    "region": "NORWAY / 노르웨이에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-03",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "國民之敵",
+      "ko": "민중의 적"
+    },
+    "author": "헨리크 입센",
+    "intro": "온천으로 번영을 꿈꾸는 작은 마을. 의사 스토크만은 온천의 물이 심각하게 오염되었다는 사실을 발견합니다. 그는 주민들을 보호하기 위해 조사 결과를 공개하려 합니다.\n\n하지만 마을의 경제적 이익을 걱정하는 사람들은 오히려 그에게 침묵을 요구합니다. 진실을 알리려던 의사는 점차 마을 사람들과 대립하게 됩니다."
+  },
+  {
+    "id": "MSS-017",
+    "art": "mss-017-v01.webp",
+    "coverLine": "부채 하나에 얽힌 비밀과 오해.",
+    "region": "BRITISH & IRISH LITERATURE",
+    "nonfiction": false,
+    "high": [
+      "LETTER-01",
+      "LETTER-02",
+      "LETTER-03",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "遺扇記",
+      "ko": "윈더미어 부인의 부채"
+    },
+    "author": "오스카 와일드",
+    "intro": "생일 파티를 준비하던 윈더미어 부인은 남편이 정체를 알 수 없는 한 여성과 가까이 지내고 있다는 사실을 알게 됩니다.\n\n의심과 오해가 깊어지는 가운데, 그녀가 남긴 부채 하나가 예상치 못한 사건의 중심에 놓입니다. 화려한 런던 사교계를 배경으로 비밀과 재치가 교차하는 이야기입니다."
+  },
+  {
+    "id": "MSS-018",
+    "art": "mss-018-v01.webp",
+    "coverLine": "전쟁 중에도 다시 낚시를 하고 싶었던 두 친구.",
+    "region": "FRANCE / 프랑스에서 온 이야기",
+    "nonfiction": false,
+    "high": [
+      "LETTER-02",
+      "LETTER-03",
+      "LETTER-04"
+    ],
+    "title": {
+      "zh": "二漁夫",
+      "ko": "두 어부"
+    },
+    "author": "기 드 모파상",
+    "intro": "전쟁으로 포위된 파리에서 우연히 다시 만난 두 친구. 평화로운 시절 함께 낚시를 즐겼던 그들은 오랜만에 강가로 향하기로 합니다.\n\n잠시나마 예전의 일상을 되찾은 듯한 두 사람. 그러나 그들이 찾아간 강가에도 전쟁의 그림자가 드리워져 있습니다. 평범한 행복과 전쟁의 잔혹함이 교차하는 이야기입니다."
+  },
+  {
+    "id": "MSS-019",
+    "art": "mss-019-v01.webp",
+    "coverLine": "한 청년은 어떻게 자신의 인생을 만들어 갔을까?",
+    "region": "UNITED STATES",
+    "nonfiction": true,
+    "high": [
+      "LETTER-01",
+      "LETTER-03"
+    ],
+    "title": {
+      "zh": "佛蘭克林自傳",
+      "ko": "프랭클린 자서전"
+    },
+    "author": "벤저민 프랭클린",
+    "intro": "어린 시절부터 책 읽기를 좋아했던 프랭클린은 정규 교육을 오래 받지 못했지만, 독서와 직업 경험을 통해 스스로 배움을 이어갑니다.\n\n자신의 젊은 시절을 돌아보는 그의 글에는 새로운 것을 배우고 능력을 길러 가는 과정이 담겨 있습니다. 유명한 인물의 성공보다 그가 어떤 청년이었는지를 만날 수 있는 이야기입니다."
+  },
+  {
+    "id": "MSS-020",
+    "art": "mss-020-v02.webp",
+    "coverLine": "천재는 태어나는 걸까, 만들어지는 걸까?",
+    "region": "UNITED STATES",
+    "nonfiction": true,
+    "high": [
+      "LETTER-02",
+      "LETTER-03",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "天才與勤勉",
+      "ko": "천재와 근면"
+    },
+    "author": "헨리 워드 비처(H. W. Beecher)",
+    "intro": "뛰어난 사람을 보면 우리는 타고난 재능부터 떠올리곤 합니다. 하지만 능력은 처음부터 완성되어 있는 것일까요?\n\n이 글은 천재에 대한 통념과 꾸준한 노력의 관계를 살펴봅니다. 자신에게 특별한 재능이 없다고 생각하는 사람도 학습과 경험을 통해 능력을 발전시킬 수 있다는 관점을 만날 수 있습니다."
+  },
+  {
+    "id": "MSS-021",
+    "art": "mss-021-v01.webp",
+    "coverLine": "오늘의 습관이 내일의 나를 만든다면.",
+    "region": "UNITED STATES",
+    "nonfiction": true,
+    "high": [
+      "LETTER-03",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "青年論",
+      "ko": "청년론"
+    },
+    "author": "W. F. Markwick, W. A. Smith",
+    "intro": "어린아이에서 어른으로 성장하는 시기에는 새로운 선택과 관계가 생겨납니다. 이 글은 그 과정에서 형성되는 습관과 주변 환경, 스스로를 다스리는 태도에 주목합니다.\n\n100여 년 전 미국에서 쓰인 청년 교육에 관한 글을 통해 당시 사람들이 성장과 인격 형성을 어떻게 생각했는지 살펴볼 수 있습니다."
+  },
+  {
+    "id": "MSS-022",
+    "art": "mss-022-v01.webp",
+    "coverLine": "100여 년 전 미국의 아이들은 무엇을 배웠을까?",
+    "region": "BRITISH AUTHOR / AMERICAN LIFE",
+    "nonfiction": true,
+    "high": [
+      "LETTER-01",
+      "LETTER-03"
+    ],
+    "title": {
+      "zh": "巡視美國少年團記",
+      "ko": "미국 소년단 견문기"
+    },
+    "author": "로버트 베이든파월(濮愛爾)",
+    "intro": "영국 소년단 지도자가 미국을 방문하여 현지 소년단의 활동을 살펴봅니다. 그는 뉴욕에서 소년들이 다양한 기술을 연습하는 모습을 관찰하고 영국 소년단의 교육 방식과 비교합니다.\n\n낯선 나라의 아이들이 무엇을 배우고 어떻게 생활했는지를 통해 한 세기 전의 교육 문화와 국가별 차이를 발견할 수 있습니다."
+  },
+  {
+    "id": "MSS-023",
+    "art": "mss-023-v01.webp",
+    "coverLine": "설명할 수 없는 현상을 우리는 어떻게 이해해야 할까?",
+    "region": "GERMANY / 독일에서 온 글",
+    "nonfiction": true,
+    "high": [
+      "LETTER-01",
+      "LETTER-03",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "靈異論",
+      "ko": "영이론"
+    },
+    "author": "에른스트 헤켈",
+    "intro": "이해하기 어려운 현상을 마주하면 사람들은 때때로 초자연적인 설명을 받아들입니다. 독일의 학자 헤켈은 이러한 믿음과 자연법칙에 의한 설명의 차이를 살펴봅니다.\n\n신비로운 현상을 무조건 받아들이기보다 그것을 어떤 근거로 이해할 수 있는지 질문하는 글입니다. 당시 과학적 세계관의 한 모습을 만날 수 있습니다."
+  },
+  {
+    "id": "MSS-024",
+    "art": "mss-024-v02.webp",
+    "coverLine": "믿고 싶은 것과 실제 사실은 얼마나 다를까?",
+    "region": "UNITED KINGDOM",
+    "nonfiction": true,
+    "high": [
+      "LETTER-01",
+      "LETTER-03",
+      "LETTER-04",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "夢與事實",
+      "ko": "꿈과 사실"
+    },
+    "author": "버트런드 러셀",
+    "intro": "우리는 자신의 판단이 합리적인 근거에서 출발한다고 생각합니다. 그러나 러셀은 우리가 믿는 많은 것들이 사실보다 자신의 바람에 의해 형성될 수 있다고 지적합니다.\n\n믿고 싶은 이야기와 실제 세계가 서로 다를 때 우리는 무엇을 선택할까요? 인간의 욕망과 믿음, 사실을 바라보는 태도에 관한 글입니다."
+  },
+  {
+    "id": "MSS-025",
+    "art": "mss-025-v02.webp",
+    "coverLine": "과학적으로 생각한다는 것은 무엇일까?",
+    "region": "UNITED KINGDOM",
+    "nonfiction": true,
+    "high": [
+      "LETTER-01",
+      "LETTER-03"
+    ],
+    "title": {
+      "zh": "近世思想中之科學精神",
+      "ko": "근대 사상 속 과학 정신"
+    },
+    "author": "토머스 헨리 헉슬리",
+    "intro": "전염병과 대화재를 경험했던 과거의 런던. 헉슬리는 이러한 역사적 사건에서 출발하여 인간이 자연에 관한 지식을 발전시켜 온 과정을 살펴봅니다.\n\n과학은 단순히 새로운 사실을 발견하는 활동에 그치지 않습니다. 세계를 이해하고 문제를 해결하는 인간의 사고방식에 어떤 변화를 가져왔는지 알아보는 글입니다."
+  },
+  {
+    "id": "MSS-026",
+    "art": "mss-026-v01.webp",
+    "coverLine": "연극 한 편이 세상을 바꿀 수 있을까?",
+    "region": "UNITED STATES",
+    "nonfiction": true,
+    "high": [
+      "LETTER-01",
+      "LETTER-03",
+      "LETTER-04",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "近代戲劇論",
+      "ko": "근대 연극론"
+    },
+    "author": "엠마 골드만",
+    "intro": "연극은 관객에게 즐거움을 제공하는 예술일까요, 아니면 사회의 모습을 보여주는 거울일까요?\n\n엠마 골드만은 근대 연극이 인간의 삶과 사회의 갈등을 무대 위에 드러낼 수 있다고 바라봅니다. 관객이 작품을 감상하는 데서 나아가 자신이 살아가는 세계에 대해 생각하게 만드는 예술의 힘을 이야기합니다."
+  },
+  {
+    "id": "MSS-027",
+    "art": "mss-027-v01.webp",
+    "coverLine": "아름다운 예술품은 누구의 것이어야 할까?",
+    "region": "SOVIET RUSSIA",
+    "nonfiction": true,
+    "high": [
+      "LETTER-01",
+      "LETTER-03",
+      "LETTER-04",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "蘇維埃政府底保存藝術",
+      "ko": "소비에트 정부의 예술 보존"
+    },
+    "author": "아나톨리 루나차르스키",
+    "intro": "혁명 이후 러시아에서는 과거의 궁전과 귀족의 저택, 그 안에 보관된 예술품을 어떻게 처리해야 하는지가 중요한 문제가 되었습니다.\n\n루나차르스키는 역사적 예술품을 보호하고 더 많은 사람이 이를 감상할 수 있도록 해야 한다고 주장합니다. 예술의 보존과 소유, 문화에 접근할 기회를 함께 생각하게 만드는 글입니다."
+  },
+  {
+    "id": "MSS-028",
+    "art": "mss-028-v01.webp",
+    "coverLine": "세계적인 작가는 왜 자신의 집을 떠났을까?",
+    "region": "RUSSIA / 러시아에서 온 이야기",
+    "nonfiction": true,
+    "high": [
+      "LETTER-01",
+      "LETTER-02",
+      "LETTER-03",
+      "LETTER-04"
+    ],
+    "title": {
+      "zh": "托爾斯泰之逃亡",
+      "ko": "톨스토이의 가출"
+    },
+    "author": "파벨 비류코프(Paul Birukoff)",
+    "intro": "세계적인 작가로 명성을 얻었던 톨스토이는 생애 마지막 무렵 자신의 집을 떠납니다. 오랫동안 추구했던 삶의 이상과 그가 실제로 살아가던 환경 사이에는 쉽게 해결하기 어려운 갈등이 있었습니다.\n\n톨스토이의 마지막 여정을 다루는 이 글은 유명한 작가의 업적 뒤에 놓인 한 인간의 고민을 들여다봅니다."
+  },
+  {
+    "id": "MSS-029",
+    "art": "mss-029-v02.webp",
+    "coverLine": "일한 만큼 보상받는다는 것은 어떤 의미일까?",
+    "region": "UNITED KINGDOM",
+    "nonfiction": true,
+    "high": [
+      "LETTER-01",
+      "LETTER-03",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "工作與報酬",
+      "ko": "노동과 보수"
+    },
+    "author": "버트런드 러셀",
+    "intro": "사람들은 왜 일을 하고, 어떤 기준으로 그에 대한 보상을 받아야 할까요? 러셀은 노동과 보수의 관계를 사회가 어떻게 조직할 수 있는지 살펴봅니다.\n\n생활을 유지하기 위한 노동과 인간이 자유롭게 활동할 수 있는 조건을 함께 고민하면서, 일하는 삶과 더 나은 사회의 가능성에 관한 질문을 던집니다."
+  },
+  {
+    "id": "MSS-030",
+    "art": "mss-030-v01.webp",
+    "coverLine": "우리는 어디까지 자유롭게 말할 수 있을까?",
+    "region": "UNITED KINGDOM",
+    "nonfiction": true,
+    "high": [
+      "LETTER-03",
+      "LETTER-05"
+    ],
+    "title": {
+      "zh": "戴雪英國言論自由之權利論",
+      "ko": "다이시의 영국 언론 자유 권리론"
+    },
+    "author": "앨버트 벤 다이시(A. V. Dicey)",
+    "intro": "신문을 발행하거나 자신의 의견을 공개하기 위해 먼저 국가의 허락을 받아야 한다면 어떤 일이 벌어질까요?\n\n영국의 법학자 다이시는 당시 영국의 언론 및 출판 자유가 어떤 법적 구조를 통해 이루어지는지 설명합니다. 자유롭게 의견을 표현할 권리와 그에 따르는 법적 책임의 관계를 살펴보는 글입니다."
+  }
 ];
