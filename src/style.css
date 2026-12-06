@@ -100,10 +100,8 @@ button:disabled { cursor: default; }
 
 .archive-shade { background: radial-gradient(ellipse at 50% 58%, transparent 56%, #0809076b 100%); pointer-events: none; }
 .archive-lighting [data-light] { opacity: 0; }
-.archive-lighting:is([data-daylight="dawn"], [data-daylight="morning"]) [data-light="dawn"],
 .archive-lighting[data-daylight="morning"] [data-light="morning"] { opacity: 1; }
-.archive-lighting[data-daylight="dawn"] .archive-shade { opacity: .55; }
-.archive-lighting[data-daylight="morning"] .archive-shade { opacity: .20; }
+.archive-lighting[data-daylight="morning"] .archive-shade { opacity: 0; }
 .facade-sign {
   position: absolute; left: 41%; top: 15.65%; width: 18%; height: 3.35%; margin: 0;
   container-type: size;

@@ -1,34 +1,29 @@
 import { artFiles, preload } from './art.js';
 import { roomRevealed } from './epilogue-state.js';
 
-const daylightArt = {
-  dawn: '/assets/art/archive-light/dawn.webp',
-  morning: '/assets/art/archive-light/morning.webp',
-};
+const morningArt = '/assets/art/archive-light/morning-approved.png';
 
-export function warmArchiveLight(throughMorning) {
-  return throughMorning ? preload(...Object.values(daylightArt)) : preload(daylightArt.dawn);
+export function warmArchiveLight() {
+  return preload(morningArt);
 }
 
-export function archiveLightingMarkup(completed, revealing, epilogue) {
-  const time = roomRevealed(epilogue) ? 'morning' : completed && !revealing ? 'dawn' : 'night';
-  const entries = time === 'night' ? [['dawn', daylightArt.dawn]] : Object.entries(daylightArt);
-  const layers = entries.map(([light, src]) =>
-    `<img class="plate" src="${src}" data-light="${light}" alt="" draggable="false">`).join('');
+export function archiveLightingMarkup(epilogue) {
+  const time = roomRevealed(epilogue) ? 'morning' : 'night';
   return `<div class="archive-lighting" data-daylight="${time}" aria-hidden="true">
     <img class="plate" src="${artFiles.archive}" alt="" draggable="false">
-    ${layers}
+    ${epilogue ? `<img class="plate" src="${morningArt}" data-light="morning" alt="" draggable="false">` : ''}
     <div class="archive-shade"></div>
   </div>`;
 }
 
-export function shiftArchiveLight(scene, clock, time, duration) {
+export function shiftArchiveToMorning(scene, clock, duration) {
   const lighting = scene.querySelector('.archive-lighting');
-  if (!lighting || lighting.dataset.daylight === time) return Promise.resolve();
+  if (!lighting || lighting.dataset.daylight === 'morning') return Promise.resolve();
+  const layer = lighting.querySelector('[data-light="morning"]');
+  if (!layer?.naturalWidth) return Promise.resolve();
   const shade = lighting.querySelector('.archive-shade');
   const previousShade = getComputedStyle(shade).opacity;
-  lighting.dataset.daylight = time;
-  const layer = lighting.querySelector(`[data-light="${time}"]`);
+  lighting.dataset.daylight = 'morning';
   const options = { duration, easing: 'ease-in-out' };
   return Promise.all([
     clock.play(layer.animate([{ opacity: 0 }, { opacity: 1 }], options)),
