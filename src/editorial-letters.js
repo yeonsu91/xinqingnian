@@ -12,16 +12,18 @@ const envelopes = [
   { box: [982,613,307,162], turn: 3.2 },
 ];
 const ids = letters.map(letter => letter.id);
-export function readerState(raw) {
+export function readerState(raw,experimentStatus='inbox') {
   const spread = raw?.spread === true;
   const read = ids.filter(id => spread && Array.isArray(raw.read) && raw.read.includes(id));
   const confirmed = read.length===ids.length && read.includes(raw?.confirmed) ? raw.confirmed : null;
   const tentative = confirmed || (read.includes(raw?.tentative) ? raw.tentative : null);
   const bundled = !!confirmed && raw.bundled===true;
   const arrived = bundled && raw.arrived===true;
+  const task = arrived ? ({inbox:'tarantella-inbox',instruction:'tarantella-instruction',work:'tarantella-work',complete:'manuscripts-ready'})[experimentStatus]
+    : confirmed?'filing-letters':spread?'reader-letters':'awaiting-letters';
   return { spread, read, current: read.includes(raw?.current) ? raw.current : null,
     tentative, confirmed, selectionFinal:!!confirmed, readerPurpose:letters.find(l=>l.id===confirmed)?.readerPurpose ?? null,
-    bundled, arrived, task:arrived?'tarantella-inbox':confirmed?'filing-letters':spread?'reader-letters':'awaiting-letters' };
+    bundled, arrived, task };
 
 }
 const stationery = editorialArt + 'assignment/';
@@ -42,14 +44,14 @@ function paper(letter) {
     </div></article>`;
 }
 
-export function readerLetters({scene, clock, reduced, cue, lock, phase, focus, progress, save}) {
+export function readerLetters({experiment,scene, clock, reduced, cue, lock, phase, focus, progress, save}) {
   const desk = () => scene.querySelector('.editorial-desk');
   const row = () => desk().querySelector('.post-array');
   const button = id => row().querySelector('[data-letter="'+id+'"]');
   const motion = (node, frames, duration) => clock.play(node.animate(frames, {
     duration: reduced() ? Math.round(duration*.17) : duration, easing:'ease-in-out',
   }));
-  const selection = readerClip({desk,row,envelopes,letters,clock,reduced,cue,lock,phase,focus,progress,save});
+  const selection = readerClip({experiment,desk,row,envelopes,letters,clock,reduced,cue,lock,phase,focus,progress,save});
   function mount() {
     desk().querySelector('[data-assignment-target=inbox]')?.remove();
     desk().querySelector('[data-editorial-prop="PROP-R03-INCOMING-LETTERS"]').hidden = true;

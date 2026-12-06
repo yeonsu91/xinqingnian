@@ -10,7 +10,7 @@ const makeButton = (css, label) => {
   return node;
 };
 
-export function readerClip({desk, row, envelopes, letters, clock, reduced, cue, lock, phase, focus, progress, save}) {
+export function readerClip({experiment,desk, row, envelopes, letters, clock, reduced, cue, lock, phase, focus, progress, save}) {
   let tools, clip, dock, tab, drag, armed, reviewing;
   const nodes = () => [...row().querySelectorAll('[data-letter]')];
   const props = id => envelopes[letters.findIndex(letter => letter.id === id)];
@@ -111,7 +111,7 @@ export function readerClip({desk, row, envelopes, letters, clock, reduced, cue, 
     desk().querySelectorAll('.bundle-close,.experiment-inbox').forEach(n=>{n.inert=value;});
   }
   function stable() {
-    if(progress().confirmed) return reviewing?'reader-bundle-review':'tarantella-ready';
+    if(progress().confirmed) return reviewing?'reader-bundle-review':experiment.stablePhase();
     paint();return 'letters-ready';
   }
   function review(value) {
@@ -119,7 +119,7 @@ export function readerClip({desk, row, envelopes, letters, clock, reduced, cue, 
     row().dataset.stored=String(!value);
     const end=desk().querySelector('.bundle-close');
     end.hidden=!value;
-    desk().querySelector('.experiment-inbox').hidden=value;
+    experiment.review(value);
     nodes().forEach(n=>{n.style.transform=value?'':n.dataset.stack;n.tabIndex=value?0:-1;});
     desk().querySelector('.bundle-hit').hidden=value;
     phase(stable());
@@ -157,9 +157,9 @@ export function readerClip({desk, row, envelopes, letters, clock, reduced, cue, 
     const end=makeButton('bundle-close','보관한 편지 묶음 닫기');end.textContent='×';end.hidden=true;end.onclick=()=>review(false);
     const inbox=makeButton('commission-hit experiment-inbox','타란텔라 업무 수신함');
     inbox.style.cssText=desk().querySelector('[data-editorial-prop="PROP-R03-INCOMING-TRAY"]').style.cssText;
-    inbox.onclick=()=>desk().dispatchEvent(new CustomEvent('editorial:experiment-request',{bubbles:true}));
     desk().append(bundle,end,inbox);desk().dataset.assignment='experiment-inbox';
-    phase('tarantella-ready');focus('.bundle-hit');
+    experiment.bind(desk(),inbox,desk().querySelector('.experiment-mail'),bundle);
+    if(!bundle.inert)focus('.bundle-hit');
   }
   async function confirm() {
     const state=progress(),id=state.tentative;
