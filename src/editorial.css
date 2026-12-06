@@ -116,6 +116,13 @@
 .commission-copy dd {margin:0}
 .commission-copy footer span {display:block;text-align:right;letter-spacing:.12em;margin-top:.6cqw;color:#764737}
 .commission-copy button {position:absolute;right:2%;top:1.3%;width:2.3cqw;height:2.3cqw;border:0;background:none;color:#5e503c;font:1.7cqw/1 serif;cursor:pointer}
+/* Keep focus on the printed close mark, including after the opening animation. */
+.commission-copy [data-assignment-close]:focus-visible {
+  outline: 0;
+  color: #703921;
+  text-decoration: underline;
+  text-underline-offset: .12em;
+}
 .editorial-desk[data-assignment="opening"] .commission-copy {visibility:hidden}
 @font-face {font-family:'Commission K';src:url('/xinqingnian/assets/fonts/commission-k.woff2') format('woff2')}
 @font-face {font-family:'Commission TC';src:url('/xinqingnian/assets/fonts/commission-tc.woff2') format('woff2')}
