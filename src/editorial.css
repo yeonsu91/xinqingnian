@@ -151,7 +151,7 @@
 .post-page {width:39%;height:85%;font-family:'Reader K',var(--paper)}
 .post-copy {padding:7% 9% 7.2%;justify-content:flex-start}
 .post-copy header {text-align:left;border-bottom:1px solid #ad9876;padding-bottom:1cqw}
-.post-copy header span {font-family:'Reader TC',var(--han)}
+.post-copy header [lang="zh-Hant"] {font-family:'Reader TC',var(--han)}
 .post-copy h2 {font:500 1.86cqw/1.42 MaruBuri,'Reader K',serif;letter-spacing:-.025em;margin:1.5cqw 0}
 .post-prose {display:grid;gap:.76cqw;font-size:1.28cqw;line-height:1.62}
 .post-copy footer {margin-top:auto;text-align:right;padding-top:1cqw;color:#5b4431}
