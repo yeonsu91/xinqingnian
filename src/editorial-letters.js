@@ -1,3 +1,4 @@
+import { proofPhase } from './editorial-circulation.js';
 import { letters } from './reader-letter-text.js';
 import { editorialArt } from './editorial-view.js';
 import { readerClip, clipImages } from './editorial-clip.js';
@@ -12,14 +13,14 @@ const envelopes = [
   { box: [982,613,307,162], turn: 3.2 },
 ];
 const ids = letters.map(letter => letter.id);
-export function readerState(raw,experimentStatus='inbox',manuscripts=null,finalManuscripts=null,representativeId=null) {
+export function readerState(raw,experimentStatus='inbox',collection={}) {
   const spread = raw?.spread === true;
   const read = ids.filter(id => spread && Array.isArray(raw.read) && raw.read.includes(id));
   const confirmed = read.length===ids.length && read.includes(raw?.confirmed) ? raw.confirmed : null;
   const tentative = confirmed || (read.includes(raw?.tentative) ? raw.tentative : null);
   const bundled = !!confirmed && raw.bundled===true;
   const arrived = bundled && raw.arrived===true;
-  const manuscriptTask = representativeId ? 'representative-proof' : finalManuscripts ? 'manuscripts-finalized' : manuscripts ? 'manuscripts-spread' : 'manuscripts-ready';
+  const manuscriptTask = proofPhase(collection) ?? (collection.finalManuscripts ? 'manuscripts-finalized' : collection.manuscripts ? 'manuscripts-spread' : 'manuscripts-ready');
   const task = arrived ? ({inbox:'tarantella-inbox',instruction:'tarantella-instruction',work:'tarantella-work',complete:manuscriptTask})[experimentStatus]
     : confirmed?'filing-letters':spread?'reader-letters':'awaiting-letters';
   return { spread, read, current: read.includes(raw?.current) ? raw.current : null,

@@ -6,6 +6,14 @@ export const filePageSize = 6;
 const validBatch = ids => Array.isArray(ids) && ids.length === 3 && new Set(ids).size === 3
   && ids.every(id => works.has(id));
 
+const validOption = key => ['A','B','C'].includes(key);
+
+export function proofPhase({representativeId,editingId}) {
+  if (!representativeId) return null;
+  if (!editingId) return 'issue-editing';
+  return editingId === representativeId ? 'representative-proof' : 'manuscript-proof';
+}
+
 export function manuscriptState(saved = {}) {
   const history = saved.deliveredManuscripts;
   const validHistory = Array.isArray(history) && history.length > 0 && history.length % 3 === 0
@@ -16,7 +24,16 @@ export function manuscriptState(saved = {}) {
   const finalManuscripts = Array.isArray(final) && final.length === 4 && new Set(final).size === 4
     && final.every(id => deliveredManuscripts.includes(id)) ? [...final] : null;
   const representativeId = finalManuscripts?.includes(saved.representativeId) ? saved.representativeId : null;
-  const previewOption = representativeId && ['A','B','C'].includes(saved.previewOption) ? saved.previewOption : null;
+  // The first required proof is also the entry point for saves made before individual editing.
+  const confirmedEdits = {};
+  let editingId = representativeId;
+  if (representativeId && validOption(saved.confirmedEdits?.[representativeId])) {
+    for (const id of finalManuscripts) {
+      if (validOption(saved.confirmedEdits[id])) confirmedEdits[id] = saved.confirmedEdits[id];
+    }
+    editingId = finalManuscripts.includes(saved.editingId) ? saved.editingId : null;
+  }
+  const previewOption = editingId && validOption(saved.previewOption) ? saved.previewOption : null;
   const adoptedManuscripts = finalManuscripts ?? [...new Set(Array.isArray(saved.adoptedManuscripts) ? saved.adoptedManuscripts : [])]
     .filter(id => deliveredManuscripts.includes(id)).slice(0,4);
   const vacatedSlots = (manuscripts ?? []).filter(id => adoptedManuscripts.includes(id)
@@ -28,7 +45,7 @@ export function manuscriptState(saved = {}) {
   const openedManuscript = !representativeId && readable.includes(saved.openedManuscript) ? saved.openedManuscript : null;
   const readManuscripts = deliveredManuscripts.filter(id => adoptedManuscripts.includes(id) || id === openedManuscript
     || (Array.isArray(saved.readManuscripts) && saved.readManuscripts.includes(id)));
-  return { deliveredManuscripts, manuscripts, adoptedManuscripts, vacatedSlots, filePage, openedManuscript, readManuscripts, trayOpen, finalManuscripts, representativeId, previewOption };
+  return { deliveredManuscripts, manuscripts, adoptedManuscripts, vacatedSlots, filePage, openedManuscript, readManuscripts, trayOpen, finalManuscripts, representativeId, confirmedEdits, editingId, previewOption };
 }
 
 function shuffled(items) {
