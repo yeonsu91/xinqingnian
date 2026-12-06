@@ -661,7 +661,7 @@
 .press-wrapper header {display:flex;align-items:baseline;justify-content:space-between;margin-left:4.7cqw;
   border-bottom:3px double #826e51;color:#554732;padding-bottom:.4cqw;font:1.12cqw/1.45 'Manuscript TC',var(--han)}
 .press-wrapper header small {font:.87cqw Georgia,serif}
-.press-label {position:absolute;left:6.05cqw;right:1.05cqw;bottom:41%;padding:.55cqw .65cqw .64cqw;border:1px solid #a08a67;
+.press-label {position:absolute;left:6.05cqw;right:1.05cqw;bottom:38.8%;padding:.55cqw .65cqw .64cqw;border:1px solid #a08a67;
   background:#ecdfc3 url('/assets/art/room03/assignment/sheet.png') center/cover;box-shadow:.06cqw .10cqw .1cqw #6a543d4d;
   display:grid;gap:.28cqw;word-break:keep-all;font:1.02cqw/1.5 'Manuscript K','Rep K',var(--paper)}
 .press-label small {font-size:.85cqw;color:#7d6650}.press-label strong {font:1.94cqw/1.2 MaruBuri,'Manuscript K',serif}
