@@ -635,3 +635,11 @@
 .result-records footer {text-align:right;padding-top:.55cqw}
 .result-records footer button {font:1.02cqw/1.4 MaruBuri,'Manuscript K',serif;background:#e1d1b3;
   color:#746554;border:1px solid #ae997b;padding:.33cqw .9cqw}
+
+.result-plate img {
+  -webkit-mask: url('/assets/art/room03/profiles/ink-edge.png') center / 100% 100% no-repeat;
+  mask: url('/assets/art/room03/profiles/ink-edge.png') center / 100% 100% no-repeat;
+}
+.result-plate [data-profile-plate=p01] {filter:saturate(1.19) brightness(1.016)}
+.result-plate [data-profile-plate=p02] {filter:saturate(1.17) brightness(1.045)}
+.result-plate [data-profile-plate=p04] {filter:saturate(1.22) brightness(1.018)}

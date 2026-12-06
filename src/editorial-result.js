@@ -1,6 +1,15 @@
 import { works } from './editorial-circulation.js';
 import { editorialArt } from './editorial-view.js';
 
+const profilePlates = new Map([
+  ['마음의 발견자', ['p01','서로에게 건네는 편지']],
+  ['질문을 던지는 사람', ['p02','익숙한 세계 너머로 열린 문']],
+  ['이야기를 잇는 사람', ['p03','서로 다른 세계를 연결하는 다리']],
+  ['여운을 수집하는 사람', ['p04','책갈피 사이에 간직한 꽃']],
+  ['세계를 여는 사람', ['p05','낯선 풍경을 향해 열린 창문']],
+  ['지식의 탐험가', ['p06','별을 관찰하는 망원경과 책']]
+]);
+
 function plate(item) {
   const img = new Image();
   img.src = editorialArt+'manuscripts/'+works.get(item.id).art;
@@ -24,8 +33,14 @@ export function showIssueResult(desk,result) {
     +'<section class="result-entry result-story"><h4>내가 전하고 싶은 이야기</h4><strong></strong><p></p></section>'
     +'<footer><button type="button" disabled title="발행 준비는 다음 제작 단계에서 열립니다">발행 준비하기</button></footer></section>';
   const set=(selector,value)=>{report.querySelector(selector).textContent=value;};
-  report.querySelector('.result-plate').prepend(plate(lead));
-  set('figcaption','대표 원고 / '+lead.workTitle);
+  const [plateId,motif] = profilePlates.get(result.profile);
+  const portrait = new Image();
+  portrait.src = editorialArt+'profiles/'+plateId+'-v01.webp';
+  portrait.alt = result.profile+' 유형 삽화. '+motif;
+  portrait.draggable = false;
+  portrait.dataset.profilePlate = plateId;
+  report.querySelector('.result-plate').prepend(portrait);
+  set('figcaption',motif);
   set('h2',result.profile);
   set('.result-description',result.description);
   set('.result-reader strong',result.reader.purpose);
