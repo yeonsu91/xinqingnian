@@ -12,14 +12,14 @@ const envelopes = [
   { box: [982,613,307,162], turn: 3.2 },
 ];
 const ids = letters.map(letter => letter.id);
-export function readerState(raw,experimentStatus='inbox') {
+export function readerState(raw,experimentStatus='inbox',manuscripts=null) {
   const spread = raw?.spread === true;
   const read = ids.filter(id => spread && Array.isArray(raw.read) && raw.read.includes(id));
   const confirmed = read.length===ids.length && read.includes(raw?.confirmed) ? raw.confirmed : null;
   const tentative = confirmed || (read.includes(raw?.tentative) ? raw.tentative : null);
   const bundled = !!confirmed && raw.bundled===true;
   const arrived = bundled && raw.arrived===true;
-  const task = arrived ? ({inbox:'tarantella-inbox',instruction:'tarantella-instruction',work:'tarantella-work',complete:'manuscripts-ready'})[experimentStatus]
+  const task = arrived ? ({inbox:'tarantella-inbox',instruction:'tarantella-instruction',work:'tarantella-work',complete:manuscripts?'manuscripts-spread':'manuscripts-ready'})[experimentStatus]
     : confirmed?'filing-letters':spread?'reader-letters':'awaiting-letters';
   return { spread, read, current: read.includes(raw?.current) ? raw.current : null,
     tentative, confirmed, selectionFinal:!!confirmed, readerPurpose:letters.find(l=>l.id===confirmed)?.readerPurpose ?? null,
