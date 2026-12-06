@@ -315,7 +315,7 @@
 .manuscript-bell {border-radius:50%;margin-top:-.9375%}
 .editorial-desk:has(.manuscript-bell:is(:hover,:focus-visible)) [data-editorial-prop=PROP-R03-BELL-BUTTON] {filter:brightness(1.15) drop-shadow(0 0 .18cqw #ffdc96)}
 .manuscript-bell[hidden],.manuscript-spread[hidden] {display:none}
-.editorial-desk:has(.manuscript-bell:not([hidden])) [data-editorial-prop=PROP-R03-BELL] {
+.editorial-desk:has(.manuscript-bell:not([hidden]):enabled) [data-editorial-prop=PROP-R03-BELL] {
   filter:drop-shadow(0 0 .32cqw #ebc983b0)
 }
 .manuscript-spread {
@@ -376,7 +376,7 @@
 .manuscript-reader[hidden] {display:none}
 .manuscript-cover:disabled {visibility:hidden;pointer-events:none}
 .manuscript-reader .manuscript-book {left:-6%}
-.editorial-desk:has(.manuscript-reader:not([hidden])) :is([data-editorial-prop="PROP-R03-STAMP"],
+.editorial-desk:has(.manuscript-reader:not([hidden]) .adoption-stamp) :is([data-editorial-prop="PROP-R03-STAMP"],
   img[src$="/prop_r03_stamp_v01_contact_shadow.png"]) {visibility:hidden}
 .adoption-stamp {position:absolute;padding:0;border:0;background:transparent;cursor:pointer;border-radius:.45cqw}
 .adoption-stamp img {display:block;width:100%;height:100%;filter:drop-shadow(.08cqw .18cqw .15cqw #38271788)}
@@ -409,3 +409,63 @@
 .folding .book-plate {position:relative;z-index:1;transform-style:preserve-3d}
 .folding .book-plate > img {backface-visibility:hidden}
 .fold-back {position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden}
+
+/* Manuscript index, in the space reserved below the readers' letters. */
+.manuscript-file-tab {
+  position:absolute;z-index:30;left:3.54%;top:78.8%;width:14.58%;height:13.8%;
+  display:grid;place-items:center;padding:0 0 0 1.1cqw;cursor:pointer;
+  transform:rotate(-3deg);border:1px solid #63523a;border-radius:.14cqw .32cqw .31cqw .1cqw;
+  background:linear-gradient(90deg,#493d30 0 6%,#95836a 6.5%,#524d3c 7.3%,#8e836b 9%,transparent 10%),
+    linear-gradient(110deg,#786d54,#b2a384 47%,#887958),url('/xinqingnian/assets/art/room03/assignment/sheet.png') center/100% 100%;
+  background-blend-mode:normal,multiply,normal;
+  box-shadow:.04cqw .12cqw #cbbd9e,.08cqw .22cqw #71644e,.13cqw .32cqw #baaa89,.22cqw .49cqw .44cqw #25190f99
+}
+.file-tab-label {display:grid;gap:.15cqw;padding:.4cqw .94cqw;background:#dfd2b2 url('/xinqingnian/assets/art/room03/assignment/sheet.png') center/cover;
+  color:#473d30;outline:1px solid #92836a;outline-offset:-.18cqw;box-shadow:0 1px 2px #3c302254}
+.file-tab-label b {font:1.46cqw/1.24 'Index TC',var(--han);letter-spacing:.14em}
+.file-tab-label small {font:.88cqw/1.35 MaruBuri,'Manuscript K',serif}
+.manuscript-file-tab:focus-visible,.file-entry:focus-visible,.exchange-works button:focus-visible {outline:2px solid #bc9153;outline-offset:.12cqw}
+.manuscript-file-tab:hover {filter:brightness(1.07)}
+.manuscript-file-tab[hidden],.manuscript-file-panel[hidden],.manuscript-exhausted[hidden] {display:none}
+.manuscript-file-panel,.manuscript-exchange {
+  position:absolute;box-sizing:border-box;color:#423526;
+  background:#e9ddc1 url('/xinqingnian/assets/art/room03/assignment/sheet.png') center/100% 100%;
+  box-shadow:-.35cqw .07cqw #75684c,-.48cqw .19cqw #544b38,0 .16cqw #c4b18c,.18cqw .39cqw .64cqw #201a11a1;
+  font-family:'Manuscript K',var(--paper);
+}
+.manuscript-file-panel {z-index:36;left:25%;top:12%;width:50%;height:76%;padding:2.15cqw 2.65cqw 1cqw 3cqw;
+  display:grid;grid-template-rows:auto 1fr auto;border-left:.25cqw solid #9d8d6e}
+.manuscript-file-panel header {border-bottom:2px solid #816c4e;padding-bottom:.68cqw}
+.manuscript-file-panel h2,.manuscript-exchange h2 {font:1.9cqw/1.4 MaruBuri,'Manuscript K',serif;margin:0}
+.file-entries {display:grid;grid-template-rows:repeat(6,minmax(0,1fr));min-height:0}
+.file-entry {border:0;border-bottom:1px solid #9e8d6c88;display:grid;align-items:center;
+  grid-template-columns:3.2cqw minmax(0,1fr) auto;gap:1cqw;background:none;color:inherit;
+  text-align:start;padding:.27cqw .25cqw;min-height:0;cursor:pointer}
+.file-entry img {width:100%;height:100%;min-height:0;object-fit:contain}
+.file-entry-title {font:1.16cqw/1.4 'Manuscript K',var(--paper);word-break:keep-all}
+.file-entry-status {font:.86cqw var(--paper);color:#6b604e}
+.file-entry[data-adopted=true] small {color:#873e2e}
+.file-entry:hover,.exchange-works button:hover {background:#bda87c27}
+.manuscript-file-panel footer {display:flex;align-items:center;justify-content:center;gap:1cqw;padding-top:.4cqw}
+.manuscript-file-panel footer button,.file-close {border:0;background:transparent;color:inherit;cursor:pointer}
+.manuscript-file-panel footer button {font:1.7cqw/1.2 Georgia,serif;padding:0 .5cqw}
+.manuscript-file-panel footer button:disabled {opacity:.25;cursor:default}
+.file-pagination {font:1.12cqw Georgia,serif}
+.file-close {position:absolute;right:1.15cqw;top:1.1cqw;font:1.8cqw/1 Georgia,serif;padding:.15cqw .4cqw}
+.manuscript-exhausted {position:absolute;z-index:24;left:5.05%;top:15.5%;width:11.1%;padding:.8cqw;
+  box-sizing:border-box;margin:0;rotate:-3deg;color:#574633;box-shadow:.1cqw .2cqw .22cqw #291e1680;
+  background:#e9dec4 url('/xinqingnian/assets/art/room03/assignment/sheet.png') center/100% 100%;
+  font:.93cqw/1.6 'Manuscript K',var(--paper);word-break:keep-all}
+.book-imprint.signed {visibility:visible}
+.adopted-stack > .filed-sheet:nth-child(4) {left:12.5%;top:8.7%}
+.manuscript-exchange {inset:11% 21%;z-index:25;padding:2cqw 3.1cqw;display:flex;flex-direction:column}
+.manuscript-exchange p {font:1.16cqw/1.4 'Manuscript K',var(--paper);margin:.5cqw 0 1cqw}
+.exchange-works {display:grid;grid-template:1fr 1fr / 1fr 1fr;gap:.7cqw;flex:1;min-height:0}
+.exchange-works button {display:flex;align-items:center;gap:.85cqw;text-align:start;background:#ccb89026;color:inherit;
+  border:1px solid #ab9873;padding:.65cqw;min-height:0;cursor:pointer;font:1.16cqw/1.5 'Manuscript K',var(--paper)}
+.exchange-works img {height:100%;width:35%;object-fit:contain}
+.exchange-works [aria-pressed=true] {outline:2px solid #8d4d39;outline-offset:-2px}
+.exchange-confirm {align-self:flex-end;margin-top:.8cqw;padding:.38cqw .75cqw;border:1px solid #957659;background:#e0cdab;color:#523e2c;
+  cursor:pointer;font:1cqw MaruBuri,'Manuscript K',serif}
+.exchange-confirm:disabled {opacity:.5;cursor:default}
+@font-face {font-family:'Index TC';src:url('/xinqingnian/assets/fonts/editorial-index-tc.woff2') format('woff2')}

@@ -1,31 +1,10 @@
 import { adoptionStation } from './editorial-adoption.js';
-import { catalog } from './manuscript-catalog.js';
+import { works } from './editorial-circulation.js';
+import { manuscriptFile, chooseReplacement } from './editorial-file.js';
 import { editorialArt } from './editorial-view.js';
 
-const byId = new Map(catalog.map(work => [work.id, work]));
-export function validBatch(ids) {
-  return Array.isArray(ids) && ids.length === 3 && new Set(ids).size === 3
-    && ids.every(id => byId.has(id)) ? ids : null;
-}
-
-const pick = list => list[Math.floor(Math.random() * list.length)];
-export function firstManuscripts(letter) {
-  const matches = catalog.filter(work => work.high.includes(letter));
-  const discovery = catalog.filter(work => !work.high.includes(letter));
-  const nonfiction = discovery.filter(work => work.nonfiction);
-  const match = pick(nonfiction.length ? matches : matches.filter(work => work.nonfiction));
-  const second = pick(match.nonfiction ? discovery : nonfiction);
-  const third = pick(discovery.filter(work => work !== second));
-  const ids = [match.id, second.id, third.id];
-  for (let n = ids.length - 1; n > 0; n--) {
-    const j = Math.floor(Math.random() * (n + 1));
-    [ids[n], ids[j]] = [ids[j], ids[n]];
-  }
-  return ids;
-}
-
 function cover(id) {
-  const work = byId.get(id);
+  const work = works.get(id);
   const el = document.createElement('button');
   el.type = 'button';
   el.dataset.manuscript = id;
@@ -44,29 +23,54 @@ function cover(id) {
   return el;
 }
 
-export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, progress, reserve, opened, remember, adopted, adopt}) {
-  let desk, bell, pile, reader, station;
-  let loading = false;
-  let reviewing = false;
-  const stablePhase = () => reader ? 'manuscript-reading' : pile ? 'manuscripts-spread' : 'manuscripts-ready';
+export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, state, reserve, remember, adopt}) {
+  let desk, bell, pile, reader, station, file, notice;
+  let loading = false, reviewing = false, retryBatch = false;
+  const stablePhase = () => reader ? 'manuscript-reading' : state().filePage !== null ? 'manuscript-file'
+    : pile ? 'manuscripts-spread' : 'manuscripts-ready';
+  function sync() {
+    const inFile = state().filePage !== null;
+    const exhausted = state().deliveredManuscripts.length === works.size && !retryBatch;
+    bell.hidden = reviewing || inFile || !!reader;
+    bell.disabled = exhausted || loading;
+    file.tab.hidden = !state().manuscripts || reviewing;
+    file.tab.inert = inFile || !!reader || loading;
+    file.panel.hidden = !inFile || !!reader || reviewing;
+    notice.hidden = !exhausted || reviewing || inFile || !!reader || loading;
+    if (pile) {
+      pile.hidden = reviewing || inFile;
+      pile.inert = !!reader || loading;
+      for (const card of pile.children) card.disabled = state().vacatedSlots.includes(card.dataset.manuscript);
+    }
+    const bundle = desk.querySelector('.bundle-hit');
+    if (bundle) bundle.inert = inFile || !!reader || loading;
+  }
   function review(active) {
     reviewing = active;
-    if (bell) bell.hidden = active || !!pile;
-    if (pile) pile.hidden = active;
+    sync();
+  }
+  function turn(page) {
+    if (loading || reader || reviewing) return;
+    remember(null,page);
+    file.render();
+    sync();
+    phase(stablePhase());
+    cue('editorialPage');
+    focus(page===null ? '.manuscript-file-tab' : '.file-entry');
   }
   function retry() {
     pile?.remove();
     pile = null;
-    review(reviewing);
-    if (!reviewing) {
-      phase(stablePhase());
-      say('원고 삽화를 불러오지 못했습니다. 호출벨을 다시 눌러 주십시오.');
-      focus('.manuscript-bell');
-    }
+    retryBatch = true;
+    sync();
+    phase(stablePhase());
+    say('원고 삽화를 불러오지 못했습니다. 호출벨을 다시 눌러 주십시오.');
   }
-  function openBook(button, restore = false) {
+  function openBook(id, button, restore = false) {
     if (reader || reviewing || loading || !button || button.disabled) return;
-    const work = byId.get(button.dataset.manuscript);
+    const work = works.get(id);
+    const fromFile = state().filePage !== null;
+    const wasAdopted = state().adoptedManuscripts.includes(id);
     const overlay = document.createElement('div');
     overlay.className = 'manuscript-reader';
     overlay.innerHTML = `<article class="manuscript-book" role="dialog" aria-labelledby="manuscript-title">
@@ -92,33 +96,47 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
       find('.book-intro').append(p);
     }
 
-    const bundle = desk.querySelector('.bundle-hit');
-    pile.inert = true;
-    if (bundle) bundle.inert = true;
-    station.prepare(overlay, async () => {
-      if (loading || reader !== overlay || !adopt(work.id)) return;
+    const returnTarget = fromFile ? '[data-file-work="'+id+'"]' : '[data-manuscript="'+id+'"]';
+    async function stamp(replace) {
+      if (loading || reader !== overlay) return;
       loading = true;
       lock(true);
-      phase('manuscript-stamping');
-      button.disabled = true;
       try {
+        if (!await adopt(id,replace)) return;
+        phase('manuscript-stamping');
+        if (replace) desk.querySelector('[data-filed="'+replace+'"]')?.remove();
+        sync();
         await station.file(overlay, work);
-      } finally {
         dismiss();
+        say(work.title.ko+' 원고를 채택했습니다.');
+      } finally {
         loading = false;
         lock(false);
-        say(work.title.ko + ' 원고를 채택했습니다.');
-        focus(pile.querySelector(':enabled') ? '.manuscript-cover:enabled' : '.bundle-hit');
+        sync();
+        focus(reader ? '.adoption-stamp' : fromFile ? returnTarget
+          : pile?.querySelector(':enabled') ? '.manuscript-cover:enabled' : '.manuscript-file-tab');
       }
-    });
+    }
+    if (wasAdopted) {
+      find('.book-text').insertAdjacentHTML('beforeend','<span class="adoption-imprint book-imprint signed" lang="zh-Hant">採用</span>');
+    } else {
+      station.prepare(overlay, () => {
+        if (loading || overlay.querySelector('.manuscript-exchange')) return;
+        if (state().adoptedManuscripts.length===4) {
+          chooseReplacement(overlay,state().adoptedManuscripts,work,stamp,()=>focus('.adoption-stamp'));
+        } else stamp();
+      });
+    }
+    const from = button.getBoundingClientRect();
     desk.append(overlay);
     reader = overlay;
+    if (!restore) remember(id);
+    sync();
     if (!restore) {
-      remember(work.id);
       cue('assignmentUnfold');
       if (!reduced()) {
         const book = find('.manuscript-book');
-        const from = button.getBoundingClientRect(), to = book.getBoundingClientRect();
+        const to = book.getBoundingClientRect();
         const dx = from.left + from.width / 2 - to.left - to.width / 2;
         const dy = from.top + from.height / 2 - to.top - to.height / 2;
         clock.play(book.animate([
@@ -134,8 +152,8 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     function dismiss() {
       reader.remove();
       reader = null;
-      pile.inert = false;
-      if (bundle) bundle.inert = false;
+      file.render();
+      sync();
       phase(stablePhase());
     }
     find('.book-close').onclick = () => {
@@ -143,7 +161,7 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
       remember(null);
       dismiss();
       cue('editorialPage');
-      focus('[data-manuscript="'+work.id+'"]');
+      focus(returnTarget);
     };
     focus('.book-close');
   }
@@ -154,29 +172,44 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     row.ariaLabel = '새로 도착한 원고 세 편';
     for (const id of ids) {
       const card = cover(id);
-      card.disabled = adopted().includes(id);
+      card.disabled = state().vacatedSlots.includes(id);
       row.append(card);
     }
     row.onclick = event => {
       const button = event.target.closest('.manuscript-cover');
-      if (button && !row.inert) openBook(button);
+      if (button && !row.inert) openBook(button.dataset.manuscript,button);
     };
     desk.append(row);
     pile = row;
     return row;
   }
+  async function collectPrevious(row) {
+    if (!row) return;
+    const tab = file.tab.getBoundingClientRect();
+    const cards = [...row.children].filter(card => !card.disabled);
+    if (cards.length) cue('editorialPage');
+    await Promise.all(cards.map((card,index) => {
+      const box=card.getBoundingClientRect();
+      const dx=tab.left+tab.width/2-box.left-box.width/2, dy=tab.top+tab.height/2-box.top-box.height/2;
+      return clock.play(card.animate(reduced() ? [{opacity:1},{opacity:0}] :
+        [{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale(.2)',opacity:0}],
+        {duration:reduced()?65:350,delay:reduced()?0:index*35,easing:'ease-in',fill:'forwards'}));
+    }));
+    row.remove();
+  }
   async function ring() {
-    if (loading || bell.hidden || reviewing || pile) return;
+    if (loading || bell.hidden || bell.disabled || reader || reviewing) return;
     loading = true;
     lock(true);
     phase('manuscripts-delivering');
+    const previous=pile;
     try {
-      const ids = reserve();
-      bell.hidden = true;
+      const ids = retryBatch && state().manuscripts ? state().manuscripts : await reserve();
       cue('editorialBell');
       const cap = desk.querySelector('[data-editorial-prop="PROP-R03-BELL-BUTTON"]');
       const press = clock.play(cap.animate([{transform:'scale(1)'},{transform:'scale(.90)',offset:.36},{transform:'scale(1)'}],
         {duration:reduced() ? 40 : 180}));
+      await collectPrevious(previous);
       const row = layout(ids);
       row.style.visibility = 'hidden';
       await Promise.all([press, ...Array.from(row.querySelectorAll('img'), img => img.decode())]);
@@ -194,24 +227,30 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
         return clock.play(card.animate(frames,{duration:reduced()?110:940,delay:reduced()?0:index*80,
           easing:'ease-in-out',fill:'backwards'}));
       }));
+      retryBatch = false;
       cue('paperAlign');
       phase(stablePhase());
-      say('새로운 원고가 도착했습니다.');
+      say(state().deliveredManuscripts.length===works.size ? notice.textContent : '새로운 원고가 도착했습니다.');
     } catch {
       retry();
     } finally {
       loading = false;
       lock(false);
+      sync();
       focus(pile ? '.manuscript-spread' : '.manuscript-bell');
     }
   }
   function bind(surface) {
     desk = surface;
     station = adoptionStation(desk, {clock, reduced, cue});
-    for (const id of adopted()) station.shelve(byId.get(id));
-    pile = null;
-    reader = null;
-    reviewing = false;
+    for (const id of state().adoptedManuscripts) station.shelve(works.get(id));
+    pile = reader = null;
+    reviewing = retryBatch = loading = false;
+    file=manuscriptFile(desk,{state,turn,openWork:openBook,onClose:()=>turn(null)});
+    notice=document.createElement('p');
+    notice.className='manuscript-exhausted';
+    notice.textContent='모든 원고가 도착했습니다. 열람 원고 파일에서 이전 원고를 다시 확인할 수 있습니다.';
+    desk.append(notice);
     const prop = desk.querySelector('[data-editorial-prop="PROP-R03-BELL"]');
     bell = document.createElement('button');
     bell.type = 'button';
@@ -220,14 +259,19 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     bell.style.cssText = prop.style.cssText;
     bell.onclick = ring;
     desk.append(bell);
-    if (progress()) {
-      const row = layout(progress());
-      bell.hidden = true;
-      if (opened()) openBook(row.querySelector('[data-manuscript="'+opened()+'"]'), true);
+    if (state().manuscripts) {
+      const row = layout(state().manuscripts);
+      file.render();
+      const id=state().openedManuscript;
+      if (id) {
+        const selector=state().filePage !== null ? '[data-file-work="'+id+'"]' : '[data-manuscript="'+id+'"]';
+        openBook(id,desk.querySelector(selector),true);
+      }
       Promise.all(Array.from(row.querySelectorAll('img'), img => img.decode())).catch(() => {
         if (row.isConnected && pile === row && !reader) retry();
       });
     }
+    sync();
     phase(stablePhase());
   }
   return {bind, review, stablePhase};
