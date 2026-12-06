@@ -26,13 +26,15 @@ function readCheckpoint() {
         && saved.beat >= 0 && saved.beat <= seated) {
       const experiment=experimentState(saved.assignment==='done' && saved.letters?.confirmed ? saved.experiment : null);
       const manuscripts = experiment.status === 'complete' ? validBatch(saved.manuscripts) : null;
-      const openedManuscript = manuscripts?.includes(saved.openedManuscript) ? saved.openedManuscript : null;
-      const readManuscripts = manuscripts?.filter(id => Array.isArray(saved.readManuscripts) && saved.readManuscripts.includes(id)) ?? [];
-      return { openedManuscript, readManuscripts, manuscripts, experiment, inside:saved.inside, beat:saved.beat, letters:readerState(saved.assignment==='done' ? saved.letters : null,experiment.status,manuscripts),
+      const adoptedManuscripts = Array.isArray(saved.adoptedManuscripts)
+        ? [...new Set(saved.adoptedManuscripts)].filter(id => manuscripts?.includes(id)) : [];
+      const openedManuscript = manuscripts?.includes(saved.openedManuscript) && !adoptedManuscripts.includes(saved.openedManuscript) ? saved.openedManuscript : null;
+      const readManuscripts = manuscripts?.filter(id => adoptedManuscripts.includes(id) || (Array.isArray(saved.readManuscripts) && saved.readManuscripts.includes(id))) ?? [];
+      return { adoptedManuscripts, openedManuscript, readManuscripts, manuscripts, experiment, inside:saved.inside, beat:saved.beat, letters:readerState(saved.assignment==='done' ? saved.letters : null,experiment.status,manuscripts),
         assignment: saved.beat === seated && statuses.includes(saved.assignment) ? saved.assignment : 'sealed' };
     }
   } catch { /* storage unavailable */ }
-  return { openedManuscript:null, readManuscripts:[], manuscripts:null, experiment:experimentState(null), inside: false, beat: 0, assignment: 'sealed', letters:readerState(null) };
+  return { adoptedManuscripts:[], openedManuscript:null, readManuscripts:[], manuscripts:null, experiment:experimentState(null), inside: false, beat: 0, assignment: 'sealed', letters:readerState(null) };
 }
 
 export function editorial({ state, stage, scene, clock, sound, settings, reduced, lock, isBusy,
@@ -60,10 +62,12 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
       bundled:saved.letters.bundled || next.bundled,arrived:saved.letters.arrived || next.arrived,
       spread:next.spread || saved.letters.spread,
       read:[...next.read,...saved.letters.read],current:next.current},experiment.status,batch);
-    const openedManuscript = batch?.includes(checkpoint.openedManuscript) ? checkpoint.openedManuscript : null;
+    const adoptedManuscripts = [...new Set([...saved.adoptedManuscripts, ...checkpoint.adoptedManuscripts])]
+      .filter(id => batch?.includes(id));
+    const openedManuscript = batch?.includes(checkpoint.openedManuscript) && !adoptedManuscripts.includes(checkpoint.openedManuscript) ? checkpoint.openedManuscript : null;
     const readManuscripts = (batch ?? []).filter(id => saved.readManuscripts.includes(id)
-      || checkpoint.readManuscripts.includes(id) || id === openedManuscript);
-    checkpoint = { inside, letters, experiment, openedManuscript, readManuscripts, manuscripts:batch, beat: Math.max(saved.beat, beat),
+      || checkpoint.readManuscripts.includes(id) || id === openedManuscript || adoptedManuscripts.includes(id));
+    checkpoint = { inside, letters, experiment, adoptedManuscripts, openedManuscript, readManuscripts, manuscripts:batch, beat: Math.max(saved.beat, beat),
       assignment: statuses[Math.max(statuses.indexOf(status), statuses.indexOf(saved.assignment))] };
     try { localStorage.setItem(checkpointKey, JSON.stringify(checkpoint)); } catch { /* play continues in memory */ }
   }
@@ -71,6 +75,14 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   const delivery = manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say,
     progress: () => checkpoint.manuscripts,
     opened: () => checkpoint.openedManuscript,
+    adopted: () => checkpoint.adoptedManuscripts,
+    adopt(id) {
+      if (checkpoint.openedManuscript !== id || checkpoint.adoptedManuscripts.includes(id)) return false;
+      checkpoint.openedManuscript = null;
+      checkpoint.adoptedManuscripts.push(id);
+      commit(seated);
+      return true;
+    },
     remember(id) {
       checkpoint.openedManuscript = id;
       commit(seated);
@@ -90,7 +102,7 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   window.addEventListener('storage', event => {
     if (event.key !== checkpointKey) return;
     const saved = readCheckpoint();
-    if (here() && (String(saved.manuscripts) !== String(checkpoint.manuscripts) || saved.experiment.status !== checkpoint.experiment.status || saved.experiment.option !== checkpoint.experiment.option || (saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
+    if (here() && (String(saved.adoptedManuscripts) !== String(checkpoint.adoptedManuscripts) || String(saved.manuscripts) !== String(checkpoint.manuscripts) || saved.experiment.status !== checkpoint.experiment.status || saved.experiment.option !== checkpoint.experiment.option || (saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
       location.reload();
     } else if (!here()) checkpoint = saved;
   });
