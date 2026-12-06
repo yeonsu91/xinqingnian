@@ -227,3 +227,32 @@
 .post-page[data-stock="LETTER-05"] h2 {text-align:center;margin:.8cqw 0 1.15cqw}
 .post-page[data-stock="LETTER-05"] header:after {content:'';display:block;margin:.67cqw auto 0;width:5.3cqw;border-top:3px double #78836999}
 .post-page[data-stock="LETTER-05"] .post-prose {gap:.45cqw}
+
+/* The wire tool and its register tab stay on the same physical plane as the envelopes. */
+.reader-tools {position:absolute;inset:0;z-index:28;pointer-events:none}
+.reader-tools button,.bundle-hit,.bundle-close {position:absolute;pointer-events:auto;border:0;padding:0;background:transparent}
+.reader-tools [hidden],.bundle-hit[hidden],.bundle-close[hidden] {display:none}
+.reader-clip {touch-action:none;cursor:grab;z-index:2;transition:left .16s ease-out,top .16s ease-out,width .14s,height .14s}
+.reader-clip::before {content:'';position:absolute;inset:3%;background:url('/assets/art/room03/letters/reader-clip.png') center/contain no-repeat;
+  transform:rotate(19deg);filter:drop-shadow(.07cqw .12cqw .075cqw #23190fe6)}
+.reader-clip[data-attached=true]::before {background-image:url('/assets/art/room03/letters/reader-clip-attached.png');transform:rotate(-9deg)}
+.reader-clip:is(:hover,:focus-visible,[aria-pressed=true])::before {filter:drop-shadow(.07cqw .14cqw .08cqw #25190f) drop-shadow(0 0 .2cqw #f6d589)}
+.reader-clip[data-dragging=true] {transition:none;cursor:grabbing}
+.reader-clip[data-dragging=true]::before {background-image:url('/assets/art/room03/letters/reader-clip.png');transform:rotate(9deg);filter:drop-shadow(.23cqw .35cqw .16cqw #261d146e)}
+.reader-tools .clip-dock {cursor:pointer;border-radius:45%;background:radial-gradient(ellipse,#e0c78b24,transparent 66%)}
+.reader-tools .reader-confirm {cursor:pointer;transform:rotate(var(--tilt));color:#45321d;font: .89cqw var(--record-serif,serif);
+  background:#d6bc8f url('/assets/art/room03/assignment/lining.png') center/145% 145%;background-blend-mode:soft-light;
+  border-bottom:1px solid #8b754d;box-shadow:.07cqw .13cqw .15cqw #271b1599;border-radius:0 0 9% 4%}
+.reader-tools .reader-confirm:is(:hover,:focus-visible){color:#2b2116;filter:brightness(1.09)}
+.bound-clip {position:absolute;left:22%;top:-6%;width:1.98cqw;height:3.64cqw;pointer-events:none;transform:rotate(-9deg);filter:drop-shadow(.06cqw .1cqw .06cqw #382a22)}
+.post-array[data-stored=true] button {pointer-events:none}
+.post-array[data-stored=true] .post-lid-wrap {visibility:hidden}
+.post-array[data-stored=true] .post-insert {transform:translateY(-9%)}
+.bundle-hit {z-index:30;cursor:pointer}
+.bundle-close {right:22%;bottom:13%;z-index:29;cursor:pointer;color:#e4d4ad;font:1.9cqw Georgia,serif}
+.experiment-mail {position:absolute;left:3.65%;top:21.5%;width:14%;height:auto;z-index:24;transform:rotate(88deg);
+  filter:drop-shadow(.13cqw .18cqw .13cqw #392a1c99);pointer-events:none}
+.editorial-desk[data-assignment=experiment-inbox] [data-editorial-prop=PROP-R03-INCOMING-TRAY] {filter:drop-shadow(0 0 .32cqw #efd39999) drop-shadow(0 0 .6cqw #eeb56e66)}
+.stage[data-reduced=true] .reader-clip {transition:none}
+
+.post-array[data-stored=false] .bound-clip {top:-16%}
