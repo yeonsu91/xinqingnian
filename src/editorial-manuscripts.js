@@ -1,3 +1,4 @@
+import { adoptionStation } from './editorial-adoption.js';
 import { catalog } from './manuscript-catalog.js';
 import { editorialArt } from './editorial-view.js';
 
@@ -43,8 +44,8 @@ function cover(id) {
   return el;
 }
 
-export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, progress, reserve, opened, remember}) {
-  let desk, bell, pile, reader;
+export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, progress, reserve, opened, remember, adopted, adopt}) {
+  let desk, bell, pile, reader, station;
   let loading = false;
   let reviewing = false;
   const stablePhase = () => reader ? 'manuscript-reading' : pile ? 'manuscripts-spread' : 'manuscripts-ready';
@@ -64,7 +65,7 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     }
   }
   function openBook(button, restore = false) {
-    if (reader || reviewing || loading || !button) return;
+    if (reader || reviewing || loading || !button || button.disabled) return;
     const work = byId.get(button.dataset.manuscript);
     const overlay = document.createElement('div');
     overlay.className = 'manuscript-reader';
@@ -94,6 +95,22 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     const bundle = desk.querySelector('.bundle-hit');
     pile.inert = true;
     if (bundle) bundle.inert = true;
+    station.prepare(overlay, async () => {
+      if (loading || reader !== overlay || !adopt(work.id)) return;
+      loading = true;
+      lock(true);
+      phase('manuscript-stamping');
+      button.disabled = true;
+      try {
+        await station.file(overlay, work);
+      } finally {
+        dismiss();
+        loading = false;
+        lock(false);
+        say(work.title.ko + ' 원고를 채택했습니다.');
+        focus(pile.querySelector(':enabled') ? '.manuscript-cover:enabled' : '.bundle-hit');
+      }
+    });
     desk.append(overlay);
     reader = overlay;
     if (!restore) {
@@ -114,14 +131,18 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
       }
     }
     phase(stablePhase());
-    find('.book-close').onclick = () => {
-      remember(null);
+    function dismiss() {
       reader.remove();
       reader = null;
       pile.inert = false;
       if (bundle) bundle.inert = false;
-      cue('editorialPage');
       phase(stablePhase());
+    }
+    find('.book-close').onclick = () => {
+      if (loading) return;
+      remember(null);
+      dismiss();
+      cue('editorialPage');
       focus('[data-manuscript="'+work.id+'"]');
     };
     focus('.book-close');
@@ -131,7 +152,11 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     row.className = 'manuscript-spread';
     row.tabIndex = -1;
     row.ariaLabel = '새로 도착한 원고 세 편';
-    row.append(...ids.map(cover));
+    for (const id of ids) {
+      const card = cover(id);
+      card.disabled = adopted().includes(id);
+      row.append(card);
+    }
     row.onclick = event => {
       const button = event.target.closest('.manuscript-cover');
       if (button && !row.inert) openBook(button);
@@ -182,6 +207,8 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
   }
   function bind(surface) {
     desk = surface;
+    station = adoptionStation(desk, {clock, reduced, cue});
+    for (const id of adopted()) station.shelve(byId.get(id));
     pile = null;
     reader = null;
     reviewing = false;
