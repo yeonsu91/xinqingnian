@@ -15,6 +15,8 @@ export function manuscriptState(saved = {}) {
   const final = saved.finalManuscripts;
   const finalManuscripts = Array.isArray(final) && final.length === 4 && new Set(final).size === 4
     && final.every(id => deliveredManuscripts.includes(id)) ? [...final] : null;
+  const representativeId = finalManuscripts?.includes(saved.representativeId) ? saved.representativeId : null;
+  const previewOption = representativeId && ['A','B','C'].includes(saved.previewOption) ? saved.previewOption : null;
   const adoptedManuscripts = finalManuscripts ?? [...new Set(Array.isArray(saved.adoptedManuscripts) ? saved.adoptedManuscripts : [])]
     .filter(id => deliveredManuscripts.includes(id)).slice(0,4);
   const vacatedSlots = (manuscripts ?? []).filter(id => adoptedManuscripts.includes(id)
@@ -23,10 +25,10 @@ export function manuscriptState(saved = {}) {
   const filePage = !finalManuscripts && deliveredManuscripts.length && Number.isInteger(saved.filePage)
     ? Math.max(0,Math.min(saved.filePage,Math.ceil(deliveredManuscripts.length/filePageSize)-1)) : null;
   const readable = trayOpen ? adoptedManuscripts : filePage !== null ? deliveredManuscripts : (manuscripts ?? []).filter(id => !vacatedSlots.includes(id));
-  const openedManuscript = readable.includes(saved.openedManuscript) ? saved.openedManuscript : null;
+  const openedManuscript = !representativeId && readable.includes(saved.openedManuscript) ? saved.openedManuscript : null;
   const readManuscripts = deliveredManuscripts.filter(id => adoptedManuscripts.includes(id) || id === openedManuscript
     || (Array.isArray(saved.readManuscripts) && saved.readManuscripts.includes(id)));
-  return { deliveredManuscripts, manuscripts, adoptedManuscripts, vacatedSlots, filePage, openedManuscript, readManuscripts, trayOpen, finalManuscripts };
+  return { deliveredManuscripts, manuscripts, adoptedManuscripts, vacatedSlots, filePage, openedManuscript, readManuscripts, trayOpen, finalManuscripts, representativeId, previewOption };
 }
 
 function shuffled(items) {
