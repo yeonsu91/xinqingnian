@@ -2,27 +2,31 @@ import { letters } from './reader-letter-text.js';
 import { editorialArt } from './editorial-view.js';
 import { place } from './art.js';
 
-const positions = [[485,274], [817,267], [1149,277], [650,619], [986,616]];
-const rotations = [-3, 1, 3, -2, 2];
+// Logical desktop coordinates and the physical dimensions of each envelope.
+const envelopes = [
+  { box: [469,305,294,167], turn: -4 },
+  { box: [825,292,256,184], turn: 1.5 },
+  { box: [1156,312,279,157], turn: -1.4 },
+  { box: [651,610,253,177], turn: -2 },
+  { box: [982,613,307,162], turn: 3.2 },
+];
 const ids = letters.map(letter => letter.id);
 export function readerState(raw) {
   const spread = raw?.spread === true;
   const read = ids.filter(id => spread && Array.isArray(raw.read) && raw.read.includes(id));
   return { spread, read, current: read.includes(raw?.current) ? raw.current : null };
 }
-const assets = editorialArt + 'letters/';
-export const readerImages = ['envelope','lid','front'].map(file => assets + file + '.png');
-const image = (name, url) => '<img class="post-' + name + '" alt="" draggable="false" src="' + url + '.png">';
 const stationery = editorialArt + 'assignment/';
+export const readerImages = ['sheet','folded','seal','seal-released'].map(name => stationery + name + '.png');
 function envelope(letter) {
-  return image('base', assets+'envelope') + image('lid', assets+'lid') +
-    image('insert', stationery+'folded') + image('front', assets+'front') +
-    image('closed',assets+'envelope') + image('wax',stationery+'seal') +
-    image('released',stationery+'seal-released') +
-    '<small lang="en">LETTER ' + letter.id.slice(-2) + '</small>';
+  return `<i class="post-base"></i><i class="post-lid-wrap"><i class="post-lid"></i></i>
+    <img class="post-insert" alt="" draggable="false" src="${stationery}folded.png">
+    <i class="post-front"></i><i class="post-closed"><i class="post-lid"></i></i>
+    <i class="post-wax"></i><i class="post-released"></i>
+    <small lang="en">LETTER ${letter.id.slice(-2)}</small>`;
 }
 function paper(letter) {
-  return `<article class="post-page commission-page" role="dialog" aria-labelledby="post-heading">
+  return `<article class="post-page commission-page" data-stock="${letter.id}" role="dialog" aria-labelledby="post-heading">
     <div class="post-copy commission-copy"><header><span lang="zh-Hant">讀者來信</span><small lang="en"> / LETTER ${letter.id.slice(-2)}</small></header>
     <h2 id="post-heading">${letter.heading}</h2>
     <div class="post-prose">${letter.paragraphs.map(p=>'<p>'+p+'</p>').join('')}</div>
@@ -48,7 +52,7 @@ export function readerLetters({scene, clock, reduced, cue, lock, phase, focus, p
       const node = document.createElement('button');
       node.type = 'button';
       node.dataset.letter = letter.id;
-      node.style.cssText = place([...positions[i],260,227]) + ';--turn:'+rotations[i]+'deg';
+      node.style.cssText = place(envelopes[i].box) + ';--turn:'+envelopes[i].turn+'deg';
       node.dataset.read = String(progress().read.includes(letter.id));
       node.ariaLabel = letter.id + ' ' + letter.heading;
       node.innerHTML = envelope(letter);
@@ -65,13 +69,13 @@ export function readerLetters({scene, clock, reduced, cue, lock, phase, focus, p
     cue('editorialPage');
     try {
       await Promise.all(Array.from(row().children, (node,i) => {
-        const [x,y] = positions[i];
-        const shift = (dx,dy,k,angle) => 'translate('+dx/260*100+'%,'+dy/227*100+'%) scale('+k+') rotate('+angle+'deg)';
+        const { box:[x,y,w,h], turn } = envelopes[i];
+        const shift = (dx,dy,k,angle) => 'translate('+dx/w*100+'%,'+dy/h*100+'%) scale('+k+') rotate('+angle+'deg)';
         return motion(node, [
           { transform:shift(74-x,104+22*(4-i)-y,.79,0) },
           { transform:shift(76-x,80+18*(4-i)-y,.84,-2),offset:.208 },
-          { transform:shift(-15,7,1.03,rotations[i]-2),offset:.74+i*.012 },
-          { transform:'rotate('+rotations[i]+'deg)' },
+          { transform:shift(-15,7,1.03,turn-2),offset:.74+i*.012 },
+          { transform:'rotate('+turn+'deg)' },
         ],1200);
       }));
       cue('paperAlign');
@@ -104,7 +108,7 @@ export function readerLetters({scene, clock, reduced, cue, lock, phase, focus, p
         await motion(node.querySelector('.post-wax'),[{opacity:1},{opacity:0}],110);
         node.dataset.read = 'true';
         cue('editorialPage');
-        await motion(node.querySelector('.post-lid'),[{transform:'scaleY(1)'},{transform:'scaleY(-.53)'}],170);
+        await motion(node.querySelector('.post-lid-wrap'),[{transform:'scaleY(1)'},{transform:'scaleY(-.62)'}],170);
         cue('assignmentSlide');
         await motion(node.querySelector('.post-insert'),[{transform:'translateY(0)'},{transform:'translateY(-65%)'}],180);
       }
