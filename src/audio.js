@@ -21,6 +21,7 @@ const clips = {
   stamp: ['stamp.m4a', 0.63],
   shut: ['shut.m4a', 0.53],
   unlock: ['unlock.m4a', 0.46],
+  editorialBell: ['editorial-bell.wav', .36],
   editorialType: ['type.m4a', .14, .95, { cutoff: 1800, pan: .28 }],
   editorialPage: ['paper.m4a', .20, .92, { cutoff: 2100, pan: .12 }],
   assignmentSeal: ['paper-align.wav', .17, 1.18],

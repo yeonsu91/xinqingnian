@@ -309,3 +309,31 @@
 .experiment-papers,.proof-setting p,.task-instruction .commission-body {font-family:'Experiment K','Source Han Serif K',serif}
 .experiment-papers [lang=zh-Hant],.task-instruction [lang=zh-Hant] {font-family:'Experiment TC','Source Han Serif TC',serif}
 .task-option strong,.proof-title p,.task-slip,.proof-confirm,.task-instruction h2 {font-family:MaruBuri,'Experiment K',serif}
+
+/* The cover faces stay blind until the later reading task. */
+.manuscript-bell {border-radius:50%}
+.manuscript-bell[hidden],.manuscript-spread[hidden] {display:none}
+.editorial-desk:has(.manuscript-bell:not([hidden])) [data-editorial-prop=PROP-R03-BELL] {
+  filter:drop-shadow(0 0 .32cqw #ebc983b0)
+}
+.manuscript-spread {
+  position:absolute;left:25%;top:20%;width:50%;height:60%;z-index:35;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5625cqw;align-items:stretch;
+}
+.manuscript-spread:focus {outline:none}
+.manuscript-cover {
+  position:relative;box-sizing:border-box;min-width:0;padding:1.15cqw .95cqw 1.6cqw;
+  display:flex;flex-direction:column;align-items:stretch;color:#392d20;
+  background:linear-gradient(105deg,#bfa57828,transparent 12%,#99794b10),
+    url('/assets/art/room03/assignment/sheet.png') center/100% 100% no-repeat,#efe4ca;
+  border:1px solid #bfac87;box-shadow:1px 2px #c5b28f,2px 4px #ded1af,.23cqw .4cqw .55cqw #16150eb0;
+  rotate:-1deg;
+}
+.manuscript-cover:nth-child(2) {rotate:.6deg}
+.manuscript-cover:nth-child(3) {rotate:-.45deg}
+.manuscript-cover img {display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
+.manuscript-cover p {margin:1.3cqw .12cqw 0;font:1.25cqw/1.55 var(--serif);word-break:keep-all}
+.manuscript-cover small {
+  margin:auto .12cqw 0;padding-top:.65cqw;border-top:1px solid #ac9774;
+  color:#66533f;font:.83cqw/1.4 var(--paper);overflow-wrap:anywhere;
+}

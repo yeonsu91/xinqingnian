@@ -28,10 +28,10 @@ function instructionPage() {
     '</div><footer><span lang="zh-Hant">'+instruction.signature+'</span></footer><button type="button" aria-label="업무 지시서 닫기">×</button></div></article></div>';
 }
 
-export function editorialExperiment({clock,lock,phase,focus,cue,reduced,progress,save}) {
+export function editorialExperiment({delivery,clock,lock,phase,focus,cue,reduced,progress,save}) {
   let desk,inbox,mail,bundle,work;
   const find=s=>desk.querySelector(s);
-  const stablePhase=()=>({inbox:'tarantella-ready',instruction:'tarantella-instruction',work:'tarantella-work',complete:'manuscripts-ready'})[progress().status];
+  const stablePhase=()=>({inbox:'tarantella-ready',instruction:'tarantella-instruction',work:'tarantella-work',complete:delivery.stablePhase()})[progress().status];
   const animate=(node,frames,ms)=>clock.play(node.animate(frames,{duration:reduced()?Math.max(1,ms*.16):ms,easing:'ease-in-out',fill:'both'}));
   const setState=(status,option=progress().option)=>save(experimentState({status,option}));
   function renderChoice() {
@@ -118,14 +118,15 @@ export function editorialExperiment({clock,lock,phase,focus,cue,reduced,progress
       await Promise.all([...work.children].map(p=>animate(p,[{transform:'none',opacity:1},{transform:folded(p,n,.23),opacity:0}],450)));
       work.remove();work=null;await openFlap(n,true);
       cue('assignmentSlide');await animate(n,[{transform:'none'},{transform:'translateX(-390%) rotate(-6deg)'}],500);
-    }finally{n.remove();lock(false);phase(stablePhase());focus('.bundle-hit');}
+    }finally{n.remove();delivery.bind(desk);lock(false);focus('.manuscript-bell');}
   }
   function bind(surface,target,envelope,stored) {
     desk=surface;inbox=target;mail=envelope;bundle=stored;work=null;
     inbox.onclick=open;
     if(progress().status!=='inbox'){
       clearInbox();
-      if(progress().status!=='complete')mountPapers();
+      if(progress().status==='complete')delivery.bind(desk);
+      else mountPapers();
       if(progress().status==='instruction')showInstruction();
     }
     phase(stablePhase());
@@ -133,6 +134,7 @@ export function editorialExperiment({clock,lock,phase,focus,cue,reduced,progress
   function review(active) {
     inbox.hidden=active || progress().status!=='inbox';
     if(work)work.hidden=active;
+    if(progress().status==='complete')delivery.review(active);
   }
   return {bind,review,stablePhase};
 }
