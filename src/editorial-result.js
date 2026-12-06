@@ -18,7 +18,7 @@ function plate(item) {
   return img;
 }
 
-export function showIssueResult(desk,result) {
+export function showIssueResult(desk,result,prepare) {
   const lead = result.items.find(item=>item.id===result.representativeId);
   const report = document.createElement('article');
   report.className = 'issue-result';
@@ -31,7 +31,7 @@ export function showIssueResult(desk,result) {
     +'<section class="result-entry result-delivery"><h4>나의 전달 방식</h4><strong></strong><p></p></section>'
     +'<section class="result-entry result-world"><h4>내가 발견한 세계</h4><ol></ol></section>'
     +'<section class="result-entry result-story"><h4>내가 전하고 싶은 이야기</h4><strong></strong><p></p></section>'
-    +'<footer><button type="button" disabled title="발행 준비는 다음 제작 단계에서 열립니다">발행 준비하기</button></footer></section>';
+    +'<footer><button type="button" class="press-prepare">발행 준비하기</button></footer></section>';
   const set=(selector,value)=>{report.querySelector(selector).textContent=value;};
   const [plateId,motif] = profilePlates.get(result.profile);
   const portrait = new Image();
@@ -66,5 +66,9 @@ export function showIssueResult(desk,result) {
     }
     list.append(card);
   }
+  const button = report.querySelector('.press-prepare');
+  if (prepare) button.onclick = prepare;
+  else button.remove();
   desk.append(report);
+  return report;
 }

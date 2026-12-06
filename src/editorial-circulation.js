@@ -10,7 +10,8 @@ const validBatch = ids => Array.isArray(ids) && ids.length === 3 && new Set(ids)
 
 const validOption = key => ['A','B','C'].includes(key);
 
-export function proofPhase({representativeId,editingId,issueResult}) {
+export function proofPhase({representativeId,editingId,issueResult,bundleStage}) {
+  if (bundleStage==='ready') return 'bundle-ready';
   if (issueResult) return 'issue-result';
   if (!representativeId) return null;
   if (!editingId) return 'issue-editing';
@@ -37,6 +38,7 @@ export function manuscriptState(saved = {}) {
     editingId = finalManuscripts.includes(saved.editingId) ? saved.editingId : null;
   }
   const issueResult = savedIssue(saved.issueResult,finalManuscripts,representativeId,confirmedEdits);
+  const bundleStage = issueResult && ['ready','collected'].includes(saved.bundleStage) ? saved.bundleStage : null;
   if (issueResult) editingId = null;
   const previewOption = editingId && validOption(saved.previewOption) ? saved.previewOption : null;
   const adoptedManuscripts = finalManuscripts ?? [...new Set(Array.isArray(saved.adoptedManuscripts) ? saved.adoptedManuscripts : [])]
@@ -50,7 +52,7 @@ export function manuscriptState(saved = {}) {
   const openedManuscript = !representativeId && readable.includes(saved.openedManuscript) ? saved.openedManuscript : null;
   const readManuscripts = deliveredManuscripts.filter(id => adoptedManuscripts.includes(id) || id === openedManuscript
     || (Array.isArray(saved.readManuscripts) && saved.readManuscripts.includes(id)));
-  return { deliveredManuscripts, manuscripts, adoptedManuscripts, vacatedSlots, filePage, openedManuscript, readManuscripts, trayOpen, finalManuscripts, representativeId, confirmedEdits, editingId, previewOption, issueResult };
+  return { deliveredManuscripts, manuscripts, adoptedManuscripts, vacatedSlots, filePage, openedManuscript, readManuscripts, trayOpen, finalManuscripts, representativeId, confirmedEdits, editingId, previewOption, issueResult, bundleStage };
 }
 
 function shuffled(items) {

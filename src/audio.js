@@ -25,6 +25,7 @@ const clips = {
   editorialType: ['type.m4a', .14, .95, { cutoff: 1800, pan: .28 }],
   editorialPage: ['paper.m4a', .20, .92, { cutoff: 2100, pan: .12 }],
   assignmentSeal: ['paper-align.wav', .17, 1.18],
+  bindingPull: ['paper-align.wav', .19, .78, {cutoff:2200,pan:0}],
   assignmentSlide: ['folder.m4a', .20, 1.1],
   assignmentUnfold: ['paper.m4a', .26, .96],
   editorialChair: ['drawer-slide.wav', .36, .76],

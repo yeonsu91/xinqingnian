@@ -87,6 +87,17 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
     try { sessionStorage.setItem(pendingKey,token); } catch { /* in-memory play */ }
     const apply = () => {
       const latest=currentCollection(readCheckpoint());
+      if (intent.action==='prepare-bundle' || intent.action==='collect-bundle') {
+        if (!latest.issueResult) return false;
+        if (intent.action==='prepare-bundle') {
+          if (latest.bundleStage) return false;
+          saveCollection({bundleStage:'ready'});
+        } else {
+          if (latest.bundleStage!=='ready') return false;
+          commit(seated,false,'done',checkpoint.letters,checkpoint.experiment,{bundleStage:'collected'});
+        }
+        return true;
+      }
       if (latest.issueResult) return false;
       if (intent.action === 'finish-issue') {
         const final = latest.finalManuscripts;
@@ -163,6 +174,8 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
     remember(id, filePage = checkpoint.filePage) {
       saveCollection({openedManuscript:id,filePage});
     },
+    advanceBundle(action) {return perform({action});},
+    exitWithBundle:()=>leave({completed:true}),
     completeIssue() {
       const {finalManuscripts:ids, representativeId:lead, confirmedEdits} = checkpoint;
       return perform({action:'finish-issue',ids,lead,options:ids.map(id=>confirmedEdits[id] ?? null)});
@@ -188,7 +201,7 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   window.addEventListener('storage', event => {
     if (event.key !== checkpointKey) return;
     const saved = readCheckpoint();
-    if (here() && (!!saved.issueResult !== !!checkpoint.issueResult || saved.representativeId !== checkpoint.representativeId || saved.editingId !== checkpoint.editingId || JSON.stringify(saved.confirmedEdits) !== JSON.stringify(checkpoint.confirmedEdits) || String(saved.finalManuscripts) !== String(checkpoint.finalManuscripts) || String(saved.adoptedManuscripts) !== String(checkpoint.adoptedManuscripts) || String(saved.manuscripts) !== String(checkpoint.manuscripts) || saved.experiment.status !== checkpoint.experiment.status || saved.experiment.option !== checkpoint.experiment.option || (saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
+    if (here() && (saved.bundleStage !== checkpoint.bundleStage || !!saved.issueResult !== !!checkpoint.issueResult || saved.representativeId !== checkpoint.representativeId || saved.editingId !== checkpoint.editingId || JSON.stringify(saved.confirmedEdits) !== JSON.stringify(checkpoint.confirmedEdits) || String(saved.finalManuscripts) !== String(checkpoint.finalManuscripts) || String(saved.adoptedManuscripts) !== String(checkpoint.adoptedManuscripts) || String(saved.manuscripts) !== String(checkpoint.manuscripts) || saved.experiment.status !== checkpoint.experiment.status || saved.experiment.option !== checkpoint.experiment.option || (saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
       location.reload();
     } else if (!here()) checkpoint = saved;
     else if (saved.representativeId && saved.previewOption !== checkpoint.previewOption) {
@@ -420,10 +433,20 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   }
 
   async function restore() {
-    if (!allowed() || !checkpoint.inside || state.screen !== 'archive') return false;
+    if (!allowed() || state.screen !== 'archive') return false;
     let pending;
     try { pending=JSON.parse(sessionStorage.getItem(pendingKey)); } catch { /* storage unavailable */ }
-    if (pending && checkpoint.experiment.status === 'complete') await perform(pending);
+    if (pending && checkpoint.inside && checkpoint.experiment.status === 'complete') {
+      await perform(pending);
+      if (!unsaved) checkpoint=readCheckpoint();
+    }
+    // Recover a pickup interrupted between the editorial save and the archive return.
+    if (checkpoint.bundleStage==='collected' && !state.archiveReturn) {
+      lock(true);
+      try { return await returnToArchive({room:'03',completed:true}); }
+      finally { lock(false); }
+    }
+    if (!checkpoint.inside) return false;
     lock(true);
     const layout = checkpoint.beat === seated ? await prepareDesk().catch(() => null) : null;
     if (!layout && !(await loadImage(editorialFront).then(() => true, () => false))) {

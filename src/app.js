@@ -1,4 +1,5 @@
 import {epiloguePlayer} from './epilogue.js';
+import { archiveReturnIndex } from './archive-lighting.js';
 import { archiveReturn } from './archive-return.js';
 import { editorial } from './editorial.js';
 import { investigation } from './investigation.js';
@@ -83,6 +84,16 @@ function paintArchive(reveal = false, transition) {
   ensureRoom();
   roomThree.warm();
 }
+
+// A second tab can collect the packet while this one is looking at the facade.
+window.addEventListener('storage', event => {
+  if (event.key !== 'new-youth-archive:v1' || stage.dataset.screen !== 'archive') return;
+  let next;
+  try { next = JSON.parse(event.newValue)?.archiveReturn; } catch { return; }
+  if (archiveReturnIndex(next) <= archiveReturnIndex(state.archiveReturn)) return;
+  state.archiveReturn = next;
+  paintArchive();
+});
 
 function resetRoomView() {
   typingCancel?.();
@@ -361,7 +372,7 @@ scene.addEventListener('click', event => {
   else if (button?.dataset.door === '01') enterRoom();
   else if (button?.dataset.door === '02') {
     roomTwo.enter();
-  } else if (button?.dataset.door === '03' && button.dataset.mode === 'lit') roomThree.enter();
+  } else if (button?.dataset.door === '03' && ['lit','opened'].includes(button.dataset.mode)) roomThree.enter();
   else if (stage.dataset.screen === 'editorial') {
     if (button?.matches('[data-editorial-seat]')) roomThree.sit();
     else if (button?.matches('[data-editorial-back]')) roomThree.leave();

@@ -22,17 +22,25 @@ export function exteriorMarkup() {
 }
 
 export function archiveMarkup(completed, reveal, epilogue, lastReturn, transition) {
+  const editorialDone = !!lastReturn;
+  const modes = {
+    '01': completed && !reveal ? 'opened' : 'lit',
+    '02': roomRevealed(epilogue) ? 'opened' : completed && !reveal ? 'lit' : 'locked',
+    '03': editorialDone ? 'opened' : nextRoomLit(epilogue) ? 'lit' : 'locked',
+    '04': editorialDone ? 'lit' : 'locked',
+  };
   const rooms = doors.map(({ id, name, box, light }) => {
-    const mode = id === '01'
-      ? completed && !reveal ? 'opened' : 'lit'
-      : id==='02'&&roomRevealed(epilogue)?'opened':id==='03'&&nextRoomLit(epilogue)?'lit':id==='02'&&completed&&!reveal?'lit':'locked';
-    const label = mode === 'opened' ? '완료, 재방문 가능' : mode === 'lit' ? '입장 가능' : '미개방';
+    const mode = modes[id] ?? 'locked';
+    const printEntrance = id==='04' && mode==='lit';
+    const label = printEntrance ? '점등, 인쇄소 제작 예정' : mode === 'opened' ? '완료, 재방문 가능' : mode === 'lit' ? '입장 가능' : '미개방';
     return `
       <button type="button" class="door" data-door="${id}" data-mode="${mode}"
           style="${place(box)}"
-          aria-label="${id} ${name}, ${label}" ${mode === 'locked' ? 'disabled' : ''}>
+          aria-label="${id} ${name}, ${label}" ${mode === 'locked' || printEntrance ? 'disabled' : ''}>
         ${id === '01' ? `<img class="cutaway" src="${artFiles.cutaway}" alt="" draggable="false">` : ''}
         ${id==='02'&&epilogue?`<img class="cutaway" src="${artFiles.roomTwoCutaway}" alt="" draggable="false">`:''}
+        ${id==='03'&&editorialDone?'<img class="cutaway editorial-cutaway" src="/assets/art/room03/bg_r03_editorial_v02.png" alt="" draggable="false">':''}
+        ${printEntrance?'<i class="door-light editorial-light" aria-hidden="true"></i>':''}
         ${id==='03'&&epilogue?'<i class="door-light editorial-light" aria-hidden="true"></i>':''}
         ${light ? `<img class="door-light" src="${light}" alt="" draggable="false">` : ''}
         <span class="door-mark" aria-hidden="true"><span>${id}</span><strong>${name}</strong></span>

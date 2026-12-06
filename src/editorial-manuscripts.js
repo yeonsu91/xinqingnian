@@ -1,4 +1,4 @@
-import { showIssueResult } from './editorial-result.js';
+import { publicationDesk } from './editorial-bundle.js';
 import { adoptionStation } from './editorial-adoption.js';
 import { representativeProof } from './editorial-proof.js';
 import { editorialTray } from './editorial-tray.js';
@@ -26,8 +26,8 @@ function cover(id) {
   return el;
 }
 
-export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, state, reserve, remember, adopt, viewTray, withdraw, finalize, selectRepresentative, editProof, completeIssue}) {
-  let desk, bell, pile, reader, station, file, notice, tray, proof;
+export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say, state, reserve, remember, adopt, viewTray, withdraw, finalize, selectRepresentative, editProof, completeIssue, advanceBundle, exitWithBundle}) {
+  let desk, bell, pile, reader, station, file, notice, tray, proof, publication;
   let loading = false, reviewing = false, retryBatch = false;
   const stablePhase = () => proofPhase(state()) ?? (reader ? 'manuscript-reading' : state().finalManuscripts ? 'manuscripts-finalized'
     : state().trayOpen ? 'adopted-tray' : state().filePage !== null ? 'manuscript-file'
@@ -158,10 +158,9 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     try {
       if (!await completeIssue()) return;
       sync();
-      showIssueResult(desk,state().issueResult);
+      publication.show();
       cue('assignmentUnfold');
       say('최종 편집을 완료했습니다.');
-      focus('#result-name');
     } finally {
       loading = false;
       lock(false);
@@ -371,6 +370,7 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
   }
   function bind(surface) {
     desk = surface;
+    publication = publicationDesk(desk,{state,advance:advanceBundle,exit:exitWithBundle,clock,reduced,cue,phase,lock,focus});
     station = adoptionStation(desk, {clock, reduced, cue});
     for (const id of state().adoptedManuscripts) station.shelve(works.get(id));
     pile = reader = null;
@@ -409,8 +409,7 @@ export function manuscriptDelivery({clock, reduced, phase, lock, cue, focus, say
     sync();
     phase(stablePhase());
     if (state().issueResult) {
-      showIssueResult(desk,state().issueResult);
-      focus('#result-name');
+      publication.show();
     } else if (state().editingId) {
       proof.show(state().editingId);
       focus(state().previewOption ? '.rep-option[aria-pressed="true"]' : '.rep-option');
