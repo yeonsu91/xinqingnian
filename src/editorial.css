@@ -134,24 +134,96 @@
 .commission-page:has(.commission-fold) {background:linear-gradient(to bottom,transparent 50%,#eee0c4 50%);box-shadow:none}
 .commission-page:has(.commission-fold):before {display:none}
 
+/* Envelope folds are cut from the same paper texture as the unfolded sheet. */
 .post-array {position:absolute;inset:0;z-index:26;pointer-events:none}
-.post-array button {position:absolute;border:0;padding:0;background:transparent;pointer-events:auto;cursor:pointer;
-  transform:rotate(var(--turn));filter:drop-shadow(.12cqw .22cqw .17cqw #211a1399)}
+.post-array button {
+  position:absolute;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;
+  transform:rotate(var(--turn));filter:drop-shadow(.08cqw .18cqw .13cqw #211a1399);
+  --edge:polygon(0 .7%,99.8% 0,100% 99.3%,.4% 100%);
+  --lid:polygon(0 0,100% 0,100% 3%,53% 58%,50% 60%,47% 58%,0 4%);
+  --point:58%;--wax-tone:sepia(.1);--stock:#d8bd92;
+}
 .post-array button:focus-visible {outline:0;filter:drop-shadow(0 0 .22cqw #ebcd8c) drop-shadow(.12cqw .22cqw .17cqw #211a1399)}
-.post-array img {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.post-array small {position:absolute;right:10%;bottom:12%;font:.64cqw var(--record-typewriter);color:#71563a;letter-spacing:.08em}
-.post-array .post-wax,.post-array .post-released {transform:translate(2%,9%) scale(.81)}
-.post-array .post-insert {width:90%;height:81%;inset:4% 5% auto;transform:translateY(-17%);filter:drop-shadow(.07cqw .08cqw .07cqw #38231866)}
-.post-lid {transform-origin:50% 1%;transform:scaleY(-.53);filter:brightness(.92)}
-.post-array button[data-read=false] :is(.post-lid,.post-insert,.post-released) {visibility:hidden}
+.post-array button > i,.post-array .post-lid {display:block;position:absolute;inset:0;pointer-events:none}
+.post-base,.post-front,.post-lid {
+  background-color:var(--stock);
+  background-image:url('/assets/art/room03/assignment/lining.png');
+  background-blend-mode:soft-light;background-size:135% 145%;
+}
+.post-base {clip-path:var(--edge);box-shadow:inset .08cqw .08cqw .09cqw #fff7e3aa,inset -.07cqw -.11cqw .13cqw #74553970}
+.post-front {
+  clip-path:polygon(0 2%,48% 55%,51% 55%,100% 2%,99.8% 99.5%,0 100%);
+  background-image:linear-gradient(147deg,transparent 49.4%,#8b6a433d 49.8%,#fff5d04d 50.2%,transparent 50.6%),
+    linear-gradient(33deg,transparent 49.4%,#8b6a433d 49.8%,#fff5d04d 50.2%,transparent 50.6%),url('/assets/art/room03/assignment/lining.png');
+  background-size:52% 60%,52% 60%,127% 137%;background-position:left bottom,right bottom,center;background-repeat:no-repeat;
+  background-blend-mode:normal,normal,soft-light;
+}
+.post-lid-wrap,.post-closed {filter:drop-shadow(.02cqw .1cqw .08cqw #513a2666)}
+.post-lid-wrap {transform-origin:50% 1%;transform:scaleY(-.62)}
+.post-lid-wrap .post-lid {filter:brightness(.92)}
+.post-lid {clip-path:var(--lid);background-position:40% 20%}
+.post-array .post-insert {position:absolute;inset:6% 5% auto;width:90%;height:82%;transform:translateY(-20%) rotate(-1deg);filter:drop-shadow(.04cqw .09cqw .06cqw #38231855)}
+.post-array .post-wax,.post-array .post-released {inset:var(--point) auto auto 50%;width:2.08cqw;height:2.08cqw;
+  margin:-1.04cqw;background:url('/assets/art/room03/assignment/seal.png') 51% 56% / 490% 340% no-repeat;
+  filter:var(--wax-tone) drop-shadow(.03cqw .07cqw .035cqw #57371b66);transform:rotate(var(--seal-turn,0deg))}
+.post-array .post-released {background-image:url('/assets/art/room03/assignment/seal-released.png');transform:translateY(.12cqw) rotate(12deg)}
+.post-array small {position:absolute;bottom:10%;right:6%;font:.59cqw var(--record-typewriter);letter-spacing:.11em;color:#564b3b}
+.post-array button[data-read=false] :is(.post-lid-wrap,.post-insert,.post-released),
 .post-array button[data-read=true] :is(.post-closed,.post-wax) {visibility:hidden}
-.post-array button[data-read=true] .post-base {filter:brightness(.84)}
+.post-array button[data-letter="LETTER-01"] {--stock:#e8d2ab;--wax-tone:saturate(.65);--seal-turn:-10deg}
+.post-array button[data-letter="LETTER-01"] .post-base {border-left:.35cqw solid transparent;border-image:repeating-linear-gradient(150deg,#8a5550 0 .46cqw,#ddcfb7 .46cqw .82cqw,#546e71 .82cqw 1.24cqw,#ddcfb7 1.24cqw 1.55cqw) 5}
+.post-array button[data-letter="LETTER-02"] {--stock:#e9d5ce;--point:46%;--lid:polygon(0 0,100% 0,98% 10%,81% 31%,57% 46%,50% 48%,43% 46%,19% 31%,2% 10%);--wax-tone:hue-rotate(-15deg) saturate(.6)}
+.post-array button[data-letter="LETTER-02"] small {left:8%;right:auto}
+.post-array button[data-letter="LETTER-03"] {--stock:#d1d8cd;--point:35%;--lid:polygon(0 0,100% 0,98% 30%,95% 35%,5% 35%,2% 30%);--wax-tone:hue-rotate(152deg) saturate(.36);--seal-turn:19deg}
+.post-array button[data-letter="LETTER-03"] small {bottom:12%;border-bottom:1px solid #7b8781}
+.post-array button[data-letter="LETTER-04"] {--stock:#d5b78c;--point:65%;--lid:polygon(0 0,100% 0,98% 9%,52% 65%,49% 67%,2% 8%);--wax-tone:sepia(.65) saturate(.8);--seal-turn:31deg}
+.post-array button[data-letter="LETTER-04"] small {left:7%;right:auto;transform:rotate(-4deg)}
+.post-array button[data-letter="LETTER-05"] {--stock:#dfdbc2;--point:45%;--lid:polygon(0 0,100% 0,98% 10%,70% 43%,65% 45%,35% 45%,30% 43%,2% 10%);--wax-tone:hue-rotate(58deg) saturate(.48);--seal-turn:-22deg}
+
+.post-base:after {content:'';position:absolute;inset:0;box-shadow:inset .12cqw .09cqw .18cqw #fff6cd66,inset -.12cqw -.17cqw .22cqw #6e523b60}
+.post-array button[data-letter="LETTER-05"] .post-front {border-bottom:3px double #79837585}
+.post-array button[data-letter="LETTER-02"] .post-lid-wrap .post-lid {background-image:repeating-linear-gradient(92deg,#ab87801e 0 1px,transparent 1px .23cqw),url('/assets/art/room03/assignment/lining.png')}
 @font-face {font-family:'Reader K';src:url('/assets/fonts/reader-letter-k.woff2') format('woff2')}
 @font-face {font-family:'Reader TC';src:url('/assets/fonts/reader-letter-tc.woff2') format('woff2')}
-.post-page {width:39%;height:85%;font-family:'Reader K',var(--paper)}
-.post-copy {padding:7% 9% 7.2%;justify-content:flex-start}
-.post-copy header {text-align:left;border-bottom:1px solid #ad9876;padding-bottom:1cqw}
-.post-copy header [lang="zh-Hant"] {font-family:'Reader TC',var(--han)}
-.post-copy h2 {font:500 1.86cqw/1.42 MaruBuri,'Reader K',serif;letter-spacing:-.025em;margin:1.5cqw 0}
-.post-prose {display:grid;gap:.76cqw;font-size:1.28cqw;line-height:1.62}
-.post-copy footer {margin-top:auto;text-align:right;padding-top:1cqw;color:#5b4431}
+@font-face {font-family:'Reader Pen';src:url('/assets/fonts/reader-nanumpenscript.woff2') format('woff2')}
+@font-face {font-family:'Reader Pencil';src:url('/assets/fonts/reader-gaegu.woff2') format('woff2')}
+.post-page {width:58%;height:66%;--ink:#443b30;--rule:#7e8b81;--tint:#fff9e9;
+  color:var(--ink);background-color:var(--tint);background-blend-mode:multiply;font-family:'Reader K',var(--paper)}
+.post-page:before {background:linear-gradient(90deg,transparent 49.5%,#9c79591a 49.96%,#fff9ee75 50.12%,transparent 50.7%);pointer-events:none}
+.post-copy {padding:4.1% 7% 3.7%;justify-content:flex-start}
+.post-copy header {text-align:left;border:0;padding:0;line-height:1.1}
+.post-copy header [lang="zh-Hant"] {font:1.04cqw 'Reader TC',var(--han);color:var(--rule);letter-spacing:.18em}
+.post-copy header small {font-size:.68cqw;color:var(--rule)}
+.post-copy h2 {font:500 1.80cqw/1.3 MaruBuri,'Reader K',serif;letter-spacing:-.03em;margin:1.3cqw 0 1.15cqw}
+.post-prose {display:grid;gap:.64cqw;font:1.33cqw/1.62 'Reader K',var(--paper)}
+.post-copy footer {margin-top:auto;text-align:right;padding-top:.65cqw;color:var(--ink);font-size:1.20cqw}
+.post-copy button:focus-visible {text-decoration:underline;outline:0}
+.post-page[data-stock="LETTER-01"] {--rule:#607477;--tint:#fbf1d6}
+.post-page[data-stock="LETTER-01"] .post-copy {margin-left:1.12cqw;padding-left:4.15cqw;
+  border-left:.28cqw solid transparent;border-image:repeating-linear-gradient(155deg,#81908a 0 .6cqw,transparent .6cqw 1.15cqw,#ad7766 1.15cqw 1.75cqw,transparent 1.75cqw 2.3cqw) 3}
+.post-page[data-stock="LETTER-01"] header {align-self:flex-start;padding:.35cqw .65cqw;border:1px solid #81908a85;transform:rotate(-2deg)}
+.post-page[data-stock="LETTER-02"] {width:55%;height:70%;--ink:#503d40;--tint:#fff3ee;--rule:#987476}
+.post-page[data-stock="LETTER-02"] header {text-align:right;margin-right:1.4cqw}
+.post-page[data-stock="LETTER-02"] h2 {font:2.35cqw/1.16 'Reader Pen',serif;margin:.75cqw 0 .72cqw}
+.post-page[data-stock="LETTER-02"] .post-prose {font:1.96cqw/1.21 'Reader Pen',serif;gap:.53cqw}
+.post-page[data-stock="LETTER-02"] footer {font:1.63cqw 'Reader Pen',serif;transform:rotate(-2deg);transform-origin:right}
+.post-page[data-stock="LETTER-03"] {width:60%;height:61%;--ink:#35464a;--rule:#60797b;--tint:#edf2e9}
+.post-page[data-stock="LETTER-03"] .post-copy {padding-left:19%;background:linear-gradient(90deg,transparent 14.7%,#687f8159 14.8%,transparent 14.95%)}
+.post-page[data-stock="LETTER-03"] header {position:absolute;left:5%;top:13%;width:7%;display:grid;justify-items:center;gap:.55cqw}
+.post-page[data-stock="LETTER-03"] header span {writing-mode:vertical-rl}
+.post-page[data-stock="LETTER-03"] header small {font-size:.58cqw;white-space:nowrap}
+.post-page[data-stock="LETTER-03"] h2 {margin:.55cqw 0 1.15cqw}
+.post-page[data-stock="LETTER-04"] {width:55.5%;height:62%;--ink:#4c4741;--rule:#947966;--tint:#fdf7dd}
+.post-page[data-stock="LETTER-04"] .post-copy {padding-left:11%;
+  background:linear-gradient(90deg,transparent 8.45%,#b57e7070 8.55%,transparent 8.7%)}
+.post-page[data-stock="LETTER-04"] header {text-align:left}
+.post-page[data-stock="LETTER-04"] h2 {font:2cqw/1.2 'Reader Pencil',serif;margin:.95cqw 0}
+.post-page[data-stock="LETTER-04"] .post-prose {display:block;font:1.66cqw/1.45 'Reader Pencil',serif;
+  background:repeating-linear-gradient(0deg,#879cb245 0 1px,transparent 1px 2.407cqw)}
+.post-page[data-stock="LETTER-04"] footer {font:1.48cqw 'Reader Pencil',serif;text-align:left;margin-left:3%}
+.post-page[data-stock="LETTER-05"] {width:58.5%;height:68%;--ink:#38483c;--rule:#768571;--tint:#f7f5df}
+.post-page[data-stock="LETTER-05"] .post-copy {padding-inline:9%}
+.post-page[data-stock="LETTER-05"] header {text-align:center}
+.post-page[data-stock="LETTER-05"] h2 {text-align:center;margin:.8cqw 0 1.15cqw}
+.post-page[data-stock="LETTER-05"] header:after {content:'';display:block;margin:.67cqw auto 0;width:5.3cqw;border-top:3px double #78836999}
+.post-page[data-stock="LETTER-05"] .post-prose {gap:.45cqw}
