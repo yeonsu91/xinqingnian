@@ -1,3 +1,4 @@
+import { readerLetters, readerState, readerImages } from './editorial-letters.js';
 import { assignment, assignmentImages } from './editorial-assignment.js';
 import { nextRoomLit } from './epilogue-state.js';
 import { typeDialogue } from './timing.js';
@@ -21,11 +22,11 @@ function readCheckpoint() {
     const saved = JSON.parse(localStorage.getItem(checkpointKey));
     if (typeof saved?.inside === 'boolean' && Number.isInteger(saved.beat)
         && saved.beat >= 0 && saved.beat <= seated) {
-      return { inside: saved.inside, beat: saved.beat,
+      return { inside: saved.inside, beat: saved.beat, letters: readerState(saved.assignment === 'done' ? saved.letters : null),
         assignment: saved.beat === seated && statuses.includes(saved.assignment) ? saved.assignment : 'sealed' };
     }
   } catch { /* storage unavailable */ }
-  return { inside: false, beat: 0, assignment: 'sealed' };
+  return { inside: false, beat: 0, assignment: 'sealed', letters:readerState(null) };
 }
 
 export function editorial({ state, stage, scene, clock, sound, settings, reduced, lock, isBusy,
@@ -45,19 +46,23 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   const phase = value => { stage.dataset.editorialPhase = value; };
   const canHear = () => running && !settings.open;
 
-  function commit(beat, inside = true, status = checkpoint.assignment) {
+  function commit(beat, inside = true, status = checkpoint.assignment, next = checkpoint.letters) {
     const saved = readCheckpoint();
-    checkpoint = { inside, beat: Math.max(saved.beat, beat),
+    const letters = readerState({spread:next.spread || saved.letters.spread,
+      read:[...next.read,...saved.letters.read],current:next.current});
+    checkpoint = { inside, letters, beat: Math.max(saved.beat, beat),
       assignment: statuses[Math.max(statuses.indexOf(status), statuses.indexOf(saved.assignment))] };
     try { localStorage.setItem(checkpointKey, JSON.stringify(checkpoint)); } catch { /* play continues in memory */ }
   }
 
+  const post = readerLetters({scene, clock, reduced, cue, lock, phase, focus,
+    progress: () => checkpoint.letters, save: next => commit(seated,true,'done',next)});
   const commission = assignment({ scene, clock, reduced, cue, lock, phase, focus,
-    commit: status => commit(seated, true, status) });
+    post, isSpread: () => checkpoint.letters.spread, commit: status => commit(seated, true, status) });
   window.addEventListener('storage', event => {
     if (event.key !== checkpointKey) return;
     const saved = readCheckpoint();
-    if (here() && (saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
+    if (here() && ((saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
       location.reload();
     } else if (!here()) checkpoint = saved;
   });
@@ -80,7 +85,7 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
         if (!response.ok) throw new Error('작업대 레이어 목록');
         return response.json();
       }).then(async layout => {
-        await Promise.all(assignmentImages.map(loadImage));
+        await Promise.all([...assignmentImages,...readerImages].map(loadImage));
         await Promise.all([layout.base, ...layout.objects.map(o => o.file)].map(file => loadImage(editorialArt + file)));
         return layout;
       }).catch(error => {

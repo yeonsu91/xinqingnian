@@ -1,0 +1,133 @@
+import { letters } from './reader-letter-text.js';
+import { editorialArt } from './editorial-view.js';
+import { place } from './art.js';
+
+const positions = [[485,274], [817,267], [1149,277], [650,619], [986,616]];
+const rotations = [-3, 1, 3, -2, 2];
+const ids = letters.map(letter => letter.id);
+export function readerState(raw) {
+  const spread = raw?.spread === true;
+  const read = ids.filter(id => spread && Array.isArray(raw.read) && raw.read.includes(id));
+  return { spread, read, current: read.includes(raw?.current) ? raw.current : null };
+}
+const assets = editorialArt + 'letters/';
+export const readerImages = ['envelope','lid','front'].map(file => assets + file + '.png');
+const image = (name, url) => '<img class="post-' + name + '" alt="" draggable="false" src="' + url + '.png">';
+const stationery = editorialArt + 'assignment/';
+function envelope(letter) {
+  return image('base', assets+'envelope') + image('lid', assets+'lid') +
+    image('insert', stationery+'folded') + image('front', assets+'front') +
+    image('closed',assets+'envelope') + image('wax',stationery+'seal') +
+    image('released',stationery+'seal-released') +
+    '<small lang="en">LETTER ' + letter.id.slice(-2) + '</small>';
+}
+function paper(letter) {
+  return `<article class="post-page commission-page" role="dialog" aria-labelledby="post-heading">
+    <div class="post-copy commission-copy"><header><span lang="zh-Hant">讀者來信</span><small lang="en"> / LETTER ${letter.id.slice(-2)}</small></header>
+    <h2 id="post-heading">${letter.heading}</h2>
+    <div class="post-prose">${letter.paragraphs.map(p=>'<p>'+p+'</p>').join('')}</div>
+    <footer>${letter.signature}</footer><button type="button" data-assignment-close aria-label="독자 편지 닫기">×</button>
+    </div></article>`;
+}
+
+export function readerLetters({scene, clock, reduced, cue, lock, phase, focus, progress, save}) {
+  const desk = () => scene.querySelector('.editorial-desk');
+  const row = () => desk().querySelector('.post-array');
+  const button = id => row().querySelector('[data-letter="'+id+'"]');
+  const motion = (node, frames, duration) => clock.play(node.animate(frames, {
+    duration: reduced() ? Math.round(duration*.17) : duration, easing:'ease-in-out',
+  }));
+  function mount() {
+    desk().querySelector('[data-assignment-target=inbox]')?.remove();
+    desk().querySelector('[data-editorial-prop="PROP-R03-INCOMING-LETTERS"]').hidden = true;
+    desk().querySelector('[data-incoming-shadow]').hidden = true;
+    desk().dataset.assignment = 'letters';
+    const group = document.createElement('div');
+    group.className = 'post-array';
+    for (const [i,letter] of letters.entries()) {
+      const node = document.createElement('button');
+      node.type = 'button';
+      node.dataset.letter = letter.id;
+      node.style.cssText = place([...positions[i],260,227]) + ';--turn:'+rotations[i]+'deg';
+      node.dataset.read = String(progress().read.includes(letter.id));
+      node.ariaLabel = letter.id + ' ' + letter.heading;
+      node.innerHTML = envelope(letter);
+      node.onclick = () => open(letter);
+      group.append(node);
+    }
+    desk().append(group);
+  }
+  async function spread() {
+    if (row()) return;
+    lock(true);
+    phase('letters-moving');
+    mount();
+    cue('editorialPage');
+    try {
+      await Promise.all(Array.from(row().children, (node,i) => {
+        const [x,y] = positions[i];
+        const shift = (dx,dy,k,angle) => 'translate('+dx/260*100+'%,'+dy/227*100+'%) scale('+k+') rotate('+angle+'deg)';
+        return motion(node, [
+          { transform:shift(74-x,104+22*(4-i)-y,.79,0) },
+          { transform:shift(76-x,80+18*(4-i)-y,.84,-2),offset:.208 },
+          { transform:shift(-15,7,1.03,rotations[i]-2),offset:.74+i*.012 },
+          { transform:'rotate('+rotations[i]+'deg)' },
+        ],1200);
+      }));
+      cue('paperAlign');
+      save({spread:true,read:[],current:null});
+      phase('letters-ready');
+    } finally { lock(false); }
+    focus('[data-letter="LETTER-01"]');
+  }
+  function showPage(letter) {
+    row().inert = true;
+    desk().insertAdjacentHTML('beforeend','<div class="post-overlay commission-overlay"><div class="commission-dimmer"></div>'+paper(letter)+'</div>');
+    desk().querySelector('[data-assignment-close]').onclick = () => {
+      save({...progress(),current:null});
+      desk().querySelector('.post-overlay').remove();
+      row().inert = false;
+      phase('letters-ready');
+      focus('[data-letter="'+letter.id+'"]');
+    };
+  }
+  async function open(letter) {
+    if (row().inert || desk().querySelector('.post-overlay')) return;
+    lock(true);
+    row().inert = true;
+    phase('letter-opening');
+    const node = button(letter.id);
+    const first = !progress().read.includes(letter.id);
+    try {
+      if (first) {
+        cue('assignmentSeal');
+        await motion(node.querySelector('.post-wax'),[{opacity:1},{opacity:0}],110);
+        node.dataset.read = 'true';
+        cue('editorialPage');
+        await motion(node.querySelector('.post-lid'),[{transform:'scaleY(1)'},{transform:'scaleY(-.53)'}],170);
+        cue('assignmentSlide');
+        await motion(node.querySelector('.post-insert'),[{transform:'translateY(0)'},{transform:'translateY(-65%)'}],180);
+      }
+      showPage(letter);
+      const sheet = desk().querySelector('.post-page');
+      const from = node.getBoundingClientRect(), to = sheet.getBoundingClientRect();
+      const dx = from.x+from.width/2-to.x-to.width/2, dy=from.y+from.height/2-to.y-to.height/2;
+      if (first) cue('assignmentUnfold');
+      await Promise.all([
+        motion(sheet,[{transform:'translate('+dx+'px,'+dy+'px) scale(.34,.24)'},{transform:'none'}],first?240:160),
+        motion(desk().querySelector('.post-overlay .commission-dimmer'),[{opacity:0},{opacity:1}],first?240:160),
+      ]);
+      save({spread:true,read:[...new Set([...progress().read,letter.id])],current:letter.id});
+      phase('letter-reading');
+    } finally { lock(false); }
+    focus('[data-assignment-close]');
+  }
+  function resume() {
+    mount();
+    const current = letters.find(letter=>letter.id===progress().current);
+    if (current) {
+      showPage(current);phase('letter-reading');focus('[data-assignment-close]');
+    } else { phase('letters-ready');focus('[data-letter="LETTER-01"]'); }
+  }
+  return {spread,resume};
+}
