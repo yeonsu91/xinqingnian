@@ -77,7 +77,7 @@ function paintExterior() {
 function paintArchive(reveal = false) {
   sound.chapter(1);
   setScreen('archive');
-  scene.innerHTML = archiveMarkup(state.main.farewell, reveal,state.room02.puzzle.final.report?.epilogue);
+  scene.innerHTML = archiveMarkup(state.main.farewell, reveal, state.room02.puzzle.final.report?.epilogue, state.archiveReturn);
   ensureRoom();
 }
 

@@ -21,7 +21,7 @@ export function exteriorMarkup() {
     </div>`;
 }
 
-export function archiveMarkup(completed, reveal, epilogue) {
+export function archiveMarkup(completed, reveal, epilogue, lastReturn, transition) {
   const rooms = doors.map(({ id, name, box, light }) => {
     const mode = id === '01'
       ? completed && !reveal ? 'opened' : 'lit'
@@ -40,7 +40,7 @@ export function archiveMarkup(completed, reveal, epilogue) {
   }).join('');
 
   return `
-    ${archiveLightingMarkup(epilogue)}
+    ${archiveLightingMarkup(epilogue, lastReturn, transition)}
     ${facadeSign()}
     ${!completed?'<p class="archive-note archive-goal">불이 켜진 취조실에서 열람 허가를 받으십시오. 기록 수사실에서 단서를 모아 수사 보드로 연구보고서를 완성합니다.</p>':''}
     <div class="doors" role="group" aria-label="기록관 공간">${rooms}</div>`;
