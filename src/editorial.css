@@ -133,3 +133,25 @@
   background:#efe0bf url('/xinqingnian/assets/art/room03/assignment/sheet.png') top/100% 200%}
 .commission-page:has(.commission-fold) {background:linear-gradient(to bottom,transparent 50%,#eee0c4 50%);box-shadow:none}
 .commission-page:has(.commission-fold):before {display:none}
+
+.post-array {position:absolute;inset:0;z-index:26;pointer-events:none}
+.post-array button {position:absolute;border:0;padding:0;background:transparent;pointer-events:auto;cursor:pointer;
+  transform:rotate(var(--turn));filter:drop-shadow(.12cqw .22cqw .17cqw #211a1399)}
+.post-array button:focus-visible {outline:0;filter:drop-shadow(0 0 .22cqw #ebcd8c) drop-shadow(.12cqw .22cqw .17cqw #211a1399)}
+.post-array img {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.post-array small {position:absolute;right:10%;bottom:12%;font:.64cqw var(--record-typewriter);color:#71563a;letter-spacing:.08em}
+.post-array .post-wax,.post-array .post-released {transform:translate(2%,9%) scale(.81)}
+.post-array .post-insert {width:90%;height:81%;inset:4% 5% auto;transform:translateY(-17%);filter:drop-shadow(.07cqw .08cqw .07cqw #38231866)}
+.post-lid {transform-origin:50% 1%;transform:scaleY(-.53);filter:brightness(.92)}
+.post-array button[data-read=false] :is(.post-lid,.post-insert,.post-released) {visibility:hidden}
+.post-array button[data-read=true] :is(.post-closed,.post-wax) {visibility:hidden}
+.post-array button[data-read=true] .post-base {filter:brightness(.84)}
+@font-face {font-family:'Reader K';src:url('/xinqingnian/assets/fonts/reader-letter-k.woff2') format('woff2')}
+@font-face {font-family:'Reader TC';src:url('/xinqingnian/assets/fonts/reader-letter-tc.woff2') format('woff2')}
+.post-page {width:39%;height:85%;font-family:'Reader K',var(--paper)}
+.post-copy {padding:7% 9% 7.2%;justify-content:flex-start}
+.post-copy header {text-align:left;border-bottom:1px solid #ad9876;padding-bottom:1cqw}
+.post-copy header span {font-family:'Reader TC',var(--han)}
+.post-copy h2 {font:500 1.86cqw/1.42 MaruBuri,'Reader K',serif;letter-spacing:-.025em;margin:1.5cqw 0}
+.post-prose {display:grid;gap:.76cqw;font-size:1.28cqw;line-height:1.62}
+.post-copy footer {margin-top:auto;text-align:right;padding-top:1cqw;color:#5b4431}

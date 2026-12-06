@@ -24,7 +24,7 @@ function letter() {
     </div></article>`;
 }
 
-export function assignment({ scene, clock, reduced, cue, lock, phase, focus, commit }) {
+export function assignment({ scene, clock, reduced, cue, lock, phase, focus, commit, post, isSpread }) {
   const find = selector => scene.querySelector(selector);
   const prop = id => find('[data-editorial-prop="' + id + '"]');
   const desk = () => find('.editorial-desk');
@@ -53,9 +53,10 @@ export function assignment({ scene, clock, reduced, cue, lock, phase, focus, com
   function inbox() {
     removeEnvelope();
     find('.commission-overlay')?.remove();
+    if (isSpread()) { post.resume(); return; }
     phase('inbox-ready');
     desk().dataset.assignment = 'inbox';
-    target(tray, 'inbox', '독자 편지 수신함');
+    target(tray, 'inbox', '독자 편지 수신함').onclick = post.spread;
     focus('[data-assignment-target="inbox"]');
   }
   function overlay() {

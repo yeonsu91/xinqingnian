@@ -27,7 +27,7 @@ export function editorialFrontMarkup() {
 
 export function editorialDeskMarkup({ base, objects }) {
   const layers = objects.map(({ id, file, logical: { x, y, w, h }, z }) =>
-    `<img class="editorial-desk-layer" ${id ? `data-editorial-prop="${id}"` : ''} ${file.endsWith('assignment_envelope_v01_contact_shadow.png') ? 'data-assignment-shadow' : ''} alt="" draggable="false"
+    `<img class="editorial-desk-layer" ${id ? `data-editorial-prop="${id}"` : ''} ${file.endsWith('assignment_envelope_v01_contact_shadow.png') ? 'data-assignment-shadow' : ''} ${file.endsWith('incoming_letters_v01_contact_shadow.png') ? 'data-incoming-shadow' : ''} alt="" draggable="false"
        src="${editorialArt + file}" style="${place([x, y, w, h])};z-index:${z}">`).join('');
   return `<div class="editorial-desk" aria-label="편집국 작업대"><img class="plate editorial-base"
     src="${editorialArt + base}" alt="">${layers}</div>${back}`;
