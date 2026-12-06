@@ -1,3 +1,4 @@
+import { editorialExperiment, experimentState } from './editorial-experiment.js';
 import { readerLetters, readerState, readerImages } from './editorial-letters.js';
 import { assignment, assignmentImages } from './editorial-assignment.js';
 import { nextRoomLit } from './epilogue-state.js';
@@ -22,11 +23,12 @@ function readCheckpoint() {
     const saved = JSON.parse(localStorage.getItem(checkpointKey));
     if (typeof saved?.inside === 'boolean' && Number.isInteger(saved.beat)
         && saved.beat >= 0 && saved.beat <= seated) {
-      return { inside: saved.inside, beat: saved.beat, letters: readerState(saved.assignment === 'done' ? saved.letters : null),
+      const experiment=experimentState(saved.assignment==='done' && saved.letters?.confirmed ? saved.experiment : null);
+      return { experiment, inside:saved.inside, beat:saved.beat, letters:readerState(saved.assignment==='done' ? saved.letters : null,experiment.status),
         assignment: saved.beat === seated && statuses.includes(saved.assignment) ? saved.assignment : 'sealed' };
     }
   } catch { /* storage unavailable */ }
-  return { inside: false, beat: 0, assignment: 'sealed', letters:readerState(null) };
+  return { experiment:experimentState(null), inside: false, beat: 0, assignment: 'sealed', letters:readerState(null) };
 }
 
 export function editorial({ state, stage, scene, clock, sound, settings, reduced, lock, isBusy,
@@ -46,25 +48,28 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   const phase = value => { stage.dataset.editorialPhase = value; };
   const canHear = () => running && !settings.open;
 
-  function commit(beat, inside = true, status = checkpoint.assignment, next = checkpoint.letters) {
+  function commit(beat, inside = true, status = checkpoint.assignment, next = checkpoint.letters, nextExperiment = checkpoint.experiment) {
     const saved = readCheckpoint();
+    const experiment = saved.experiment.status==='complete' ? saved.experiment : nextExperiment;
     const letters = readerState({...next, confirmed:saved.letters.confirmed || next.confirmed,
       bundled:saved.letters.bundled || next.bundled,arrived:saved.letters.arrived || next.arrived,
       spread:next.spread || saved.letters.spread,
-      read:[...next.read,...saved.letters.read],current:next.current});
-    checkpoint = { inside, letters, beat: Math.max(saved.beat, beat),
+      read:[...next.read,...saved.letters.read],current:next.current},experiment.status);
+    checkpoint = { inside, letters, experiment, beat: Math.max(saved.beat, beat),
       assignment: statuses[Math.max(statuses.indexOf(status), statuses.indexOf(saved.assignment))] };
     try { localStorage.setItem(checkpointKey, JSON.stringify(checkpoint)); } catch { /* play continues in memory */ }
   }
 
-  const post = readerLetters({scene, clock, reduced, cue, lock, phase, focus,
+  const experiment = editorialExperiment({clock, lock, phase, focus, cue, reduced,
+    progress:()=>checkpoint.experiment,save:value=>commit(seated,true,'done',checkpoint.letters,value)});
+  const post = readerLetters({experiment,scene, clock, reduced, cue, lock, phase, focus,
     progress: () => checkpoint.letters, save: next => commit(seated,true,'done',next)});
   const commission = assignment({ scene, clock, reduced, cue, lock, phase, focus,
     post, isSpread: () => checkpoint.letters.spread, commit: status => commit(seated, true, status) });
   window.addEventListener('storage', event => {
     if (event.key !== checkpointKey) return;
     const saved = readCheckpoint();
-    if (here() && ((saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
+    if (here() && (saved.experiment.status !== checkpoint.experiment.status || saved.experiment.option !== checkpoint.experiment.option || (saved.letters.confirmed !== checkpoint.letters.confirmed || saved.letters.tentative !== checkpoint.letters.tentative) || (saved.letters.spread && !checkpoint.letters.spread) || saved.letters.read.some(id=>!checkpoint.letters.read.includes(id)) || saved.beat > checkpoint.beat || statuses.indexOf(saved.assignment) > statuses.indexOf(checkpoint.assignment))) {
       location.reload();
     } else if (!here()) checkpoint = saved;
   });

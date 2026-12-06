@@ -256,3 +256,54 @@
 .stage[data-reduced=true] .reader-clip {transition:none}
 
 .post-array[data-stored=false] .bound-clip {top:-16%}
+
+/* All five pieces sit within the stitched edge of the desk blotter. */
+.experiment-papers {position:absolute;inset:0;z-index:28;pointer-events:none;color:#3e3226;font-family:'Source Han Serif K',serif;word-break:keep-all}
+.experiment-papers[hidden],.task-overlay [hidden],.experiment-papers [hidden] {display:none}
+.experiment-papers [lang=zh-Hant],.task-instruction [lang=zh-Hant] {font-family:'Source Han Serif TC',serif}
+.task-proof,.task-option,.task-slip {position:absolute;pointer-events:auto;box-sizing:border-box;color:#403526;
+ background:#eadac0 url('/xinqingnian/assets/art/room03/assignment/sheet.png') center/100% 100%;border:0;box-shadow:.12cqw .25cqw .34cqw #211b1599}
+.task-proof {left:23%;top:18%;width:31%;height:62%;padding:1.8cqw 2.4cqw;display:flex;flex-direction:column;
+ background-color:#f3e6c8;border-left:.22cqw solid #c4ac84}
+.task-proof header {display:flex;align-items:baseline;justify-content:space-between;padding-bottom:.55cqw;border-bottom:3px double #7c6250}
+.task-proof header span {font-size:1.26cqw;letter-spacing:.13em}
+.task-proof header small {font-size:.85cqw;letter-spacing:.12em;color:#875143}
+.proof-title {margin:1.4cqw 0 .8cqw}
+.proof-title h2 {font-size:3.15cqw;letter-spacing:.11em;line-height:1.2;font-weight:500;margin:0}
+.proof-title p {font:1.15cqw MaruBuri,serif;margin:.25cqw 0 .55cqw}
+.proof-setting {border-top:1px solid #9b856e80;margin-top:.7cqw;padding-top:1.25cqw}
+.proof-setting p {font:1.42cqw/1.7 'Source Han Serif K',serif;margin:0}
+.proof-setting mark {background:transparent;color:inherit}
+.proof-setting small {display:block;color:#744e3b;border-top:1px solid #a98e70;margin-top:1.05cqw;padding-top:.55cqw;font-size:.92cqw;line-height:1.55}
+.task-proof footer {margin-top:auto;padding-top:.55cqw;border-top:1px solid #ab957d;color:#675645;font-size:.8cqw}
+.task-option,.task-slip,.proof-confirm {cursor:pointer;text-align:left}
+.task-option {left:56.4%;width:20.1%;height:12.7%;display:flex;align-items:center;text-align:left;padding:.75cqw 1.1cqw;gap:.95cqw;
+ background-color:#e5d3b1;background-blend-mode:multiply}
+.task-option[data-option=A] {top:19%;rotate:-1deg}
+.task-option[data-option=B] {top:35.5%;rotate:.7deg}
+.task-option[data-option=C] {top:52%;rotate:-.55deg}
+.option-letter {font:2.2cqw 'Cormorant Garamond',serif;color:#725b43;border-right:1px solid #a28c71;padding-right:.8cqw}
+.task-option small,.task-slip span {display:block;font-size:.8cqw;color:#755a44;letter-spacing:.13em;margin-bottom:.28cqw}
+.task-option strong {font:1.12cqw/1.4 MaruBuri,serif}
+.task-option[aria-pressed=true] {border-left:.22cqw solid #874a3b}
+.task-option[aria-pressed=true] .option-letter {color:#8d4938}
+.task-slip {left:61%;top:71%;width:15%;height:9.8%;padding:.6cqw 1.25cqw;font:1.05cqw MaruBuri,serif;rotate:2deg}
+.task-slip span {font:.65cqw var(--record-typewriter);letter-spacing:.12em}
+.proof-confirm {position:absolute;right:8%;bottom:-1.85cqw;border:0;border-bottom:1px solid #806447;background:#deca9e;
+ color:#4c3627;box-shadow:.08cqw .15cqw .16cqw #37271c85;font:1.02cqw/1.5 MaruBuri,serif;padding:.2cqw .78cqw}
+.experiment-papers button:is(:hover,:focus-visible) {outline:1px solid #997a4f;outline-offset:1px;filter:brightness(1.04)}
+.task-instruction {height:70%;width:38%}
+.task-instruction .commission-copy {padding:8% 10%}
+.task-instruction h2 {font-size:2.15cqw;text-align:center;letter-spacing:.045em}
+.task-instruction .commission-body {gap:1.1cqw;font:1.3cqw/1.7 'Source Han Serif K',serif}
+.task-shell {position:absolute;z-index:27;left:41.3%;top:39.4%;width:17.1%;height:20.4%;pointer-events:none}
+.task-shell img {position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 2%}
+.task-shell [data-part=flap-inner] {transform:scaleY(0)}
+.task-shell[data-collecting=true] [data-part=seal] {opacity:0}
+.task-shell[data-collecting=true] [data-part=flap] {transform:scaleY(0)}
+.task-shell[data-collecting=true] [data-part=flap-inner] {transform:scaleY(-.92)}
+@font-face {font-family:'Experiment K';src:url('/xinqingnian/assets/fonts/experiment-k.woff2') format('woff2')}
+@font-face {font-family:'Experiment TC';src:url('/xinqingnian/assets/fonts/experiment-tc.woff2') format('woff2')}
+.experiment-papers,.proof-setting p,.task-instruction .commission-body {font-family:'Experiment K','Source Han Serif K',serif}
+.experiment-papers [lang=zh-Hant],.task-instruction [lang=zh-Hant] {font-family:'Experiment TC','Source Han Serif TC',serif}
+.task-option strong,.proof-title p,.task-slip,.proof-confirm,.task-instruction h2 {font-family:MaruBuri,'Experiment K',serif}
