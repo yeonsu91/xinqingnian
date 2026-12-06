@@ -39,7 +39,7 @@ export function archiveMarkup(completed, reveal, epilogue, lastReturn, transitio
           aria-label="${id} ${name}, ${label}" ${mode === 'locked' || printEntrance ? 'disabled' : ''}>
         ${id === '01' ? `<img class="cutaway" src="${artFiles.cutaway}" alt="" draggable="false">` : ''}
         ${id==='02'&&epilogue?`<img class="cutaway" src="${artFiles.roomTwoCutaway}" alt="" draggable="false">`:''}
-        ${id==='03'&&editorialDone?'<img class="cutaway editorial-cutaway" src="/xinqingnian/assets/art/room03/bg_r03_editorial_v02.png" alt="" draggable="false">':''}
+        ${id==='03'&&editorialDone?'<span class="cutaway editorial-opening"><img class="editorial-cutaway" src="/xinqingnian/assets/art/room03/bg_r03_editorial_v02.png" alt="" draggable="false"></span>':''}
         ${printEntrance?'<i class="door-light editorial-light" aria-hidden="true"></i>':''}
         ${id==='03'&&epilogue?'<i class="door-light editorial-light" aria-hidden="true"></i>':''}
         ${light ? `<img class="door-light" src="${light}" alt="" draggable="false">` : ''}
