@@ -84,6 +84,14 @@ function buildPacket(result) {
   return {packet,sheets,lead,others,cover,cords,pick};
 }
 
+export function collectedPacket(result) {
+  const {packet, pick} = buildPacket(result);
+  pick.remove();
+  packet.setAttribute('role','img');
+  packet.ariaLabel = packet.querySelector('.press-label span').textContent;
+  return packet;
+}
+
 export function publicationDesk(desk,{state,advance,exit,clock,reduced,cue,focus,phase,lock}) {
   let parts, report, moving = false;
   function ready() {

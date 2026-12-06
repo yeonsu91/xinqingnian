@@ -1,11 +1,12 @@
 import {epiloguePlayer} from './epilogue.js';
 import { archiveReturnIndex } from './archive-lighting.js';
 import { archiveReturn } from './archive-return.js';
+import { printingHouse } from './printing-house.js';
 import { editorial } from './editorial.js';
 import { investigation } from './investigation.js';
 import { artFiles, doors, preload, props } from './art.js';
 import { Soundscape } from './audio.js';
-import { readSave, writeSave } from './save.js';
+import { readSave, writeSave, writeSettings } from './save.js';
 import { canCloseEvidence, choices, dialogue, evidence, newVisit, updateVisit } from './story.js';
 import { SceneClock, typeDialogue } from './timing.js';
 import { archiveMarkup, evidenceMarkup, exteriorMarkup, roomMarkup } from './view.js';
@@ -25,7 +26,7 @@ const clock = new SceneClock();
 const state = readSave();
 const sound = new Soundscape(state.settings);
 const ease = 'cubic-bezier(0.23, 1, 0.32, 1)';
-const returnableScreens = ['interrogation', 'investigation', 'editorial'];
+const returnableScreens = ['interrogation', 'investigation', 'editorial', 'printing'];
 
 let busy = false;
 let opening = false;
@@ -80,14 +81,20 @@ function paintArchive(reveal = false, transition) {
   sound.chapter(1);
   setScreen('archive');
   scene.innerHTML = archiveMarkup(state.main.farewell, reveal, state.room02.puzzle.final.report?.epilogue,
-    state.archiveReturn, transition);
+    state.archiveReturn, transition, !!roomThree.collectedIssue());
   ensureRoom();
   roomThree.warm();
 }
 
 // A second tab can collect the packet while this one is looking at the facade.
 window.addEventListener('storage', event => {
-  if (event.key !== 'new-youth-archive:v1' || stage.dataset.screen !== 'archive') return;
+  if (stage.dataset.screen !== 'archive') return;
+  if (!busy && state.archiveReturn && event.key === 'new-youth-archive:editorial:v1') {
+    const door = find('[data-door="04"]');
+    if (door && door.disabled === !!roomThree.collectedIssue()) paintArchive();
+    return;
+  }
+  if (event.key !== 'new-youth-archive:v1') return;
   let next;
   try { next = JSON.parse(event.newValue)?.archiveReturn; } catch { return; }
   if (archiveReturnIndex(next) <= archiveReturnIndex(state.archiveReturn)) return;
@@ -353,6 +360,12 @@ const returnToArchive = archiveReturn({ state, scene, clock, sound, reduced, pai
 const roomThree = editorial({ state, stage, scene, clock, sound, settings, reduced, lock: setBusy,
   isBusy: () => busy, setScreen, paintArchive, returnToArchive, fade: (from, to, ms) => opacity(blackout, from, to, ms), say });
 
+const roomFour = printingHouse({
+  state, stage, scene, clock, sound, settings, reduced, setScreen, lock:setBusy, write, say,
+  collectedIssue:roomThree.collectedIssue, paintArchive, returnToArchive,
+  fade:(from,to,ms)=>opacity(blackout,from,to,ms)
+});
+
 function acceptPermit() {
   if (!permitReady || visit().step !== 'permit') return;
   const replaying = Boolean(state.replay);
@@ -373,6 +386,8 @@ scene.addEventListener('click', event => {
   else if (button?.dataset.door === '02') {
     roomTwo.enter();
   } else if (button?.dataset.door === '03' && ['lit','opened'].includes(button.dataset.mode)) roomThree.enter();
+  else if (button?.dataset.door === '04' && button.dataset.mode === 'lit') roomFour.enter();
+  else if (button?.matches('[data-print-back]')) roomFour.leave();
   else if (stage.dataset.screen === 'editorial') {
     if (button?.matches('[data-editorial-seat]')) roomThree.sit();
     else if (button?.matches('[data-editorial-back]')) roomThree.leave();
@@ -440,12 +455,13 @@ settings.addEventListener('input', event => {
   state.settings[id] = id === 'reduced' ? checked : Number(value);
   syncSettings();
   sound.update(state.settings);ending.syncVolume();
-  write();
+  writeSettings(state);
 });
 returnButton.addEventListener('click', () => {
   settings.close();
   if (stage.dataset.screen === 'investigation') roomTwo.leave();
   else if (stage.dataset.screen === 'editorial') roomThree.leave();
+  else if (stage.dataset.screen === 'printing') roomFour.leave();
   else leaveRoom(false);
 });
 fullscreenButton.addEventListener('click', toggleFullscreen);
@@ -491,6 +507,7 @@ async function resumeInvestigation(){
 
 syncSettings();
 if(state.screen==='epilogue')ending.restore();
+else if (state.screen === 'printing') roomFour.enter(true);
 else if (state.screen === 'exterior') paintExterior();
 else if (state.screen === 'archive') {
   roomThree.restore().then(restored => {

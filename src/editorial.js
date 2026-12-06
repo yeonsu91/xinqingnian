@@ -493,5 +493,10 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
     if (here() && stage.dataset.editorialPhase === 'intro' && !revealed && state.settings.speed === 0) finishTyping();
   }
 
-  return { enter, advance, sit, leave, restore, warm, roomMix, onSettingsClosed };
+  function collectedIssue() {
+    const latest = unsaved ? checkpoint : readCheckpoint();
+    return latest.bundleStage === 'collected' ? latest.issueResult : null;
+  }
+
+  return { enter, advance, sit, leave, restore, warm, roomMix, onSettingsClosed, collectedIssue };
 }
