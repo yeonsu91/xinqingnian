@@ -1,0 +1,27 @@
+*{box-sizing:border-box}html,body{margin:0}body{background:#f5f0e5;color:#272c26;font-family:WenKR,WenTC,serif}
+main{--ink:#465b49;width:1120px;height:1584px;padding:40px 46px;display:flex;flex-direction:column;background:#f5f0e5}
+header{display:flex;align-items:center;justify-content:space-between;border-block:2px solid var(--ink);border-bottom-width:1px;padding:7px 0 10px;color:var(--ink)}
+.mast{font:700 108px/106px WenTC;letter-spacing:.018em;position:relative;top:4.3px}
+.mastside{display:flex;flex-direction:column;align-items:end;gap:10px}
+.mastside i{font:italic 37px/1 Georgia,serif;letter-spacing:.06em}
+.mastside span{font:14px/1.4 WenTC,serif;letter-spacing:.14em}
+h1,h2,p{margin:0}h1{font-size:68px;line-height:78.11px;letter-spacing:-.055em;font-weight:700;color:var(--ink);padding:23px 0 25px}
+.lead{display:grid;grid-template-columns:316px 1fr;gap:42px;align-items:center;border-block:1px solid var(--ink);padding:24px 0}
+article img{display:block;aspect-ratio:4/5;width:100%;object-fit:contain}
+.work{color:var(--ink);font-size:17px}.work span{font-family:WenTC}
+h2{color:var(--ink);font-weight:600;letter-spacing:-.045em;word-break:keep-all;text-wrap:balance}
+.lead h2{font-size:42px;line-height:1.17;margin:13px 0 18px;max-width:510px}
+.intro,.closing{word-break:keep-all;overflow-wrap:break-word}
+.lead .intro{font-size:19px;line-height:1.62}
+.lead .closing{font-size:23px;margin:14px 0 20px;color:var(--ink)}
+.credits{font-size:13.6px;line-height:1.4;color:#495046}
+section{display:grid;grid-template-columns:repeat(3,1fr);margin:23px 0 0}
+.column{padding:0 18px;border-left:1px solid #9da492}.column:first-child{padding-left:0;border:0}.column:last-child{padding-right:0}
+.column img{height:270px;width:auto;max-width:100%;margin:0 auto 15px}
+.column .work{font-size:15px}
+.column h2{font-size:25px;line-height:1.22;min-height:62px;margin:8px 0}
+.column .intro{font-size:16px;line-height:1.55}
+.column .closing{font-size:16px;color:var(--ink);margin:12px 0;line-height:1.48}
+footer{margin-top:auto;border-top:1.5px solid var(--ink);padding-top:10px}
+footer div{display:flex;justify-content:space-between;align-items:center;color:var(--ink);font-size:16px}footer strong{font:22px WenTC}
+footer p{font-size:13.6px;margin-top:7px;line-height:1.45}

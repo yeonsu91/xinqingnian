@@ -1,0 +1,86 @@
+*{box-sizing:border-box}html,body,h1,h2,p{margin:0}
+main{width:1120px;height:1584px;padding:42px 48px;display:flex;flex-direction:column;color:#302d27}
+header,h1,h2,.closing,.work,footer strong{color:var(--ink)}
+h1,h2,.closing{word-break:keep-all;text-wrap:balance}
+.intro{word-break:keep-all;line-height:1.56}
+img{display:block;object-fit:contain;aspect-ratio:4/5}
+.articles{display:grid;flex:1;min-height:0}
+.credits{font-size:13.7px;line-height:1.45}
+.credits div{display:inline}.credits div+div::before{content:" · "}
+footer{padding-top:11px;margin-top:16px;border-top:1px solid var(--ink)}
+footer div{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+footer strong{font-size:20px}footer p{font-size:13.7px;line-height:1.4;margin-top:6px}
+.classic{--ink:#8d3c30;background:#e6d3b1;font-family:HanK,Maru,HanTC,serif}
+.classic header{border-block:4px double var(--ink);padding:7px 0 9px;text-align:center}
+.classic .mast{font:700 82px/1.15 HanTC,serif;letter-spacing:.11em;text-indent:.11em}
+.classic .mastside{display:flex;justify-content:center;align-items:center;gap:15px;font:14px/1.5 Georgia,HanTC,serif;letter-spacing:.09em}
+.classic .mastside i{font-style:normal;font-weight:bold}
+.classic h1{text-align:center;font:700 51px/1.3 Maru,serif;padding:16px 0 20px;letter-spacing:-.045em}
+.classic .articles{grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));border:4px double var(--ink)}
+.classic article{padding:14px 21px 12px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.classic article:nth-child(even){border-left:1px solid #9c745a}
+.classic article:nth-child(n+3){border-top:1px solid #9c745a}
+.classic article img{height:239px;width:auto}
+.classic .lead img{outline:3px double var(--ink);outline-offset:3px}
+.classic .work{font:15px/1.4 Maru,HanTC,serif;margin-top:10px}
+.classic h2{font:700 26px/1.23 Maru,serif;letter-spacing:-.055em;margin:7px 0 10px}
+.classic .lead h2{font-size:30px}
+.classic .intro{text-align:left;font-size:16px}
+.classic .closing{font-size:16.5px;line-height:1.45;margin:9px 0}
+.classic .lead .closing{font-weight:bold}
+.classic .credits{border-top:1px solid #ac8a72;padding-top:7px}
+.thought{--ink:#304656;background:#f0e5cc;font-family:Pret,HanSans,sans-serif;color:#202830}
+.thought header{display:flex;align-items:center;justify-content:space-between;border-top:8px solid var(--ink);border-bottom:2px solid var(--ink);padding:7px 0 11px}
+.thought .mast{font:700 95px/1.15 HanSans,sans-serif;letter-spacing:-.065em}
+.thought .mastside{display:grid;text-align:right;gap:7px;font:700 14px/1.2 Pret,HanSans,sans-serif;letter-spacing:.09em}
+.thought .mastside i{font:900 32px/1 Pret,sans-serif;letter-spacing:-.025em}
+.thought h1{font:850 67px/1.16 Pret,sans-serif;letter-spacing:-.065em;padding:20px 0 24px}
+.thought .articles{grid-template:repeat(3,minmax(0,1fr))/1.13fr 1fr;border-block:5px solid var(--ink)}
+.thought .lead{grid-row:span 3;padding:24px 27px 18px 0;border-right:3px solid var(--ink)}
+.thought .lead img{width:100%;max-height:623px;object-position:left center}
+.thought .lead .work{margin-top:19px}
+.thought h2{font-weight:820;line-height:1.13;letter-spacing:-.052em}
+.thought .lead h2{font-size:48px;margin:12px 0 18px}
+.thought .lead .intro{font-size:20px}
+.thought .lead .closing{margin:22px 0 16px;padding-left:12px;border-left:6px solid var(--ink);font-size:23px;font-weight:750}
+.thought .work{font-size:15px;font-weight:650}
+.thought .column{margin-left:22px;padding:21px 0 14px;display:grid;grid-template-columns:145px 1fr;grid-template-rows:auto auto auto auto auto;align-content:center;column-gap:16px}
+.thought .column~.column{border-top:3px solid var(--ink)}
+.thought .column img{width:145px;grid-column:1;grid-row:1/3}
+.thought .column .copy{display:contents}
+.thought .column .work{grid-column:2;align-self:end}
+.thought .column h2{font-size:31px;grid-column:2;margin:9px 0 0}
+.thought .column :is(.intro,.closing,.credits){grid-column:1/-1}
+.thought .column .intro{font-size:16.5px;margin-top:12px}
+.thought .column .closing{font-size:17px;line-height:1.4;font-weight:650;margin:8px 0}
+.thought footer{border:0;margin-top:9px}
+
+/* A modern left-to-right masthead, with the French name set as a small second line. */
+.cover-study header {
+  position:relative; display:grid; grid-template-columns:max-content 1fr;
+  grid-template-rows: auto auto; align-content:center; justify-content:stretch;
+  justify-items:center; align-items:center; row-gap:4px;
+  height:150px; flex:none; padding:8px 0;
+}
+.cover-study header .mast {
+  grid-column:1; grid-row:1; position:static; direction:ltr;
+  line-height:1.02; letter-spacing:.052em; text-indent:.052em;
+}
+.cover-study .mastside {display:contents}
+.cover-study header .mastside i {
+  grid-column:1;grid-row:2;font:600 15px/1.15 Georgia,serif;
+  letter-spacing:.22em;text-indent:.22em;color:#30302d;
+}
+.cover-study header .mastside span {
+  position:absolute;right:0;bottom:13px;font-size:13px;line-height:1.2;
+  letter-spacing:.105em;
+}
+.classic.cover-study header {
+  grid-template-columns:1fr; border-top-width:1px;border-bottom-width:3px;
+}
+.classic.cover-study .mast {font-size:93px}
+.classic.cover-study .mastside i {font-weight:400}
+.thought.cover-study header {grid-template-columns:1fr;border-top-width:4px;border-bottom-width:1px}
+.thought.cover-study h1 {text-align:center}
+.thought.cover-study .mast {font-size:100px}
+.thought.cover-study .mastside i {font-family:Pret,sans-serif;font-weight:650;letter-spacing:.25em}

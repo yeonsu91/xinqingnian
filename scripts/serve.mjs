@@ -7,18 +7,23 @@ import { fileURLToPath } from 'node:url';
 const project = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = resolve(project, 'public');
 const sourceRoot = resolve(project, 'src');
+const reviewRoot = resolve(project, 'qa/room03/step02-c');
 const types = { '.svg':'image/svg+xml', '.json':'application/json', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
   '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2',
   '.mp4': 'video/mp4', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.txt': 'text/plain' };
 
 const host = '127.0.0.1';
 const port = Number(process.env.ARCHIVE_PORT ?? 4173);
+const reviewFiles = port === 4273 && process.env.ARCHIVE_ROOM03_REVIEW === '1'
+  ? new Map([['/room03-review/', 'preview.html'], ['/room03-review/fixture.json', 'review-fixture.json']])
+  : new Map();
 http.createServer(async (request, response) => {
   try {
     const path = decodeURIComponent(new URL(request.url, 'http://' + host).pathname);
     const source = path.startsWith('/src/');
-    const root = source ? sourceRoot : publicRoot;
-    const relative = source ? path.slice(5) : path === '/' ? 'index.html' : path.slice(1);
+    const reviewFile = reviewFiles.get(path);
+    const root = reviewFile ? reviewRoot : source ? sourceRoot : publicRoot;
+    const relative = reviewFile ?? (source ? path.slice(5) : path === '/' ? 'index.html' : path.slice(1));
     const file = resolve(root, relative);
     if (!file.startsWith(root + sep)) return response.writeHead(403).end();
     const info = await stat(file);

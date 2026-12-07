@@ -1,0 +1,51 @@
+.myeongjo {--body:HanSerifKR,HanSerifTW,serif;--title:Maru,HanSerifKR,HanSerifTW,serif;--han:HanSerifTW,HanSerifKR,serif}
+.gothic {--body:Pretendard,HanSansTW,sans-serif;--title:var(--body);--han:HanSansTW,Pretendard,sans-serif}
+main {font-family:var(--body)}
+h1,h2 {font-family:var(--title);font-weight:700}
+.mast,.work span,footer strong {font-family:var(--han)}
+.mastside span {font-family:var(--body)}
+.myeongjo .mastside i {font-family:Georgia,serif;font-style:normal}
+.gothic .mastside i {font-family:var(--body);font-style:normal;font-weight:750}
+
+/* Layout adjustments apply only after the normal typesetting exceeds its slot. */
+main .intro{white-space:pre-line}
+main.fit .intro{font-size:15px;line-height:1.45}
+main.fit .closing{font-size:15px;line-height:1.4;margin-block:6px}
+main.fit article h2{font-size:24px;line-height:1.16;margin-block:7px;min-height:0}
+main.fit .lead h2{font-size:34px}
+main.fit.classic article img{height:174px}
+main.fit.thought .column img{width:103px}
+main.fit.thought .column{grid-template-columns:103px 1fr;padding-block:9px}
+main.fit.thought .lead img{width:84%}
+main.fit.literary .column img{height:192px}
+main.fit.literary .lead{grid-template-columns:250px 1fr;padding-block:14px}
+main.fit .credits{font-size:13.6px;line-height:1.38}
+main{position:relative}
+main[data-mark="classic"]::after,main[data-mark="geometric"]::after{
+  content:"";position:absolute;inset:27px;pointer-events:none;border:3px double var(--ink)
+}
+main[data-mark="geometric"]::after{border:0;background:linear-gradient(var(--ink),var(--ink)) left top/30px 3px no-repeat,linear-gradient(var(--ink),var(--ink)) right bottom/30px 3px no-repeat}
+main[data-mark="none"].classic .articles{border-style:solid;border-width:1px}
+main[data-face] :is(.copy,footer,.work,.credits,.closing,.intro){font-family:var(--body)}
+main[data-face] :is(h1,h2){font-family:var(--title)}
+main[data-face] :is(.mast,.work span,footer strong){font-family:var(--han)}
+main[data-face] .mastside span{font-family:var(--body)}
+main[data-face="literary-script"]{--body:WenKR,WenTC,serif;--title:var(--body);--han:WenTC,WenKR,serif}
+main[data-face="modern-sans"]{--body:Pretendard,HanSansTW,sans-serif;--title:var(--body);--han:HanSansTW,Pretendard,sans-serif}
+main[data-face="traditional-serif"]{--body:HanSerifKR,HanSerifTW,serif;--title:Maru,HanSerifKR,serif;--han:HanSerifTW,HanSerifKR,serif}
+main[data-face="literary-script"] .mastside i{font-family:Georgia,serif;font-style:italic}
+main[data-face="modern-sans"] .mastside i{font-family:Pretendard,sans-serif;font-style:normal;font-weight:700}
+main[data-face="traditional-serif"] .mastside i{font-family:Georgia,serif;font-style:normal}
+main.fit.literary section{margin-top:14px}
+main.fit.literary .column img{height:170px;margin-bottom:8px}
+main.fit.literary .lead{grid-template-columns:230px 1fr;padding-block:10px}
+main.tight .column img{height:135px;width:auto;max-width:100%}
+main.tight.literary .lead{grid-template-columns:204px 1fr}
+main.tight.classic article img{height:134px}
+main.tight.thought .column{grid-template-columns:85px 1fr;column-gap:10px}
+main.tight.thought .column img{width:85px;height:auto}
+main.tight .intro{font-size:14px;line-height:1.4}
+main.tight .lead h2{font-size:30px}
+/* The approved grid frame and geometric rules already carry these default ornaments. */
+main.classic[data-mark="classic"]::after,main.thought[data-mark="geometric"]::after{content:none}
+main.classic:not([data-mark="classic"]) .lead img{outline:none}
