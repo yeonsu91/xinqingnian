@@ -139,10 +139,10 @@ function focusGame() {
   if (stage.dataset.screen !== 'interrogation' || busy) return;
   if (permitVisible && !permitReady) return;
   const close = find('[data-close-evidence]:not([hidden])');
-  const choice = find('[data-choice]');
+  const options = find('.choices:not([hidden])');
   const target = find('[data-take-permit]:not([hidden])');
   const prop = find('[data-prop-holder]:not([hidden]) button');
-  (close ?? choice ?? target ?? prop ?? find('.dialogue:not([hidden]) .conversation'))?.focus({ preventScroll: true });
+  (close ?? options ?? target ?? prop ?? find('.dialogue:not([hidden]) .conversation'))?.focus({ preventScroll: true });
 }
 
 function enablePermit() {
@@ -527,6 +527,10 @@ document.addEventListener('keydown', event => {
     return;
   }
   if (![' ', 'Enter'].includes(event.key) || settings.open) return;
+  if (event.key === ' ' && event.target.closest('.choices:not([hidden])')) {
+    event.preventDefault();
+    return;
+  }
   if (event.repeat) {
     event.preventDefault();
     return;

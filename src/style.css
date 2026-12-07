@@ -226,6 +226,7 @@ button:disabled { cursor: default; }
 }
 .choices button:focus-visible { outline: 0; color: #ffe1a5; text-decoration: underline; text-underline-offset: .3em; }
 .choices button:focus-visible::before { opacity: 1; }
+.choices:focus { outline: none; }
 @keyframes option-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
 
 .evidence-layer, .permit-layer { z-index: 5; }
@@ -345,7 +346,6 @@ button:disabled { cursor: default; }
 .stage[data-paused="true"] :is(.choices button, .evidence-shade, .evidence-sheet, .permit-paper) { animation-play-state: paused; }
 .stage[data-reduced="true"] :is(.choices button, .evidence-shade, .evidence-sheet, .permit-paper) { animation: none; }
 
-.archive-goal {max-width:42em;pointer-events:none}
 
 .printing-opening { overflow:hidden; background:#2b2116; }
 .printing-opening img { width:100%; height:100%; object-fit:cover; }

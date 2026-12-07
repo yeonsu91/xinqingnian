@@ -22,6 +22,29 @@ const reviewMode = location.hostname === '127.0.0.1' && location.port === '4273'
 
 const checkpointKey = reviewMode ? reviewKey : 'new-youth-archive:editorial:v1';
 const statuses = ['sealed', 'reading', 'done'];
+const instructions = {
+  'desk-ready': '가운데 작업대를 눌러 앉으십시오.',
+  'assignment-ready': '책상 위 편집 의뢰서 봉투를 여십시오.',
+  'assignment-reading': '의뢰서를 읽은 뒤 오른쪽 위 ×를 눌러 닫으십시오.',
+  'inbox-ready': '오른쪽 독자 편지 수신함을 눌러 편지를 펼치십시오.',
+  'letters-ready': '편지를 읽고 함께할 독자의 편지에 황동 클립을 끼운 뒤 선택을 확정하십시오.',
+  'letter-reading': '편지를 다 읽으면 ×를 눌러 다른 편지를 보십시오.',
+  'reader-bundle-review': '보관했던 편지를 살펴본 뒤 ×를 눌러 작업으로 돌아가십시오.',
+  'tarantella-ready': '도착한 업무 봉투를 여십시오.',
+  'tarantella-instruction': '업무 지시서를 읽고 닫으면 편집안을 비교할 수 있습니다.',
+  'tarantella-work': '세 편집안을 비교해 하나를 고른 뒤 확정하십시오.',
+  'manuscripts-ready': '책상 위 호출 벨을 눌러 원고를 받으십시오.',
+  'manuscripts-spread': '도착한 원고를 눌러 읽으십시오. 호출 벨로 다음 원고를 받을 수 있습니다.',
+  'manuscript-file': '열람 원고 파일에서 다시 살펴볼 작품을 고르십시오.',
+  'manuscript-reading': '원고를 읽고 특별호에 싣고 싶으면 채택 도장을 찍으십시오.',
+  'adopted-tray': '채택한 원고를 살펴보고, 네 편을 골랐으면 수록을 확정하십시오.',
+  'manuscripts-finalized': '수록할 네 편 가운데 대표 원고 한 편을 고르십시오.',
+  'representative-proof': '대표 원고의 편집안을 비교하고 하나를 확정하십시오.',
+  'manuscript-proof': '편집안을 고른 뒤 확정해 지면에 반영하십시오.',
+  'issue-editing': '원고별 문안을 살펴보고 편집을 마치면 특별호를 완성하십시오.',
+  'issue-result': '완성한 특별호를 살펴보고 인쇄소에 보낼 원고를 묶으십시오.',
+  'bundle-ready': '원고 묶음을 집어 들어 인쇄소로 넘기십시오.',
+};
 function readCheckpoint() {
   try {
     const saved = JSON.parse(localStorage.getItem(checkpointKey));
@@ -52,7 +75,15 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   const find = selector => scene.querySelector(selector);
   const here = () => stage.dataset.screen === 'editorial';
   const allowed = () => state.main.farewell && nextRoomLit(state.room02.puzzle.final.report?.epilogue);
-  const phase = value => { stage.dataset.editorialPhase = value; };
+  function phase(value) {
+    stage.dataset.editorialPhase = value;
+    const guide = find('.editorial-guide');
+    if (!guide) return;
+    const adopted = value === 'manuscript-reading' && checkpoint.adoptedManuscripts.includes(checkpoint.openedManuscript);
+    const text = adopted ? '원고를 다 읽으면 ×를 눌러 작업대로 돌아가십시오.' : instructions[value] || '';
+    if (guide.textContent !== text) guide.textContent = text;
+    guide.hidden = !text;
+  }
   const canHear = () => running && !settings.open;
 
   function currentCollection(saved) {

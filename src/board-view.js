@@ -71,7 +71,12 @@ export function boardView(s,b,data,mini=false){
   const themeLever=c?.started?'<button class="a5-lever b2-time-lever c3-theme-lever" data-r2="board-theme" aria-label="THEME 분석" aria-pressed="'+themeOn+'" '+(availableTheme?'':'disabled')+'><img alt="" src="'+art+'hardware/lever-'+(themeOn?'complete':availableTheme?'ready':'inactive')+'.png"><span>THEME</span></button>':'';
   const legend=themeOn||timeline==='on'||timeline==='running'?'<div class="b2-legend" aria-label="관계망 범례"><span class="literary">문학</span><span class="nonfiction">비문학</span><span class="translation">번역</span><span class="publication">게재</span>'+(hasArrivals(data.content)?'<span class="c3-theme-legend">주제</span>':'')+'</div>':'';
   const prompt=availableTheme&&!c.themeReported?'THEME':unlocked&&!reader.timelineReported?'TIMELINE':available&&!b.reported?'DEGREE':'';
-  return svg+(prompt?'<p class="a3-guide board-guide">'+prompt+' 레버를 당겨 분석하십시오.</p>':'')+legend+timeLever+themeLever+(c?.themeReported?button('board-result3','3차 조사보고서 열기',[1362,59,228,48],'3차 조사보고서'):'')+`<button class="a5-lever" data-r2="board-degree" aria-label="${b.degree==='degree'?'분석 해제':'DEGREE 분석 레버 당기기'}" ${available?'':'disabled'}><img draggable="false" alt="" src="${art}hardware/lever-${leverState}.png"></button>`+
+  const connecting=!reader?.started&&!foldersOpen(b)&&!b.reported;
+  const connectionGuide=Object.keys(b.positions).length?
+    '번역자 카드와 작품 카드의 핀을 차례로 눌러 실을 이으십시오. 왼쪽 위 조사 노트에서 사인 대조 기록을 확인할 수 있습니다.':
+    '작품에 남은 번역가의 사인을 조사한 뒤 보드로 돌아오십시오.';
+  const guide=prompt?prompt+' 레버를 당겨 분석하십시오.':connecting?connectionGuide:'';
+  return svg+(guide?'<p class="a3-guide board-guide'+(prompt?'':' board-connect-guide')+'">'+guide+'</p>':'')+legend+timeLever+themeLever+(c?.themeReported?button('board-result3','3차 조사보고서 열기',[1362,59,228,48],'3차 조사보고서'):'')+`<button class="a5-lever" data-r2="board-degree" aria-label="${b.degree==='degree'?'분석 해제':'DEGREE 분석 레버 당기기'}" ${available?'':'disabled'}><img draggable="false" alt="" src="${art}hardware/lever-${leverState}.png"></button>`+
     '<button type="button" class="a4-bookmark" data-r2="board-notebook" aria-haspopup="dialog" aria-label="조사 노트 열기">조사 노트</button>'+
     (reader?.timelineReported?button('board-result2','2차 조사보고서 열기',[964,951,228,52],'2차 조사보고서'):'')+
     (b.reported?button('board-report','1차 조사보고서 열기',reader?.timelineReported?[786,951,182,52]:[728,951,302,52],'1차 조사보고서'):button('board-verify','관계 검증',[800,951,164,52],`<img alt="관계 검증" src="${art}hardware/verify.png">`,!Object.values(b.edges).includes('pending')))+

@@ -47,6 +47,15 @@
   align-content: start;
 }
 .stage[data-screen="editorial"] .speech { white-space: pre-line; }
+.editorial-guide {
+  position: absolute; z-index: 9; inset: auto 8% 1.4%;
+  width: fit-content; max-width: 84%; margin: 0 auto; padding: .38em 1.1em;
+  background: #21180eea; color: #fff1d1; text-align: center;
+  font: 500 clamp(11px, 1.16cqw, 21px)/1.45 MaruBuri, serif;
+  word-break: keep-all; pointer-events: none;
+}
+.scene:has(.manuscript-exhausted:not([hidden])) > .editorial-guide,
+.stage[data-busy="true"] .editorial-guide { visibility: hidden; }
 .editorial-back {
   position: absolute;
   z-index: 9;
