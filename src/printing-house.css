@@ -71,8 +71,8 @@
 .issue-view[data-turn=flip]{animation:issue-dim 1.15s ease-out}
 @keyframes issue-dim{from{background:transparent}to{background:rgba(32,25,18,.65)}}
 .issue-leaf {position:absolute;width:570px;height:806.14px;left:calc(50% - 285px);top:33px;transform-style:preserve-3d;touch-action:none}
-.issue-front,.issue-back {position:absolute;inset:0;backface-visibility:hidden;box-shadow:0 12px 38px #100c096b}
-.issue-back {transform:rotateY(180deg);background-size:108% 108%;background-position:center}
+.issue-leaf > .issue-front,.issue-leaf > .issue-back {position:absolute;inset:0;backface-visibility:hidden;box-shadow:0 12px 38px #100c096b}
+.issue-leaf > .issue-back {transform:rotateY(180deg);background-size:108% 108%;background-position:center}
 .issue-front canvas{width:100%;height:100%;display:block}
 .issue-article {position:absolute;border:0;background:none;cursor:zoom-in}
 .issue-article:focus-visible,.issue-tab:focus-visible,.issue-unzoom:focus-visible{outline:3px solid #deae68;outline-offset:2px}

@@ -9,7 +9,7 @@ function box(node,[x,y,w,h]){
     width:(100*w/1920)+'%',height:(100*h/1080)+'%'});
 }
 
-export function showDelivery(plane,paper,{picked,acquire,reduced,animate=false}){
+export function showDelivery(plane,paper,{picked,acquire,reduced,animate=false,revisit=false}){
   const still=new Image(),tray=new Image(),sheet=new Image();
   still.alt=tray.alt=sheet.alt='';
   still.src=root+paper+'-end.webp';tray.src=root+'empty-tray.webp';sheet.src=root+paper+'-lift.webp';
@@ -23,7 +23,7 @@ export function showDelivery(plane,paper,{picked,acquire,reduced,animate=false})
   }
   if(picked){lift(animate);return lift;}
   const take=document.createElement('button');
-  take.type='button';take.className='press-take';take.ariaLabel='받침대에서 특별호 들기';
+  take.type='button';take.className='press-take';take.ariaLabel=revisit?'소장한 특별호 펼치기':'받침대에서 특별호 들기';
   box(take,hitBounds);
   take.onclick=async()=>{
     if(take.disabled)return;
