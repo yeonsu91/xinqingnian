@@ -12,6 +12,13 @@ const descriptions = new Map([
   ['이야기를 잇는 사람','다른 세계의 이야기를 오늘날 우리의 삶과 연결하고 새로운 대화를 시작하는 편집자.']
 ]);
 
+export function editionManuscript(id, option) {
+  const work = catalog.find(item => item.id === id);
+  const edit = variants[id].options[option];
+  return { id, option, workTitle: work.title.ko, title: edit?.title ?? work.title.ko,
+    intro: edit?.intro ?? work.intro, closingLine: edit?.closingLine ?? null, viewpoint: edit?.label ?? null };
+}
+
 export function finishIssue(state) {
   const { finalManuscripts, representativeId, confirmedEdits, editingId } = state;
   const letter = letters.find(item=>item.id===state.letters.confirmed);
@@ -19,13 +26,7 @@ export function finishIssue(state) {
   const profile = variants[representativeId]?.options[confirmedEdits[representativeId]]?.profileLabel;
   if (editingId || !descriptions.has(profile) || finalManuscripts?.length!==4 ||
       !finalManuscripts.includes(representativeId) || !letter || state.experiment.status !== 'complete' || !delivery) return null;
-  const items = finalManuscripts.map(id=>{
-    const work = catalog.find(item=>item.id===id);
-    const option = confirmedEdits[id] ?? null;
-    const edit = variants[id].options[option];
-    return {id,option,workTitle:work.title.ko,title:edit?.title ?? work.title.ko,intro:edit?.intro ?? work.intro,
-      closingLine:edit?.closingLine ?? null,viewpoint:edit?.label ?? null};
-  });
+  const items = finalManuscripts.map(id => editionManuscript(id, confirmedEdits[id] ?? null));
   return {version:1,representativeId,profile,description:descriptions.get(profile),items,
     reader:{id:letter.id,purpose:letter.readerPurpose,heading:letter.heading},
     delivery:{option:delivery.option,method:delivery.deliveryMethod,label:delivery.label}};

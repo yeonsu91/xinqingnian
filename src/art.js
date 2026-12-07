@@ -4,6 +4,7 @@ export const artFiles = {
   room: art + 'interrogation.png',
   cutaway: art + 'interrogation-cutaway.png',
   roomTwoCutaway: art + 'investigation-cutaway.png',
+  exhibition: art + 'room05/approved/exhibition-background.png',
   cover: art + 'new-youth-cover.png',
   report: art + 'report-paper.png',
   permit: art + 'permit-paper.png',

@@ -4,7 +4,7 @@ import { writeSave } from './save.js';
 import { backIcon } from './investigation-icons.js';
 
 // Both swinging leaves sample the actual facade at its current daylight and scale.
-function openDoor(door, scene, clock, duration) {
+export function openDoor(door, scene, clock, duration) {
   const source = scene.querySelector('.archive-lighting [data-active]');
   if (!source) return clock.wait(duration);
   const room = scene.getBoundingClientRect();

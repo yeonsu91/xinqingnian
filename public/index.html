@@ -15,12 +15,15 @@
   <link rel="stylesheet" href="/src/epilogue.css">
   <link rel="stylesheet" href="/src/editorial.css?v=press-bundle-4">
   <link rel="stylesheet" href="/src/printing-house.css?v=printing-return-1">
+  <link rel="stylesheet" href="/src/exhibition-gallery.css">
+  <link rel="stylesheet" href="/src/exhibition-entry.css">
+  <link rel="stylesheet" href="/src/exhibition-finale.css">
   <script type="importmap">{
   "imports": {
     "/src/printing-video.js": "/src/printing-video.js?v=printing-return-1",
     "/src/printing-flow.js": "/src/printing-flow.js?v=printing-return-1",
     "/src/printing-titles.js": "/src/printing-titles.js?v=printing-return-1",
-    "/src/printing-house.js": "/src/printing-house.js?v=printing-return-1",
+    "/src/printing-house.js": "/src/printing-house.js?v=exhibition-entry-1",
     "/src/investigation-state.js": "/src/investigation-state.js?v=usability-3",
     "/src/content-hints.js": "/src/content-hints.js?v=study-2",
     "/src/study-controls.js": "/src/study-controls.js?v=usability-3",
@@ -40,10 +43,10 @@
     "/src/audio.js": "/src/audio.js?v=press-bundle-1",
     "/src/investigation.js": "/src/investigation.js?v=usability-3",
     "/src/board-view.js": "/src/board-view.js?v=usability-3",
-    "/src/view.js": "/src/view.js?v=printing-return-1",
+    "/src/view.js": "/src/view.js?v=exhibition-finale-1",
     "/src/epilogue.js": "/src/epilogue.js?v=archive-sequence-3",
     "/src/archive-lighting.js": "/src/archive-lighting.js?v=archive-sequence-3",
-    "/src/archive-return.js": "/src/archive-return.js?v=printing-return-1",
+    "/src/archive-return.js": "/src/archive-return.js?v=exhibition-finale-1",
     "/src/timing.js": "/src/timing.js?v=commission-1",
     "/src/editorial-view.js": "/src/editorial-view.js?v=reader-1",
     "/src/editorial-assignment.js": "/src/editorial-assignment.js?v=reader-1",
@@ -62,9 +65,9 @@
     "/src/editorial-clip.js": "/src/editorial-clip.js?v=experiment-1",
     "/src/editorial-letters.js": "/src/editorial-letters.js?v=issue-edits-1",
     "/src/editorial.js": "/src/editorial.js?v=settings-restart-1",
-    "/src/save.js": "/src/save.js?v=printing-return-1",
+    "/src/save.js": "/src/save.js?v=exhibition-finale-1",
     "/src/investigation-tour.js": "/src/investigation-tour.js?v=usability-3",
-    "/src/app.js": "/src/app.js?v=printing-return-1"
+    "/src/app.js": "/src/app.js?v=exhibition-finale-1"
   }
 }</script>
   <script type="module" src="/src/start.js"></script>
@@ -95,7 +98,7 @@
     </dialog>
     <dialog id="restart-dialog" class="settings" aria-labelledby="restart-title" aria-describedby="restart-description">
       <div class="settings-heading"><h2 id="restart-title">처음부터 시작할까요?</h2></div>
-      <p id="restart-description">이 브라우저의 조사 기록, 편집 원고, 발행한 특별호가 모두 지워집니다. 지운 기록은 복구할 수 없습니다. 음량과 화면 설정은 유지됩니다.</p>
+      <p id="restart-description">이 브라우저의 조사 기록, 편집 원고, 발행한 특별호와 전시 선택이 모두 지워집니다. 지운 기록은 복구할 수 없습니다. 음량과 화면 설정은 유지됩니다.</p>
       <button type="button" class="settings-action" id="cancel-restart" autofocus>취소</button>
       <button type="button" class="settings-action restart-action" id="confirm-restart">모든 기록 지우고 시작</button>
       <p id="restart-error" role="alert"></p>

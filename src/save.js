@@ -92,6 +92,26 @@ export function writeSettings(state) {
   return writeSave(state);
 }
 
+// Commit only the exterior checkpoint for the publication obtained in ROOM 04.
+export function writeExhibitionReturn(state, publicationId) {
+  if (!currentGame() || !publicationId) return false;
+  try {
+    const latest = localStorage.getItem(key);
+    const saved = JSON.parse(latest);
+    if (saved?.printingPublicationId !== publicationId || !saved.main?.farewell
+      || !nextRoomLit(saved.room02?.puzzle?.final?.report?.epilogue)
+      || !['04', '05'].includes(saved.archiveReturn)) return false;
+    if (saved.archiveReturn === '04') {
+      const next = JSON.stringify({ ...saved, archiveReturn: '05', screen: 'archive' });
+      localStorage.setItem(key, next);
+      if (latest === lastSnapshot) lastSnapshot = next;
+    }
+    state.archiveReturn = '05';
+    state.screen = 'archive';
+    return true;
+  } catch { return false; }
+}
+
 export function writeSave(state, requireStorage = false) {
   if (!currentGame()) return false;
   const complete = state.main.farewell && state.main.permit;

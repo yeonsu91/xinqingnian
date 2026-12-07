@@ -1,0 +1,138 @@
+.exhibition-opening {
+  overflow: hidden;
+  background: #2c2118;
+  pointer-events: none;
+}
+.exhibition-opening__room {
+  position: absolute;
+  inset: -20% 0 -18%;
+  filter: brightness(.78) saturate(.9);
+}
+.exhibition-opening__room img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+.exhibition-opening__sign {
+  position: absolute;
+  left: 36.2%;
+  top: 15.2%;
+  display: grid;
+  place-items: center;
+  width: 19.8%;
+  height: 7.2%;
+  border: 1px solid #e9e2ce8c;
+  background: #f1eddd8c;
+  color: #443026;
+  font: 400 .56cqw/1 ExhibitionKai, serif;
+  letter-spacing: .065em;
+}
+.exhibition-opening__frame {
+  position: absolute;
+  left: 46.1%;
+  top: 40.2%;
+  width: 5.42%;
+  aspect-ratio: 1055 / 1491;
+  transform: translateX(-50%);
+  visibility: hidden;
+  background: url('/assets/art/room05/approved/walnut-frame.png') center / 100% 100% no-repeat;
+  filter: drop-shadow(.06cqw .12cqw .1cqw #331b104d);
+}
+.exhibition-opening[data-ready] .exhibition-opening__frame { visibility: visible; }
+.exhibition-opening__page {
+  position: absolute;
+  top: 7.38%;
+  left: 7.15%;
+  width: 85.7%;
+  aspect-ratio: 3508 / 4961;
+  overflow: hidden;
+}
+.exhibition-opening__page canvas { display: block; width: 100%; height: 100%; }
+.exhibition-opening::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  box-shadow: inset 0 0 1.05cqw .16cqw #251911;
+}
+.doors[data-exhibition-reveal="waiting"] .exhibition-opening { opacity: 0; }
+.doors[data-exhibition-reveal="waiting"] [data-door="05"] .door-mark { opacity: 0; }
+.doors[data-exhibition-reveal] .print-doorway { background: transparent; }
+
+.exhibition-ending__sequence {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 5;
+  min-height: 24%;
+  display: grid;
+  align-items: end;
+  padding: 4.2cqh 15% 3.7cqh;
+  background: linear-gradient(transparent, #23170da1 41%, #170f09f2 100%);
+}
+.exhibition-ending__sequence .conversation {
+  min-height: 10.8cqh;
+  max-width: 78cqw;
+  padding: .7cqh 3cqw 1.5cqh;
+  gap: 0;
+  grid-template-rows: auto;
+  align-content: center;
+  color: #fff0d4;
+  text-align: center;
+}
+.exhibition-ending__sequence .conversation:focus-visible {
+  outline: 1px solid #e1bd857d;
+  outline-offset: -2px;
+}
+.exhibition-ending__sequence .speech {
+  font: 500 clamp(16px, 1.48cqw, 27px)/1.58 var(--serif);
+  white-space: pre-line;
+}
+.exhibition-ending__sequence .dialogue-arrow { right: 1.4cqw; }
+.exhibition-ending__back {
+  justify-self: center;
+  border: 1px solid #d2ae7d;
+  padding: .35em .8em;
+  background: #2c2118;
+  color: #fff0d4;
+  font: 1cqw var(--serif);
+}
+.stage[data-reduced="true"] .exhibition-entry[data-phase="ending"] .exhibition-entry__wall { transform: none !important; }
+
+.exhibition-ending__card {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 5;
+  padding: 5.6cqh 18cqw 1.85cqh;
+  color: #f7ebd3;
+  background: linear-gradient(transparent, #18130fe8 51%, #100d0af5);
+  text-align: center;
+  text-shadow: 0 .12cqw .44cqw #100b08;
+}
+.exhibition-ending__game {
+  margin: 0 0 .1cqh;
+  color: #e5c995;
+  font: 500 clamp(10px, .92cqw, 16px)/1.25 var(--serif);
+  letter-spacing: .13em;
+}
+.exhibition-ending__card h1 {
+  margin: 0;
+  color: #fff2d7;
+  font: 600 clamp(20px, 2.15cqw, 41px)/1.16 var(--serif);
+  letter-spacing: .045em;
+}
+.exhibition-ending__card h1:focus { outline: 0; }
+.exhibition-ending__question {
+  margin: .25cqh 0 0;
+  font: 500 clamp(13px, 1.25cqw, 26px)/1.37 var(--serif);
+  word-break: keep-all;
+}
+.exhibition-ending__card .entrance {
+  position: absolute;
+  right: 4.2cqw;
+  bottom: 3.1cqh;
+  min-height: 3.7cqh;
+  padding-inline: .35em;
+  background: #2a1f16d9;
+  font-size: clamp(12px, 1.04cqw, 20px);
+}
+.exhibition-ending__card .entrance:disabled { opacity: .42; }

@@ -67,7 +67,8 @@ function fits(page){
 }
 
 let cachedId,cachedIssue;
-export function renderSpecialIssue(pub){
+export function renderSpecialIssue(pub, { cache = true } = {}){
+  if(!cache)return composeIssue(pub);
   if(cachedId===pub.id&&cachedIssue)return cachedIssue;
   cachedId=pub.id;
   const pending=composeIssue(pub);
@@ -80,19 +81,45 @@ let assetId,assets;
 export function warmIssueAssets(pub){
   if(assetId===pub.id&&assets)return assets;
   assetId=pub.id;
-  const group=Promise.all([
-    resource(base+(pub.design.template==='literary'?'literary':'columns')+'.css').then(r=>r.text()),
-    resource(base+'fit.css').then(r=>r.text()),Promise.all(pub.fonts.files.map(dataURL)),
-    Promise.all(pub.articles.map(a=>dataURL(a.art))),dataURL('/assets/art/room04/approved/paper-'+pub.design.paper+'.webp')
-  ]);
+  const group=loadIssueAssets(pub, url=>resource(url).then(response=>response.text()), dataURL);
   assets=group;
   group.catch(()=>{if(assets===group)assets=null;});
   return group;
 }
 
-async function composeIssue(pub){
+function loadIssueAssets(pub, loadText, loadData){
+  return Promise.all([
+    loadText(base+(pub.design.template==='literary'?'literary':'columns')+'.css'),
+    loadText(base+'fit.css'),Promise.all(pub.fonts.files.map(loadData)),
+    Promise.all(pub.articles.map(a=>loadData(a.art))),loadData('/assets/art/room04/approved/paper-'+pub.design.paper+'.webp')
+  ]);
+}
+
+export function createIssueThumbnailRenderer(){
+  const recent=new Map();
+  function keep(url, load){
+    if(recent.has(url)){
+      const hit=recent.get(url);
+      recent.delete(url);
+      recent.set(url,hit);
+      return hit;
+    }
+    if(recent.size>=20)recent.delete(recent.keys().next().value);
+    const pending=load(url);
+    recent.set(url,pending);
+    pending.catch(()=>{if(recent.get(url)===pending)recent.delete(url);});
+    return pending;
+  }
+  const loadText=url=>keep(url, href=>resource(href).then(response=>response.text()));
+  const loadData=url=>keep(url,dataURL);
+  const readAssets=pub=>loadIssueAssets(pub,loadText,loadData);
+  const width=288, height=Math.round(width*pixelHeight/pixelWidth);
+  return pub=>composeIssue(pub, width, height, readAssets);
+}
+
+async function composeIssue(pub, width=pixelWidth, height=pixelHeight, readAssets=warmIssueAssets){
   const d=pub.design;
-  const [layout,fit,fonts,art,paper]=await warmIssueAssets(pub);
+  const [layout,fit,fonts,art,paper]=await readAssets(pub);
   const names=families[d.typeface];
   const fontCSS=fonts.map((url,i)=>'@font-face{font-family:'+names[i]+';src:url('+url+') format("woff2");font-weight:100 900}').join('\n');
   const css=fontCSS+layout+fit+'\nhtml,body{margin:0}main h1{overflow-wrap:anywhere}';
@@ -113,11 +140,11 @@ async function composeIssue(pub){
     });
     const wrap=doc.createElement('div');wrap.append(style.cloneNode(true),page.cloneNode(true));
     const xml=new XMLSerializer().serializeToString(wrap);
-    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+pixelWidth+'" height="'+pixelHeight+'" viewBox="0 0 1120 1584" preserveAspectRatio="none"><foreignObject width="1120" height="1584">'+xml+'</foreignObject></svg>';
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 1120 1584" preserveAspectRatio="none"><foreignObject width="1120" height="1584">'+xml+'</foreignObject></svg>';
     const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();
-    const canvas=document.createElement('canvas');canvas.width=pixelWidth;canvas.height=pixelHeight;
+    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
     canvas.getContext('2d').drawImage(img,0,0);
-    if(assetId===pub.id)assets=null;
+    if(readAssets===warmIssueAssets&&assetId===pub.id)assets=null;
     return {canvas,regions};
   }finally{frame.remove();}
 }
