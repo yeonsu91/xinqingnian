@@ -1,4 +1,5 @@
 import {representative,collection,reader,tags} from './printing-title-data.js';
+import {currentGame, openPrintingDatabase} from './progress-reset.js';
 import {freezePublication} from './printing-placement.js';
 
 const workTags=new Map(tags.map(row=>[row.manuscriptId,row.themeIds]));
@@ -38,18 +39,14 @@ export const curationNotice='본 특별호는 『신청년』에 실제 게재�
 // A separate database keeps the ROOM 03 issue immutable and serializes writes across tabs.
 export async function openDraft(issue,scope){
   const key=JSON.stringify([scope,issue.representativeId,issue.reader.id,issue.delivery.option,issue.items.map(x=>[x.id,x.option])]);
-  const db=await new Promise((resolve,reject)=>{
-    const request=indexedDB.open('new-youth-archive:printing:v1',1);
-    request.onupgradeneeded=()=>request.result.createObjectStore('drafts');
-    request.onsuccess=()=>resolve(request.result);
-    request.onerror=()=>reject(request.error);
-  });
+  const db=await openPrintingDatabase();
   function access(kind,change){
     return new Promise((resolve,reject)=>{
       const tx=db.transaction('drafts',kind), store=tx.objectStore('drafts'), get=store.get(key);
       let result, error;
       get.onsuccess=()=>{
         try{
+          if (!currentGame()) throw Error('진행 기록이 초기화되었습니다.');
           const old=get.result;
           result=change?change(old):old;
           if(change && result!==old)store.put(result,key);
@@ -65,6 +62,7 @@ export async function openDraft(issue,scope){
   let head=null;
   let journal=JSON.parse(sessionStorage.getItem(journalKey)??'[]');
   function flushJournal(){
+    if (!currentGame()) return;
     if(journal.length)sessionStorage.setItem(journalKey,JSON.stringify(journal));
     else sessionStorage.removeItem(journalKey);
   }

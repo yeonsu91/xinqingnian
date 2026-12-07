@@ -11,6 +11,8 @@ import { canCloseEvidence, choices, dialogue, evidence, newVisit, updateVisit } 
 import { SceneClock, typeDialogue } from './timing.js';
 import { archiveMarkup, evidenceMarkup, exteriorMarkup, roomMarkup } from './view.js';
 
+import {requestRestart} from './progress-reset.js';
+
 const byId = id => document.getElementById(id);
 const stage = byId('stage');
 const scene = byId('scene');
@@ -438,6 +440,17 @@ settingsButton.addEventListener('click', () => {
   if (stage.dataset.screen === 'editorial' || stage.dataset.editorialPhase === 'entering') roomThree.roomMix();
   byId('settings-title').focus();
 });
+const restartDialog = byId('restart-dialog');
+byId('ask-restart').addEventListener('click', () => {
+  byId('restart-error').textContent = '';
+  restartDialog.showModal();
+  byId('cancel-restart').focus();
+});
+byId('cancel-restart').addEventListener('click', () => restartDialog.close());
+byId('confirm-restart').addEventListener('click', () => {
+  try { requestRestart(state.settings); }
+  catch { byId('restart-error').textContent = '기록을 지울 수 없습니다. 브라우저의 저장 권한을 확인한 뒤 다시 시도해 주세요.'; }
+});
 settings.querySelector('[data-close-settings]').addEventListener('click', () => settings.close());
 settings.addEventListener('close', () => {
   stage.dataset.paused = 'false';
@@ -470,6 +483,7 @@ media.addEventListener('change', syncSettings);
 
 document.addEventListener('pointerdown', () => sound.unlock(), { capture: true });
 document.addEventListener('keydown', event => {
+  if (restartDialog.open) return;
   if (event.isTrusted) sound.unlock();
   if (event.key.toLowerCase() === 'f' && !event.repeat && !event.altKey && !event.ctrlKey && !event.metaKey
       && !event.target.closest('input, select, textarea')) {
