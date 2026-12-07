@@ -63,6 +63,7 @@ export function readSave() {
     entered,
     room02,
     ...(lastReturn ? { archiveReturn:lastReturn } : {}),
+    ...(lastReturn && typeof data?.printingPublicationId === 'string' ? {printingPublicationId:data.printingPublicationId} : {}),
     screen: entered ? current : 'exterior',
     main,
     replay: replay?.step === 'done' ? null : replay,
@@ -91,7 +92,7 @@ export function writeSettings(state) {
   return writeSave(state);
 }
 
-export function writeSave(state) {
+export function writeSave(state, requireStorage = false) {
   if (!currentGame()) return false;
   const complete = state.main.farewell && state.main.permit;
   try {
@@ -120,5 +121,5 @@ export function writeSave(state) {
       investigationAccess: complete,
     });
     localStorage.setItem(key,next);lastSnapshot=next;
-  } catch { /* continue playing when storage is unavailable */ }
+  } catch { if (requireStorage) return false; /* other rooms may continue in memory */ }
 }

@@ -346,3 +346,9 @@ button:disabled { cursor: default; }
 .stage[data-reduced="true"] :is(.choices button, .evidence-shade, .evidence-sheet, .permit-paper) { animation: none; }
 
 .archive-goal {max-width:42em;pointer-events:none}
+
+.printing-opening { overflow:hidden; background:#2b2116; }
+.printing-opening img { width:100%; height:100%; object-fit:cover; }
+.printing-opening::after { content:""; position:absolute; inset:0; box-shadow:inset 0 0 .75cqw .2cqw #22180e; }
+.doors[data-print-reveal="waiting"] .printing-opening,
+.doors[data-print-reveal] [data-door="05"] .door-light { opacity:0; }

@@ -83,7 +83,7 @@ function paintArchive(reveal = false, transition) {
   sound.chapter(1);
   setScreen('archive');
   scene.innerHTML = archiveMarkup(state.main.farewell, reveal, state.room02.puzzle.final.report?.epilogue,
-    state.archiveReturn, transition, !!roomThree.collectedIssue());
+    state.archiveReturn, transition, !!roomThree.collectedIssue(), state.printingPublicationId);
   ensureRoom();
   roomThree.warm();
 }
@@ -98,9 +98,10 @@ window.addEventListener('storage', event => {
   }
   if (event.key !== 'new-youth-archive:v1') return;
   let next;
-  try { next = JSON.parse(event.newValue)?.archiveReturn; } catch { return; }
-  if (archiveReturnIndex(next) <= archiveReturnIndex(state.archiveReturn)) return;
-  state.archiveReturn = next;
+  try { next = JSON.parse(event.newValue); } catch { return; }
+  if (archiveReturnIndex(next?.archiveReturn) <= archiveReturnIndex(state.archiveReturn)) return;
+  state.archiveReturn = next.archiveReturn;
+  state.printingPublicationId = next.printingPublicationId;
   paintArchive();
 });
 
@@ -388,7 +389,8 @@ scene.addEventListener('click', event => {
   else if (button?.dataset.door === '02') {
     roomTwo.enter();
   } else if (button?.dataset.door === '03' && ['lit','opened'].includes(button.dataset.mode)) roomThree.enter();
-  else if (button?.dataset.door === '04' && button.dataset.mode === 'lit') roomFour.enter();
+  else if (button?.dataset.door === '04' && ['lit','opened'].includes(button.dataset.mode)) roomFour.enter();
+  else if (button?.dataset.door === '05' && button.dataset.mode === 'lit') roomFour.selectExhibition();
   else if (button?.matches('[data-print-back]')) roomFour.leave();
   else if (stage.dataset.screen === 'editorial') {
     if (button?.matches('[data-editorial-seat]')) roomThree.sit();

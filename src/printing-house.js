@@ -1,7 +1,7 @@
 import { mountPrintingFlow, overviewURL } from './printing-flow.js';
+import { readAcquiredPublication } from './printing-titles.js';
+import { writeSave } from './save.js';
 import { backIcon } from './investigation-icons.js';
-
-
 
 // Both swinging leaves sample the actual facade at its current daylight and scale.
 function openDoor(door, scene, clock, duration) {
@@ -69,7 +69,7 @@ export function printingHouse({state,stage,scene,clock,sound,settings,reduced,se
       if (!restore) {
         sound.mix(0,0);
         cue('creak');
-        await openDoor(scene.querySelector(doorSelector),scene,clock,short ? 90 : 500);
+        if(!state.printingPublicationId) await openDoor(scene.querySelector(doorSelector),scene,clock,short ? 90 : 500);
         cue('detent');
         await clock.wait(short ? 30 : 180);
         cue('editorialPage');
@@ -95,7 +95,7 @@ export function printingHouse({state,stage,scene,clock,sound,settings,reduced,se
       if (!restore && write() === false) return;
       releaseFlow?.();
       scene.replaceChildren(room,back);
-      releaseFlow=mountPrintingFlow(room,issue,{cue,reduced,publicationScope:'game',returnToArchive:leave,volume:()=>state.settings.effects/100,paused:()=>settings.open});
+      releaseFlow=mountPrintingFlow(room,issue,{cue,reduced,publicationScope:'game',revisitId:state.printingPublicationId,returnToArchive:leave,volume:()=>state.settings.effects/100,paused:()=>settings.open});
       setScreen('printing');
       sound.mix(.32,.17);
       if (!restore) {
@@ -111,20 +111,75 @@ export function printingHouse({state,stage,scene,clock,sound,settings,reduced,se
     }
   }
 
-  async function leave() {
+  async function leave(publicationId) {
     if (stage.dataset.screen !== 'printing' || stage.dataset.busy === 'true') return;
     lock(true);
+    let completed = false;
     try {
-      state.screen = 'archive';
-      if (write() === false) return;
+      if (publicationId && !state.printingPublicationId) {
+        const acquired = await readAcquiredPublication(collectedIssue(),publicationId);
+        if (!acquired) throw Error('소장한 특별호를 확인할 수 없습니다.');
+        completed = true;
+      }
+      const leaf = scene.querySelector('.issue-leaf');
+      if (leaf && publicationId && !reduced()) {
+        await clock.play(leaf.animate([{transform:'translateY(0)'},{transform:'translateY(12%)',opacity:0}],
+          {duration:430,easing:'ease-in',fill:'forwards'}));
+      }
+      cue('shut');
+      const returned = await returnToArchive({room:'04',completed,commitReturn(transition){
+        const next = {...state,screen:'archive'};
+        if (completed) {
+          next.archiveReturn = transition ? '04' : state.archiveReturn;
+          next.printingPublicationId = publicationId;
+        }
+        if (writeSave(next,completed) === false) return false;
+        Object.assign(state,next);
+        return true;
+      }});
+      if (!returned) throw Error('복귀 기록을 저장하지 못했습니다. 다시 눌러 주세요.');
       releaseFlow?.();
       releaseFlow=null;
-      cue('shut');
-      await returnToArchive({room:'04'});
+    } catch (error) {
+      scene.querySelector('.issue-leaf')?.getAnimations().forEach(animation=>animation.cancel());
+      const hint=scene.querySelector('.print-hint');
+      if (hint) { hint.hidden=false; hint.textContent=error.message; }
+      sound.mix(.32,.17);
+      say(error.message);
     } finally {
       lock(false);
-      focus(doorSelector);
+      if(stage.dataset.screen==='archive')focus(completed?'[data-door="05"]':doorSelector);
     }
   }
-  return {enter,leave,syncMedia:()=>releaseFlow?.syncMedia()};
+
+  async function selectExhibition() {
+    if (stage.dataset.screen!=='archive' || stage.dataset.busy==='true') return;
+    lock(true);
+    let detail;
+    try {
+      detail = await readExhibitionHandoff(state,collectedIssue());
+      if (!detail) throw Error('전시관에 가져갈 특별호를 확인할 수 없습니다.');
+    } catch {
+      showNotice('특별호를 불러오지 못했습니다. 05번 문을 다시 눌러 주세요.');
+      return;
+    } finally { lock(false); }
+    const requested = new CustomEvent('room05-entry-request',{bubbles:true,cancelable:true,detail});
+    if (stage.dispatchEvent(requested)) {
+      showNotice('전시관 입장을 준비 중입니다. 소장한 특별호는 인쇄소에서 다시 펼쳐 볼 수 있습니다.');
+    }
+  }
+  function showNotice(message) {
+    let note = scene.querySelector('.archive-note');
+    if (!note) {
+      note=document.createElement('p'); note.className='archive-note'; scene.append(note);
+    }
+    note.textContent=message; say(message);
+  }
+  return {enter,leave,selectExhibition,syncMedia:()=>releaseFlow?.syncMedia()};
+}
+
+export async function readExhibitionHandoff(state,issue) {
+  if (!['04','05'].includes(state.archiveReturn)) return null;
+  const record = await readAcquiredPublication(issue,state.printingPublicationId);
+  return record && {...record,room05Unlocked:true};
 }

@@ -17,12 +17,16 @@ const port = Number(process.env.ARCHIVE_PORT ?? 4173);
 const reviewFiles = port === 4273 && process.env.ARCHIVE_ROOM03_REVIEW === '1'
   ? new Map([['/room03-review/', 'preview.html'], ['/room03-review/fixture.json', 'review-fixture.json']])
   : new Map();
+if (port === 4329 && process.env.ARCHIVE_ROOM04_REVIEW === '1') {
+  reviewFiles.set('/review/', 'preview.html');
+  reviewFiles.set('/review-fixture.json', 'review-fixture.json');
+}
 http.createServer(async (request, response) => {
   try {
     const path = decodeURIComponent(new URL(request.url, 'http://' + host).pathname);
     const source = path.startsWith('/src/');
     const reviewFile = reviewFiles.get(path);
-    const root = reviewFile ? reviewRoot : source ? sourceRoot : publicRoot;
+    const root = path === '/review/' && reviewFile ? resolve(project,'qa/room04/stage09-return') : reviewFile ? reviewRoot : source ? sourceRoot : publicRoot;
     const relative = reviewFile ?? (source ? path.slice(5) : path === '/' ? 'index.html' : path.slice(1));
     const file = resolve(root, relative);
     if (!file.startsWith(root + sep)) return response.writeHead(403).end();

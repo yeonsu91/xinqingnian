@@ -37,8 +37,27 @@ export const titleLimit=24;
 export const curationNotice='본 특별호는 『신청년』에 실제 게재된 번역 작품을 바탕으로 현대 독자를 위해 재구성한 큐레이션입니다. 작품 소개 및 편집 문안은 원작 전문의 번역이 아닙니다.';
 
 // A separate database keeps the ROOM 03 issue immutable and serializes writes across tabs.
+function draftKey(issue,scope){
+  return JSON.stringify([scope,issue.representativeId,issue.reader.id,issue.delivery.option,issue.items.map(x=>[x.id,x.option])]);
+}
+
+export async function readAcquiredPublication(issue, expectedId) {
+  if (!issue || !expectedId || !currentGame()) return null;
+  const db = await openPrintingDatabase();
+  try {
+    const saved = await new Promise((resolve,reject) => {
+      const request = db.transaction('drafts').objectStore('drafts').get(draftKey(issue,'game'));
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    if (saved?.phase !== 'approved' || saved.publication?.id !== expectedId ||
+        !saved.press?.acquiredAt || !saved.press.videoOutcome || !currentGame()) return null;
+    return {publication:saved.publication, acquiredAt:saved.press.acquiredAt, published:true};
+  } finally { db.close(); }
+}
+
 export async function openDraft(issue,scope){
-  const key=JSON.stringify([scope,issue.representativeId,issue.reader.id,issue.delivery.option,issue.items.map(x=>[x.id,x.option])]);
+  const key=draftKey(issue,scope);
   const db=await openPrintingDatabase();
   function access(kind,change){
     return new Promise((resolve,reject)=>{

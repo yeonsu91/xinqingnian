@@ -36,7 +36,7 @@ function project(quad) {
 }
 const offset = (quad,x,y) => quad.map(([a,b])=>[a+x,b+y]);
 
-export function mountPrintingFlow(room, issue, {cue, reduced, paperColor='ivory', startAtPress=false, publicationScope=null, startAtTitles=false, volume=()=>.55, paused=()=>false, returnToArchive=null}) {
+export function mountPrintingFlow(room, issue, {cue, reduced, paperColor='ivory', startAtPress=false, publicationScope=null, startAtTitles=false, volume=()=>.55, paused=()=>false, returnToArchive=null,revisitId=null}) {
   const plane=document.createElement('div');
   plane.className='print-plane';
   const hint=document.createElement('p');
@@ -48,6 +48,7 @@ export function mountPrintingFlow(room, issue, {cue, reduced, paperColor='ivory'
   observer.observe(room);
   fit();
   let step=startAtPress?'paper':'desk';
+  if(publicationScope==='game')step='loading';
   let active=true, store=null, draft=null;
   const player=printingVideo({volume,paused});
   let pending=Promise.resolve();
@@ -66,7 +67,7 @@ export function mountPrintingFlow(room, issue, {cue, reduced, paperColor='ivory'
       const rendered=await prepareIssue(pub);
       if(!active||step!=='picked')return;
       hint.hidden=true;
-      await showIssueViewer({plane,pub,rendered,first,reduced,cue,leave:returnToArchive});
+      await showIssueViewer({plane,pub,rendered,first,reduced,cue,leave:()=>returnToArchive?.(pub.id)});
       if(active&&step==='picked')room.dataset.printStep='viewing';
     }catch{
       if(!active)return;
@@ -101,6 +102,13 @@ export function mountPrintingFlow(room, issue, {cue, reduced, paperColor='ivory'
   }
   function restoreDraft(saved,live=false){
     draft=saved;
+    if(revisitId){
+      if(saved?.publication?.id!==revisitId||!saved.press?.acquiredAt)
+        throw Error('소장한 특별호를 불러오지 못했습니다. 기록관에서 다시 입장해 주세요.');
+      paperColor=saved.publication.design.paper;
+      go('revisit-overview');
+      return;
+    }
     if(saved.phase==='approved'){
       paperColor=saved.publication.design.paper;
       selected=false;
@@ -247,6 +255,16 @@ export function mountPrintingFlow(room, issue, {cue, reduced, paperColor='ivory'
     plane.replaceChildren();
     room.dataset.printStep=step;
     hint.hidden=false;
+    if(step==='loading'){
+      picture(layout.overview.background,[0,0,width,height]);
+      hint.hidden=true;
+      return;
+    }
+    if(step==='revisit-tray'){
+      hint.textContent='받침대의 특별호를 눌러 다시 펼쳐 보세요.';
+      showDelivery(plane,paperColor,{picked:false,reduced,acquire:()=>go('picked'),revisit:true});
+      return;
+    }
     if(step==='tray'||step==='picked'){
       const picked=step==='picked';
       if(returnToArchive)prepareIssue(draft.publication);
@@ -278,13 +296,13 @@ export function mountPrintingFlow(room, issue, {cue, reduced, paperColor='ivory'
       }
       return;
     }
-    if(step==='approved-overview'){
+    if(step==='approved-overview'||step==='revisit-overview'){
       picture(layout.overview.background,[0,0,width,height]);
       const workpaper=document.createElement('span');
       workpaper.className='approved-workpaper';
       position(workpaper,layout.overview.bundle.box);
       plane.append(workpaper);
-      hot('인쇄기 확대',[820,130,760,620],()=>go('paper')).classList.add('press-ready-target');
+      hot('인쇄기 확대',[820,130,760,620],()=>go(revisitId?'revisit-tray':'paper')).classList.add('press-ready-target');
       hint.textContent='오른쪽 인쇄기를 누르세요.';
       return;
     }
@@ -450,7 +468,8 @@ export function mountPrintingFlow(room, issue, {cue, reduced, paperColor='ivory'
       });
       const saved=await store.read();
       if(!active)return;
-      if(saved)restoreDraft(saved);
+      if(saved||revisitId)restoreDraft(saved);
+      else if(step==='loading')go('desk');
       else if(startAtTitles){draft=await store.begin();if(active)go('publication');}
     }).catch(storageError);
   }

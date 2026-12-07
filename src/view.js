@@ -21,13 +21,15 @@ export function exteriorMarkup() {
     </div>`;
 }
 
-export function archiveMarkup(completed, reveal, epilogue, lastReturn, transition, hasPacket) {
+export function archiveMarkup(completed, reveal, epilogue, lastReturn, transition, hasPacket, publicationId) {
   const editorialDone = !!lastReturn;
+  const printingDone = hasPacket && !!publicationId && ['04','05'].includes(lastReturn);
   const modes = {
     '01': completed && !reveal ? 'opened' : 'lit',
     '02': roomRevealed(epilogue) ? 'opened' : completed && !reveal ? 'lit' : 'locked',
     '03': editorialDone ? 'opened' : nextRoomLit(epilogue) ? 'lit' : 'locked',
-    '04': editorialDone && hasPacket ? 'lit' : 'locked',
+    '04': printingDone ? 'opened' : editorialDone && hasPacket ? 'lit' : 'locked',
+    '05': printingDone ? 'lit' : 'locked',
   };
   const rooms = doors.map(({ id, name, box, light }) => {
     const mode = modes[id] ?? 'locked';
@@ -40,6 +42,8 @@ export function archiveMarkup(completed, reveal, epilogue, lastReturn, transitio
         ${id === '01' ? `<img class="cutaway" src="${artFiles.cutaway}" alt="" draggable="false">` : ''}
         ${id==='02'&&epilogue?`<img class="cutaway" src="${artFiles.roomTwoCutaway}" alt="" draggable="false">`:''}
         ${id==='03'&&editorialDone?'<span class="cutaway editorial-opening"><img class="editorial-cutaway" src="/assets/art/room03/bg_r03_editorial_v02.png" alt="" draggable="false"></span>':''}
+        ${id==='04'&&printingDone?'<span class="cutaway printing-opening"><img src="/assets/art/room04/approved/bg-r04-overview-v02.webp" alt="" draggable="false"></span>':''}
+        ${id==='05'&&printingDone?'<i class="door-light editorial-light" aria-hidden="true"></i>':''}
         ${printEntrance?'<i class="door-light editorial-light" aria-hidden="true"></i>':''}
         ${id==='03'&&epilogue?'<i class="door-light editorial-light" aria-hidden="true"></i>':''}
         ${light ? `<img class="door-light" src="${light}" alt="" draggable="false">` : ''}
@@ -51,7 +55,7 @@ export function archiveMarkup(completed, reveal, epilogue, lastReturn, transitio
     ${archiveLightingMarkup(epilogue, lastReturn, transition)}
     ${facadeSign()}
     ${!completed?'<p class="archive-note archive-goal">불이 켜진 취조실에서 열람 허가를 받으십시오. 기록 수사실에서 단서를 모아 수사 보드로 연구보고서를 완성합니다.</p>':''}
-    <div class="doors" role="group" aria-label="기록관 공간">${rooms}</div>`;
+    <div class="doors" ${transition?.to==='afternoon'&&printingDone?'data-print-reveal="waiting"':''} role="group" aria-label="기록관 공간">${rooms}</div>`;
 }
 
 export function roomMarkup() {
