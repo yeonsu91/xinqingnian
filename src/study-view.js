@@ -69,8 +69,6 @@ function table(s,data,room,travel){
     html+=img('shared/'+id+'.png',[i%2?75:87,y,162,99],'a3-sample')+
       btn('record-'+id,d.ko+' 펼치기',[79,y,433,97],`<span lang="zh-Hant">${d.han}</span><small>${d.ko}</small>`,'a3-record');
   }
-  html+=img('shared/dictionary.png',[125,802,145,163],'a3-sample')+
-    btn('open-directory','번역가 사전 열람',[122,803,292,148],'<span>번역가 사전</span>','a3-book-label');
   if(!room.held.includes('magnifier')&&travel!=='magnifier')html+=img('shared/magnifier.png',[440,795,75,169])+btn('magnifier','확대경 획득',[440,795,75,169]);
   html+=group(img('shared/board.png',[0,0,1920,1080])+boardView(s,room.puzzle.board,data,true),[1501,125,.14],[1920,1080],'a3-preview')+btn('study-board','수사 보드 미리보기',[1501,125,269,152]);
   for(let i=0;i<4;i++){

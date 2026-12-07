@@ -56,7 +56,6 @@ export function archiveMarkup(completed, reveal, epilogue, lastReturn, transitio
   return `
     ${archiveLightingMarkup(epilogue, lastReturn, transition)}
     ${facadeSign()}
-    ${!completed?'<p class="archive-note archive-goal">불이 켜진 취조실에서 열람 허가를 받으십시오. 기록 수사실에서 단서를 모아 수사 보드로 연구보고서를 완성합니다.</p>':''}
     <div class="doors" ${transition?.to==='afternoon'&&printingDone?'data-print-reveal="waiting"':''}
       ${transition?.to==='sunset'&&exhibitionDone?'data-exhibition-reveal="waiting"':''} role="group" aria-label="기록관 공간">${rooms}</div>`;
 }
@@ -81,7 +80,7 @@ export function roomMarkup() {
 
 export function dialogueMarkup({ label, speaker, choices = false }) {
   return `<section class="dialogue" aria-label="${label}" hidden>
-      ${choices ? '<div class="choices" role="group" aria-label="답변 선택" hidden></div>' : ''}
+      ${choices ? '<div class="choices" role="group" aria-label="답변 선택" tabindex="-1" hidden></div>' : ''}
       <button class="conversation" type="button" aria-label="대사 진행">
         ${speaker ? `<span class="speaker">${speaker}</span>` : ''}
         <span class="speech" aria-hidden="true"></span>

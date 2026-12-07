@@ -73,7 +73,7 @@ export function studyController({room,scene,stage,resources,decode,move,render,w
     const s=state(),view=room.view;
     if(view==='folder')return go('worktable',{},'folder-'+room.puzzle.board.folder);
     if(view==='comparison')return go('document',{},'mark-'+s.mark);
-    if(view==='directory')return go(s.bookFrom,{},s.bookFrom==='document'?'study-close':'open-directory');
+    if(view==='directory')return go(s.bookFrom,{},s.bookFrom==='document'?'study-close':s.bookFrom==='worktable'?'study-board':'open-directory');
     if(view==='document')return go('worktable',{},'inspect');
     if(view==='worktable')return go(s.tableFrom,{},s.tableFrom==='cabinet'?'record-'+(s.doc||'M-01'):'back');
     if(view==='board'&&s.boardFrom==='worktable')return go('worktable',{boardFrom:'room'},'study-board');
@@ -81,7 +81,7 @@ export function studyController({room,scene,stage,resources,decode,move,render,w
   function handle(id){
     const s=state(),view=room.view;
     if(id==='slot-magnifier'&&equip())return true;
-    if(id==='open-directory'&&['worktable','desk','room'].includes(view)){
+    if(id==='open-directory'&&['desk','room'].includes(view)){
       go('directory',{bookFrom:view},'study-close');return true;
     }
     if(!room.puzzle.unlocked&&view!=='directory')return false;

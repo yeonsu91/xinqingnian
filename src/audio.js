@@ -38,6 +38,7 @@ export class Soundscape {
   #music;
   #chapterTrack='piano';
   #trackBus;
+  #trackRequest;
   #ambience;
   #effects;
   #settings;
@@ -105,15 +106,27 @@ export class Soundscape {
     if(this.#context && (this.#trackBus || this.#mix[0]))this.#startTrack();
   }
   #startTrack() {
-    const name=this.#chapterTrack,old=this.#trackBus;
-    const bus=this.#context.createGain(),now=this.#context.currentTime;
-    bus.gain.value=0;bus.connect(this.#music);this.#trackBus=bus;
-    if(old){old.gain.cancelScheduledValues(now);old.gain.setTargetAtTime(0,now,.35);
-      setTimeout(()=>{old.source?.stop();old.disconnect();},2000);}
+    const name=this.#chapterTrack;
+    if(this.#trackRequest?.name===name)return;
+    if(this.#trackBus?.name===name){this.#trackRequest=null;return;}
+    const request={name};
+    this.#trackRequest=request;
     this.#load(name).then(buffer=>{
-      if(!buffer||bus!==this.#trackBus)return;
+      if(this.#trackRequest!==request)return;
+      this.#trackRequest=null;
+      if(!buffer)return;
+      const old=this.#trackBus,now=this.#context.currentTime;
+      const bus=this.#context.createGain();
+      bus.name=name;
+      bus.gain.value=0;bus.connect(this.#music);this.#trackBus=bus;
       bus.source=this.#playBuffer(name,buffer,bus,true);
-      bus.gain.setTargetAtTime(1,this.#context.currentTime,.45);
+      bus.gain.setTargetAtTime(1,now,.45);
+      if(old){
+        old.gain.cancelScheduledValues(now);
+        old.gain.setTargetAtTime(0,now,.45);
+        old.source.stop(now+2.4);
+        old.source.addEventListener('ended',()=>old.disconnect(),{once:true});
+      }
     });
   }
 
