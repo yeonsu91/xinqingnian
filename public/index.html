@@ -7,7 +7,7 @@
   <meta name="description" content="번역 그 너머. AI 시대, 우리는 무엇을 번역할 것인가.">
   <title>新青年 事件簿(신청년 사건부): 사상의 흔적</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/src/style.css?v=archive-sequence-3">
+  <link rel="stylesheet" href="/src/style.css?v=settings-restart-1">
   <link rel="stylesheet" href="/src/investigation.css?v=usability-3">
   <link rel="stylesheet" href="/src/content.css?v=usability-3">
   <link rel="stylesheet" href="/src/final.css?v=usability-3">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/src/printing-house.css?v=press-06">
   <script type="importmap">{
   "imports": {
+    "/src/printing-titles.js": "/src/printing-titles.js?v=settings-restart-1",
     "/src/printing-house.js": "/src/printing-house.js?v=press-06",
     "/src/investigation-state.js": "/src/investigation-state.js?v=usability-3",
     "/src/content-hints.js": "/src/content-hints.js?v=study-2",
@@ -58,13 +59,13 @@
     "/src/editorial-experiment.js": "/src/editorial-experiment.js?v=manuscript-spread-1",
     "/src/editorial-clip.js": "/src/editorial-clip.js?v=experiment-1",
     "/src/editorial-letters.js": "/src/editorial-letters.js?v=issue-edits-1",
-    "/src/editorial.js": "/src/editorial.js?v=press-06",
-    "/src/save.js": "/src/save.js?v=press-06",
+    "/src/editorial.js": "/src/editorial.js?v=settings-restart-1",
+    "/src/save.js": "/src/save.js?v=settings-restart-1",
     "/src/investigation-tour.js": "/src/investigation-tour.js?v=usability-3",
-    "/src/app.js": "/src/app.js?v=press-06"
+    "/src/app.js": "/src/app.js?v=settings-restart-1"
   }
 }</script>
-  <script type="module" src="/src/app.js"></script>
+  <script type="module" src="/src/start.js"></script>
 </head>
 <body>
   <main id="stage" class="stage" data-screen="loading" aria-label="신청년 기록관">
@@ -88,6 +89,14 @@
       </div>
       <button type="button" class="settings-action" id="fullscreen">전체 화면으로 전환</button>
       <button type="button" class="settings-action" id="return-archive">기록관으로 돌아가기</button>
+      <button type="button" class="settings-action restart-action" id="ask-restart" aria-haspopup="dialog">기록 지우고 처음부터 시작</button>
+    </dialog>
+    <dialog id="restart-dialog" class="settings" aria-labelledby="restart-title" aria-describedby="restart-description">
+      <div class="settings-heading"><h2 id="restart-title">처음부터 시작할까요?</h2></div>
+      <p id="restart-description">이 브라우저의 조사 기록, 편집 원고, 발행한 특별호가 모두 지워집니다. 지운 기록은 복구할 수 없습니다. 음량과 화면 설정은 유지됩니다.</p>
+      <button type="button" class="settings-action" id="cancel-restart" autofocus>취소</button>
+      <button type="button" class="settings-action restart-action" id="confirm-restart">모든 기록 지우고 시작</button>
+      <p id="restart-error" role="alert"></p>
     </dialog>
   </main>
 </body>

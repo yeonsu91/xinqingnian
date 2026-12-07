@@ -329,6 +329,9 @@ button:disabled { cursor: default; }
   color: #e0bb83; text-align: left; transition: color 150ms ease;
 }
 .settings-action:focus-visible { outline: 0; color: #fff0ca; text-decoration: underline; text-underline-offset: .3em; }
+.settings .restart-action { color: #e4a08d; }
+#restart-description { line-height: 1.7; word-break: keep-all; }
+#restart-error:empty { display: none; }
 .settings-action:disabled { opacity: .5; }
 
 @media (hover: hover) and (pointer: fine) {

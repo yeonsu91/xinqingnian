@@ -3,7 +3,7 @@ import { nextRoomLit } from './epilogue-state.js';
 import { restoreInvestigation } from './investigation-state.js';
 import { answers, dialogue, newVisit } from './story.js';
 
-const key = 'new-youth-archive:v1';
+import {currentGame, gameSaveKey as key} from './progress-reset.js';
 // Another open game tab can finish a committed delivery while this tab is idle.
 let lastSnapshot;
 function readerCheckpoint(reader){
@@ -77,6 +77,7 @@ export function readSave() {
 
 // Settings in an older tab must not move a player out of the room they just entered.
 export function writeSettings(state) {
+  if (!currentGame()) return false;
   try {
     const latest = localStorage.getItem(key);
     if (latest) {
@@ -91,6 +92,7 @@ export function writeSettings(state) {
 }
 
 export function writeSave(state) {
+  if (!currentGame()) return false;
   const complete = state.main.farewell && state.main.permit;
   try {
     const latest=localStorage.getItem(key);

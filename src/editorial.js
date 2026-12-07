@@ -1,3 +1,4 @@
+import {currentGame} from './progress-reset.js';
 import { finishIssue } from './issue-result.js';
 import { manuscriptDelivery } from './editorial-manuscripts.js';
 import { manuscriptState, nextManuscripts } from './editorial-circulation.js';
@@ -59,6 +60,7 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   }
 
   function commit(beat, inside = true, status = checkpoint.assignment, next = checkpoint.letters, nextExperiment = checkpoint.experiment, changes = {}) {
+    if (!currentGame()) return;
     const saved = readCheckpoint();
     const experiment = saved.experiment.status==='complete' ? saved.experiment : nextExperiment;
     const collection = manuscriptState({
@@ -83,6 +85,7 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   // Remember the click in this tab before waiting for another tab's write lock.
   // The expected delivery count and chosen IDs make replay after reload idempotent.
   function perform(intent) {
+    if (!currentGame()) return Promise.resolve(false);
     const token = JSON.stringify(intent);
     try { sessionStorage.setItem(pendingKey,token); } catch { /* in-memory play */ }
     const apply = () => {
