@@ -1,0 +1,233 @@
+.exhibition-entry,
+.exhibition-entry__wall,
+.exhibition-entry__viewer {
+  position: absolute;
+  inset: 0;
+}
+.exhibition-entry { overflow: hidden; background: #f5f2e9; }
+.exhibition-entry__dialogue .exhibition-entry__continue {
+  grid-template-rows: auto;
+  align-content: center;
+  padding-bottom: 4cqh;
+}
+.exhibition-entry__continue:focus-visible {
+  outline: 1px solid #e8c588;
+  outline-offset: -.35cqw;
+}
+.exhibition-entry__paper {
+  position: absolute;
+  z-index: 3;
+  inset: 16% 23.5% auto;
+  aspect-ratio: 1495 / 1052;
+  display: grid;
+  place-items: center;
+  color: #3e2d23;
+  background: url('/xinqingnian/assets/art/room05/approved/registration-paper.png') center / 100% 100% no-repeat;
+  font: 400 1.04cqw/1.48 var(--serif);
+  word-break: keep-all;
+}
+.exhibition-entry:has(.exhibition-entry__paper) .exhibition-entry__wall::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: #30261d54;
+}
+.exhibition-entry__paper-copy { width: 67%; transform: translateY(.05cqw); }
+.exhibition-entry__paper header { text-align: center; }
+.exhibition-entry__paper header p { margin: 0; }
+.exhibition-entry__paper header p[lang="zh-Hant"] {
+  font: 1.15cqw/1.3 ExhibitionKai, serif;
+  letter-spacing: .19em;
+}
+.exhibition-entry__paper h2 {
+  margin: .1em 0 0;
+  color: #4e3627;
+  font: 400 2.5cqw/1.15 ExhibitionKai, serif;
+  letter-spacing: .12em;
+}
+.exhibition-entry__paper h2:focus { outline: 0; }
+.exhibition-entry__paper header p[lang="en"] {
+  font: 600 .87cqw/1.5 var(--latin);
+  letter-spacing: .14em;
+}
+.exhibition-entry__paper dl {
+  margin: .8cqw 0 .9cqw;
+  border-block: 1px solid #ab8a65;
+}
+.exhibition-entry__paper dl div {
+  display: grid;
+  grid-template-columns: 7.6cqw 1fr;
+  align-items: baseline;
+  gap: .4cqw;
+  padding: .24cqw .3cqw;
+}
+.exhibition-entry__paper dl div + div { border-top: 1px solid #ae947052; }
+.exhibition-entry__paper dt { font-weight: 700; }
+.exhibition-entry__paper dd { margin: 0; overflow-wrap: anywhere; }
+.exhibition-entry__paper [data-publication-title] { font-weight: 700; }
+#exhibition-duties p { margin: .34cqw 0; }
+#exhibition-duties p + p { font-size: .89cqw; color: #513f33; }
+.exhibition-entry__choices { display: flex; justify-content: center; gap: .85cqw; margin-top: .8cqw; }
+.exhibition-entry__choices button,
+.exhibition-entry__controls button {
+  min-height: 2.35cqw;
+  padding: .42cqw .9cqw;
+  border: 1px solid #8e6b4e;
+  border-radius: .13cqw;
+  color: #462e21;
+  background: #f4e8d5;
+  font: 700 1.04cqw/1.3 var(--serif);
+}
+.exhibition-entry__choices [data-register-public] {
+  border-color: #735144;
+  color: #fff0d9;
+  background: #745143;
+}
+.exhibition-entry__choices button:disabled { opacity: .52; }
+.exhibition-entry__choices button:not(:disabled):hover,
+.exhibition-entry__controls button:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.exhibition-entry__choices button:focus-visible,
+.exhibition-entry__controls button:focus-visible {
+  outline: 2px solid #713c30;
+  outline-offset: .17cqw;
+}
+.exhibition-entry__registration-note {
+  min-height: 2.8em;
+  margin: .62cqw 0 0;
+  color: #682d23;
+  text-align: center;
+  font: 700 .84cqw/1.4 var(--serif);
+}
+.exhibition-entry__stamp {
+  position: absolute;
+  inset: auto 12% 13% auto;
+  padding: .2em .28em;
+  transform: rotate(-9deg);
+  border: .12cqw double #ab3930;
+  border-radius: .15cqw;
+  color: #9c3127;
+  font: 2.04cqw/1 ExhibitionKai, serif;
+  pointer-events: none;
+}
+.exhibition-entry__status,
+.exhibition-entry__footer {
+  position: absolute;
+  bottom: 3.7%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: .85cqw;
+}
+.exhibition-entry__controls {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.exhibition-entry__footer {
+  inset-inline: 3.5%;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.exhibition-entry__controls button { pointer-events: auto; }
+.exhibition-entry__footer span,
+.exhibition-entry__status {
+  padding: .42cqw .7cqw;
+  color: #fff1db;
+  background: #382b22e8;
+  font: 600 .95cqw/1.4 var(--serif);
+}
+.exhibition-entry__status {
+  inset: auto auto 15.3% 50%;
+  width: max-content;
+  max-width: 70%;
+  transform: translateX(-50%);
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+}
+.exhibition-entry__viewer { z-index: 3; }
+.exhibition-entry__viewer .issue-leaf {
+  width: 34cqw;
+  height: auto;
+  aspect-ratio: 3508 / 4961;
+  left: 33%;
+  top: 2.0cqw;
+}
+.exhibition-entry__viewer .issue-tabs { inset: auto 3.5% 3.7%; }
+.exhibition-entry__viewer .issue-tab,
+.exhibition-entry__viewer .issue-unzoom {
+  padding: .55cqw .9cqw;
+  font-size: 1.06cqw;
+}
+.exhibition-entry__viewer .issue-unzoom { right: 4%; top: 6%; font-size: 1.9cqw; }
+.exhibition-entry__viewer .issue-save-status { font-size: .95cqw; }
+.exhibition-entry__viewer .issue-tabs > button:last-child { margin-left: auto; }
+.exhibition-entry__viewer .exhibition-browsing__manage { margin-left: .65cqw; opacity: .65; }
+
+.exhibition-browsing__pages { position: absolute; inset: 0; pointer-events: none; }
+.exhibition-browsing__pages button {
+  position: absolute;
+  top: 46.1%;
+  width: 3.34cqw;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: url('/xinqingnian/assets/art/room05/approved/brass-arrow-left.png') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 .13cqw .16cqw #3b211a69);
+}
+.exhibition-browsing__pages button[data-exhibition-page="previous"] { left: 12.14%; }
+.exhibition-browsing__pages button[data-exhibition-page="next"] { left: 77.34%; transform: scaleX(-1); }
+.exhibition-browsing__pages button:disabled { opacity: .37; filter: grayscale(.8); }
+.exhibition-browsing__pages button:not(:disabled):is(:hover, :focus-visible) {
+  filter: brightness(1.2) drop-shadow(0 .14cqw .18cqw #492f1b80);
+}
+.exhibition-browsing__note {
+  position: absolute;
+  inset: auto auto 8.5% 50%;
+  width: max-content;
+  max-width: 60%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: .38cqw .85cqw;
+  color: #38271d;
+  background: #f9ecd8e8;
+  border: 1px solid #a57e56;
+  text-align: center;
+  white-space: pre-line;
+  font: 600 .94cqw/1.55 var(--serif);
+}
+.exhibition-browsing__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .8cqw;
+  color: #fff0d7;
+  background: #231a16a8;
+  font: 1.04cqw/1.5 var(--serif);
+}
+
+.exhibition-management { position: relative; pointer-events: auto; margin-inline: .7cqw; }
+.exhibition-management .issue-tab:not(:disabled) { opacity: 1; }
+.exhibition-management__note,
+.exhibition-management__confirm {
+  position: absolute;
+  bottom: calc(100% + .45cqw);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 16cqw;
+  max-width: 28cqw;
+  margin: 0;
+  padding: .55cqw .85cqw;
+  border: 1px solid #a67e55;
+  background: #f5e9d5;
+  color: #3a2618;
+  text-align: center;
+  font: 500 1.05cqw/1.5 var(--serif);
+}
+.exhibition-management__confirm { z-index: 1; }
+.exhibition-management__confirm p { margin: 0 0 .45cqw; }
+.exhibition-management__confirm button { margin-inline: .2cqw; }

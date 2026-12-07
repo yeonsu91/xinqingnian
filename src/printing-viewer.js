@@ -1,6 +1,6 @@
 import {issueFilename,issuePNG} from './printing-issue.js';
 
-export async function showIssueViewer({plane,pub,rendered,first,reduced,cue,leave}){
+export async function showIssueViewer({plane,pub,rendered,first,reduced,cue,leave,leaveLabel='기록관으로 돌아가기',canSave=true,action}){
   const {canvas,regions}=rendered;
   const surface=document.createElement('section');surface.className='issue-view';surface.ariaLabel=pub.title;
   const leaf=document.createElement('div');leaf.className='issue-leaf';
@@ -33,19 +33,23 @@ export async function showIssueViewer({plane,pub,rendered,first,reduced,cue,leav
   surface.dataset.turn='open';back.remove();
   let zoom=1,x=0,y=0,drag=null,moved=false,lastArticle=null,blob=null;
   const nav=document.createElement('nav');nav.ariaLabel='특별호';nav.className='issue-tabs';
-  const status=document.createElement('span');status.className='issue-save-status';status.setAttribute('role','status');
-  const save=button('특별호 저장','issue-tab',async()=>{
-    save.disabled=true;
-    try{
-      blob??=await issuePNG(canvas);
-      if(!surface.isConnected)return;
-      const url=URL.createObjectURL(blob),a=document.createElement('a');
-      a.href=url;a.download=issueFilename(pub.title);document.body.append(a);a.click();a.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),60000);
-    }catch{status.textContent='이미지를 저장하지 못했습니다. 특별호 저장을 다시 눌러 주세요.';}
-    finally{save.disabled=false;}
-  });
-  nav.append(save,status,button('기록관으로 돌아가기','issue-tab',leave));
+  if(canSave){
+    const status=document.createElement('span');status.className='issue-save-status';status.setAttribute('role','status');
+    const save=button('특별호 저장','issue-tab',async()=>{
+      save.disabled=true;
+      try{
+        blob??=await issuePNG(canvas);
+        if(!surface.isConnected)return;
+        const url=URL.createObjectURL(blob),a=document.createElement('a');
+        a.href=url;a.download=issueFilename(pub.title);document.body.append(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
+      }catch{status.textContent='이미지를 저장하지 못했습니다. 특별호 저장을 다시 눌러 주세요.';}
+      finally{save.disabled=false;}
+    });
+    nav.append(save,status);
+  }
+  if(action)nav.append(action);
+  nav.append(button(leaveLabel,'issue-tab',leave));
   const close=button('×','issue-unzoom',()=>reset());close.ariaLabel='전체 지면으로';surface.append(nav,close);
   const W=leaf.offsetWidth,H=leaf.offsetHeight,buttons=[];
   function draw(){

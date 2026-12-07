@@ -1,5 +1,8 @@
 // A reset generation keeps suspended tabs and their pending writes out of a new game.
 export const gameSaveKey = 'new-youth-archive:v1';
+export const exhibitionProgressPrefix = 'new-youth-archive:exhibition:v1:';
+export const exhibitionEndingPrefix = 'new-youth-archive:exhibition-ending:v1:';
+export const exhibitionVisitKey = 'new-youth-archive:exhibition:visit';
 const printingDatabase = 'new-youth-archive:printing:v1';
 const generationKey = 'new-youth-archive:reset';
 const editorialKeys = ['new-youth-archive:editorial:v1', 'new-youth-archive:room03:step02-c-review'];
@@ -17,6 +20,7 @@ export function requestRestart(settings) {
 }
 
 function clearJournal() {
+  sessionStorage.removeItem(exhibitionVisitKey);
   for (const key of Object.keys(sessionStorage)) {
     if (key.startsWith('new-youth-archive:printing:pending:') ||
         editorialKeys.some(editor => key === editor + ':pending-manuscript')) sessionStorage.removeItem(key);
@@ -61,6 +65,9 @@ export async function finishRestart() {
       if (readGeneration() !== generation) return;
       clearJournal();
       for (const key of editorialKeys) localStorage.removeItem(key);
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith(exhibitionProgressPrefix) || key.startsWith(exhibitionEndingPrefix)) localStorage.removeItem(key);
+      }
       localStorage.setItem(gameSaveKey, JSON.stringify({settings}));
       localStorage.setItem(generationKey, id);
     } finally { db.close(); }

@@ -1,0 +1,141 @@
+@font-face {
+  font-family: ExhibitionKai;
+  src: url('/xinqingnian/assets/fonts/room04/DeskScriptTC.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: ExhibitionMaru;
+  src: url('/xinqingnian/assets/fonts/maru.woff2') format('woff2');
+  font-display: swap;
+}
+
+.exhibition-wall {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  height: 100%;
+  background: #f5f2e9 url('/xinqingnian/assets/art/room05/approved/exhibition-background.png') center / 100% 100% no-repeat;
+}
+.exhibition-wall__sign {
+  position: absolute;
+  top: 15.1852%;
+  left: 46.09375%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 19.7917%;
+  height: 7.2222%;
+  margin: 0;
+  border: 1px solid #e8ecdcc7;
+  border-radius: .1cqw;
+  background: linear-gradient(160deg, #eff3e5a1, #e1d9c75e);
+  backdrop-filter: blur(.27cqw);
+  box-shadow: 0 .13cqw .23cqw #33291c4a, inset 0 .05cqw #fbfff1b3, inset 0 -.05cqw #655e4050;
+  color: #3e3024;
+  font: 400 2.03cqw/1 ExhibitionKai, serif;
+  letter-spacing: .065em;
+}
+.exhibition-wall__screw {
+  position: absolute;
+  inset: .40cqw auto auto .39cqw;
+  box-sizing: border-box;
+  width: .61cqw;
+  height: .61cqw;
+  border: 1px solid #625b43;
+  border-radius: 50%;
+  background: radial-gradient(circle at 63% 29%, #ede8d4, #aaa18b 62%, #69614e 96%);
+  box-shadow: .02cqw .06cqw .08cqw #2d241a7d;
+  --screw-angle: 22deg;
+}
+.exhibition-wall__screw::after {
+  content: '';
+  position: absolute;
+  inset: 43% 17% auto;
+  height: 17%;
+  border-radius: 1px;
+  transform: rotate(var(--screw-angle));
+  background: #4b4537;
+}
+.exhibition-wall__screw[data-corner$='end'] { inset-inline: auto .39cqw; --screw-angle: -36deg; }
+.exhibition-wall__screw[data-corner^='bottom'] { inset-block: auto .40cqw; --screw-angle: 33deg; }
+.exhibition-wall__screw[data-corner='bottom-end'] { --screw-angle: -15deg; }
+
+.exhibition-wall__work {
+  position: absolute;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #35251a;
+  font: 400 .47cqw/1.15 ExhibitionMaru, 'Apple SD Gothic Neo', sans-serif;
+  text-align: center;
+}
+button.exhibition-wall__work { cursor: pointer; }
+.exhibition-wall__picture {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1055 / 1491;
+}
+.exhibition-wall__page {
+  position: absolute;
+  top: 7.38%;
+  left: 7.15%;
+  width: 85.7%;
+  aspect-ratio: 3508 / 4961;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #eee3cb;
+}
+.exhibition-wall__page canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.exhibition-wall__picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/xinqingnian/assets/art/room05/approved/walnut-frame.png') center / 100% 100% no-repeat;
+  filter: drop-shadow(.055cqw .10cqw .12cqw #331b104f);
+  pointer-events: none;
+}
+button.exhibition-wall__work:is(:hover, :focus-visible) .exhibition-wall__picture::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 4.75% 3.2% 4.3%;
+  outline: .11cqw solid #8c5a31;
+  outline-offset: .15cqw;
+  pointer-events: none;
+}
+.exhibition-wall__caption {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: -12%;
+  width: 117%;
+  aspect-ratio: 2172 / 724;
+  display: grid;
+  align-content: center;
+  row-gap: .08cqw;
+  padding-inline: 8.5%;
+  background: url('/xinqingnian/assets/art/room05/approved/brass-nameplate.png') center / contain no-repeat;
+}
+.exhibition-wall__caption > * {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.exhibition-wall__title { font-size: .51cqw; font-weight: 700; }
+.exhibition-wall__byline { font-size: .39cqw; }
+.exhibition-wall__work[data-render='error'] .exhibition-wall__page {
+  padding: .25cqw;
+  font: inherit;
+}

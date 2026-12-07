@@ -15,12 +15,15 @@
   <link rel="stylesheet" href="/xinqingnian/src/epilogue.css">
   <link rel="stylesheet" href="/xinqingnian/src/editorial.css?v=press-bundle-4">
   <link rel="stylesheet" href="/xinqingnian/src/printing-house.css?v=printing-return-1">
+  <link rel="stylesheet" href="/xinqingnian/src/exhibition-gallery.css">
+  <link rel="stylesheet" href="/xinqingnian/src/exhibition-entry.css">
+  <link rel="stylesheet" href="/xinqingnian/src/exhibition-finale.css">
   <script type="importmap">{
   "imports": {
     "/xinqingnian/src/printing-video.js": "/xinqingnian/src/printing-video.js?v=printing-return-1",
     "/xinqingnian/src/printing-flow.js": "/xinqingnian/src/printing-flow.js?v=printing-return-1",
     "/xinqingnian/src/printing-titles.js": "/xinqingnian/src/printing-titles.js?v=printing-return-1",
-    "/xinqingnian/src/printing-house.js": "/xinqingnian/src/printing-house.js?v=printing-return-1",
+    "/xinqingnian/src/printing-house.js": "/xinqingnian/src/printing-house.js?v=exhibition-entry-1",
     "/xinqingnian/src/investigation-state.js": "/xinqingnian/src/investigation-state.js?v=usability-3",
     "/xinqingnian/src/content-hints.js": "/xinqingnian/src/content-hints.js?v=study-2",
     "/xinqingnian/src/study-controls.js": "/xinqingnian/src/study-controls.js?v=usability-3",
@@ -40,10 +43,10 @@
     "/xinqingnian/src/audio.js": "/xinqingnian/src/audio.js?v=press-bundle-1",
     "/xinqingnian/src/investigation.js": "/xinqingnian/src/investigation.js?v=usability-3",
     "/xinqingnian/src/board-view.js": "/xinqingnian/src/board-view.js?v=usability-3",
-    "/xinqingnian/src/view.js": "/xinqingnian/src/view.js?v=printing-return-1",
+    "/xinqingnian/src/view.js": "/xinqingnian/src/view.js?v=exhibition-finale-1",
     "/xinqingnian/src/epilogue.js": "/xinqingnian/src/epilogue.js?v=archive-sequence-3",
     "/xinqingnian/src/archive-lighting.js": "/xinqingnian/src/archive-lighting.js?v=archive-sequence-3",
-    "/xinqingnian/src/archive-return.js": "/xinqingnian/src/archive-return.js?v=printing-return-1",
+    "/xinqingnian/src/archive-return.js": "/xinqingnian/src/archive-return.js?v=exhibition-finale-1",
     "/xinqingnian/src/timing.js": "/xinqingnian/src/timing.js?v=commission-1",
     "/xinqingnian/src/editorial-view.js": "/xinqingnian/src/editorial-view.js?v=reader-1",
     "/xinqingnian/src/editorial-assignment.js": "/xinqingnian/src/editorial-assignment.js?v=reader-1",
@@ -62,9 +65,9 @@
     "/xinqingnian/src/editorial-clip.js": "/xinqingnian/src/editorial-clip.js?v=experiment-1",
     "/xinqingnian/src/editorial-letters.js": "/xinqingnian/src/editorial-letters.js?v=issue-edits-1",
     "/xinqingnian/src/editorial.js": "/xinqingnian/src/editorial.js?v=settings-restart-1",
-    "/xinqingnian/src/save.js": "/xinqingnian/src/save.js?v=printing-return-1",
+    "/xinqingnian/src/save.js": "/xinqingnian/src/save.js?v=exhibition-finale-1",
     "/xinqingnian/src/investigation-tour.js": "/xinqingnian/src/investigation-tour.js?v=usability-3",
-    "/xinqingnian/src/app.js": "/xinqingnian/src/app.js?v=printing-return-1"
+    "/xinqingnian/src/app.js": "/xinqingnian/src/app.js?v=exhibition-finale-1"
   }
 }</script>
   <script type="module" src="/xinqingnian/src/start.js"></script>
@@ -95,7 +98,7 @@
     </dialog>
     <dialog id="restart-dialog" class="settings" aria-labelledby="restart-title" aria-describedby="restart-description">
       <div class="settings-heading"><h2 id="restart-title">처음부터 시작할까요?</h2></div>
-      <p id="restart-description">이 브라우저의 조사 기록, 편집 원고, 발행한 특별호가 모두 지워집니다. 지운 기록은 복구할 수 없습니다. 음량과 화면 설정은 유지됩니다.</p>
+      <p id="restart-description">이 브라우저의 조사 기록, 편집 원고, 발행한 특별호와 전시 선택이 모두 지워집니다. 지운 기록은 복구할 수 없습니다. 음량과 화면 설정은 유지됩니다.</p>
       <button type="button" class="settings-action" id="cancel-restart" autofocus>취소</button>
       <button type="button" class="settings-action restart-action" id="confirm-restart">모든 기록 지우고 시작</button>
       <p id="restart-error" role="alert"></p>

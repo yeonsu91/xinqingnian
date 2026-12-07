@@ -2,7 +2,7 @@ import { archiveCompletionLighting, warmArchiveLight } from './archive-lighting.
 
 export function archiveReturn({ state, scene, clock, sound, reduced, fade, paintArchive, write }) {
   // The room calls this after committing its own completion and confirming the exit.
-  return async ({ room, completed = false, commitReturn }) => {
+  return async ({ room, completed = false, commitReturn, revealCompletion }) => {
     const epilogue = state.room02.puzzle.final.report?.epilogue;
     const transition = completed ? archiveCompletionLighting(room, epilogue, state.archiveReturn) : null;
     const loading = transition ? warmArchiveLight(transition.to) : undefined;
@@ -12,7 +12,7 @@ export function archiveReturn({ state, scene, clock, sound, reduced, fade, paint
     await loading;
 
     if (commitReturn) {
-      if (!commitReturn(transition)) {
+      if (!await commitReturn(transition)) {
         await fade(1, 0, short ? 85 : 220);
         return false;
       }
@@ -37,6 +37,7 @@ export function archiveReturn({ state, scene, clock, sound, reduced, fade, paint
         await clock.play(seam.animate([{opacity:0},{opacity:.88}],{duration:short ? 80 : 680}));
       }
       await light;
+      if (revealCompletion) await revealCompletion();
     }
     return true;
   };
