@@ -434,14 +434,14 @@ settingsButton.addEventListener('click', () => {
   ending.suspend();
   clock.pause();
   stage.dataset.paused = 'true';
-  settings.showModal();
+  settings.showModal();roomFour.syncMedia();
   if (stage.dataset.screen === 'editorial' || stage.dataset.editorialPhase === 'entering') roomThree.roomMix();
   byId('settings-title').focus();
 });
 settings.querySelector('[data-close-settings]').addEventListener('click', () => settings.close());
 settings.addEventListener('close', () => {
   stage.dataset.paused = 'false';
-  clock.resume();ending.resumeMedia();
+  clock.resume();ending.resumeMedia();roomFour.syncMedia();
   if (stage.dataset.screen === 'editorial' || stage.dataset.editorialPhase === 'entering') roomThree.onSettingsClosed();
   if (!opening && stage.dataset.screen === 'interrogation' && !busy && !visit().revealed
       && state.settings.speed === 0 && dialogue(visit())) finishTyping();
@@ -454,7 +454,7 @@ settings.addEventListener('input', event => {
   if (!Object.hasOwn(state.settings, id)) return;
   state.settings[id] = id === 'reduced' ? checked : Number(value);
   syncSettings();
-  sound.update(state.settings);ending.syncVolume();
+  sound.update(state.settings);ending.syncVolume();roomFour.syncMedia();
   writeSettings(state);
 });
 returnButton.addEventListener('click', () => {

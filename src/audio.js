@@ -1,6 +1,8 @@
 const path = '/xinqingnian/assets/audio/';
 const clips = {
   drawerSlide: ['drawer-slide.wav', .32],
+  pressClamp: ['brass-detent.wav', .18, 1.22],
+  pressHinge: ['creak.m4a', .20, .77, {cutoff:1500,pan:.22}],
   detent: ['brass-detent.wav', .4],
   paperAlign: ['paper-align.wav', .32],
   case2:['case-2.m4a',.78],

@@ -1,7 +1,7 @@
-import { collectedPacket } from './editorial-bundle.js';
+import { mountPrintingFlow, overviewURL } from './printing-flow.js';
 import { backIcon } from './investigation-icons.js';
 
-const overview = '/xinqingnian/assets/art/room04/bg-r04-overview-v01.webp';
+
 
 // Both swinging leaves sample the actual facade at its current daylight and scale.
 function openDoor(door, scene, clock, duration) {
@@ -31,6 +31,7 @@ function openDoor(door, scene, clock, duration) {
 
 export function printingHouse({state,stage,scene,clock,sound,settings,reduced,setScreen,lock,write,say,
   collectedIssue,paintArchive,returnToArchive,fade}) {
+  let releaseFlow;
   const doorSelector = '[data-door="04"]';
   const cue = name => sound.effect(name,()=>!settings.open);
   const focus = selector => { if (!settings.open) scene.querySelector(selector)?.focus({preventScroll:true}); };
@@ -62,7 +63,7 @@ export function printingHouse({state,stage,scene,clock,sound,settings,reduced,se
     image.className = 'plate';
     image.alt = '창가 조판대와 오른쪽의 주철 활판 인쇄기';
     image.draggable = false;
-    image.src = overview;
+    image.src = overviewURL;
     const decoded = image.decode().then(()=>true,()=>false);
     try {
       if (!restore) {
@@ -83,8 +84,7 @@ export function printingHouse({state,stage,scene,clock,sound,settings,reduced,se
       room.className = 'printing-room';
       room.tabIndex = -1;
       room.ariaLabel = '04 인쇄소';
-      const packet = collectedPacket(issue);
-      room.append(image,packet);
+
       const back = document.createElement('button');
       back.type = 'button';
       back.className = 'settings-button editorial-back';
@@ -93,12 +93,15 @@ export function printingHouse({state,stage,scene,clock,sound,settings,reduced,se
       back.innerHTML = backIcon;
       state.screen = 'printing';
       if (!restore && write() === false) return;
+      releaseFlow?.();
       scene.replaceChildren(room,back);
+      releaseFlow=mountPrintingFlow(room,issue,{cue,reduced,publicationScope:'game',returnToArchive:leave,volume:()=>state.settings.effects/100,paused:()=>settings.open});
       setScreen('printing');
       sound.mix(.32,.17);
       if (!restore) {
         await fade(1,0,short ? 120 : 900);
-        if (!short) await clock.play(packet.animate([
+        const packet = room.querySelector('.r04-packet-art');
+        if (!short && packet) await clock.play(packet.animate([
           {filter:'brightness(1)'},{filter:'brightness(1.13)',offset:.52},{filter:'brightness(1)'}
         ],{duration:800,easing:'ease-in-out'}));
       }
@@ -114,6 +117,8 @@ export function printingHouse({state,stage,scene,clock,sound,settings,reduced,se
     try {
       state.screen = 'archive';
       if (write() === false) return;
+      releaseFlow?.();
+      releaseFlow=null;
       cue('shut');
       await returnToArchive({room:'04'});
     } finally {
@@ -121,5 +126,5 @@ export function printingHouse({state,stage,scene,clock,sound,settings,reduced,se
       focus(doorSelector);
     }
   }
-  return {enter,leave};
+  return {enter,leave,syncMedia:()=>releaseFlow?.syncMedia()};
 }
