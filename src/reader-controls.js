@@ -8,10 +8,10 @@ import {folderAvailable,freshDraft,results,rowKey} from './reader-state.js';
 import {documentRackBox,hypothesis} from './reader-view.js';
 import {indexPrint} from './cabinet-view.js';
 
-export function readerControls({room,scene,data,studyData,run,write,render,focus,waitPlane,clock,reduced,sound,panel}){
+export function readerControls({room,scene,data,studyData,run,write,render,focus,waitPlane,clock,reduced,sound,panel,verdict}){
   const state=room.puzzle.reader;
   const $=s=>scene.querySelector(s);
-  async function turn(){
+  async function turn(onTurn){
     const final=room.panel==='theme-result',third=room.panel==='timeline-result';
     if(final?!room.puzzle.content.themeReported:third?!state.timelineReported:(!room.puzzle.board.reported||room.panel!=='result'))return;
     await run(async()=>{
@@ -22,6 +22,7 @@ export function readerControls({room,scene,data,studyData,run,write,render,focus
       if(!third&&!final&&first)state.cuePending=true;
       room.puzzle.board.resultOpen=false;
       room.panel=final?'final-intro':third?'content-report':'hypothesis';
+      onTurn?.();
       write();
 
       // Keep the physical board and the close control mounted. The new leaf lies under the old one.
@@ -89,7 +90,7 @@ export function readerControls({room,scene,data,studyData,run,write,render,focus
       d.testedRow=d.row;d.testedForm=d.form;
       const check=results(originals[id],d);
       if(check.row && check.form)state.pending=id;
-      write();render();
+      write();verdict('reader:'+id,JSON.stringify([d.row,d.form]),Boolean(state.pending));render();
       if(!state.pending){focus('reader-index');return;}
       await delay(200);sound.effect('stamp');$('.b1-stamp').classList.add('pressed');
       await delay(550);

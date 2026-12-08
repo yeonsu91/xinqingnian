@@ -3,7 +3,7 @@ import {setEvidence,verifyFinal,newSecond,setSecondEvidence,verifySecond,publica
 import {researchControls} from './research-controls.js';
 
 export function finalControls(context){
-  const {room,scene,run,clock,reduced,sound,write,render,focus,panel,say}=context;
+  const {room,scene,run,clock,reduced,sound,write,render,focus,panel,say,verdict}=context;
   const research=researchControls(context);
   const f=room.puzzle.final;
   const get=selector=>scene.querySelector(selector);
@@ -82,7 +82,9 @@ export function finalControls(context){
     }
     return run(async()=>{
       if(current.complete)clearBoardFocus();
-      write();render();
+      write();
+      verdict(f.second?'final-II':'final-I',JSON.stringify([...current.works,current.topic]),current.complete);
+      render();
       const el=get(current.complete?'.final-seal':'.final-checks');
       if(current.complete)sound.effect('stamp');else sound.effect('select');
       await play(el,current.complete?[{opacity:.1,scale:'1.2'},{opacity:1,scale:'1'}]:[{opacity:.25},{opacity:1}],320);

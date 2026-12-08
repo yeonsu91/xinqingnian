@@ -363,7 +363,7 @@ async function leaveRoom(reveal) {
 const ending=epiloguePlayer({state,scene,settings,clock,sound,write,paintArchive,setScreen,lock:setBusy,
   fade:(from,to,ms)=>opacity(blackout,from,to,ms),reduced});
 const roomTwo = investigation({state,scene,stage,clock,sound,settings,reduced,lock:setBusy,
-  fade:(from,to,ms)=>opacity(blackout,from,to,ms),setScreen,paintArchive,write,say,isBusy:()=>busy,ending});
+  fade:(from,to,ms)=>opacity(blackout,from,to,ms),setScreen,paintArchive,write,writeAssistance:()=>writeSave(state,true,{protectSnapshot:true}),say,isBusy:()=>busy,ending});
 const returnToArchive = archiveReturn({ state, scene, clock, sound, reduced, paintArchive, write,
   fade: (from, to, ms) => opacity(blackout, from, to, ms) });
 const roomThree = editorial({ state, stage, scene, clock, sound, settings, reduced, lock: setBusy,

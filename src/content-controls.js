@@ -6,7 +6,7 @@ import {copyFace,registerCover} from './theme-register-view.js';
 import {publications} from './ledger-records.js';
 import {keyImage} from './content-view.js';
 
-export function contentControls({room,scene,ui,selected,select,move,panel,render,write,run,clock,reduced,sound,focus,say,ready,inventory,preview}){
+export function contentControls({room,scene,ui,selected,select,move,panel,render,write,run,clock,reduced,sound,focus,say,ready,inventory,preview,verdict}){
   const c=room.puzzle.content,find=id=>scene.querySelector('[data-r2="'+id+'"]');
   let gesture=null;
   function note(text){
@@ -141,7 +141,9 @@ export function contentControls({room,scene,ui,selected,select,move,panel,render
   function verify(){
     if(c.pending||c.arrivals[c.work])return;
     if(!judge(c)){note('모든 근거와 주제 카드를 붙인 뒤 도장을 누르십시오.');return;}
-    reset();write();render();
+    reset();write();
+    verdict('content:'+c.work,JSON.stringify(c.drafts[c.work].map(pair=>[pair.evidence,pair.theme])),Boolean(c.pending));
+    render();
     if(c.pending)return run(()=>deliver(false));
     sound.effect('paper');
     const checks=c.checks[c.work],i=checks.findIndex(v=>v!=='pass');

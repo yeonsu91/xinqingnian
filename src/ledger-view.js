@@ -19,8 +19,8 @@ export function ledgerSpread(r){
     '<nav aria-label="장부 열람">'+action('ledger-prev','이전 두 쪽','‹ 이전',r.spread===0)+
     action('ledger-shelve','기록철 덮기','덮기')+action('ledger-next','다음 두 쪽','다음 ›',r.spread===5)+'</nav></article>';
 }
-export function timelineReport(){
+export function timelineReport(decision){
   return '<article class="r2-leaf b2-result"><p class="r2-code" lang="en">FILE NO. NY-1915</p><h1>CASE 02. 시간의 흔적</h1><section><h2>2차 조사 완료</h2>'+
     '<p>복원한 기록에서 번역문의 구성은 게재 시기에 따라 다른 양상을 보였다.</p><p>제5권의 조사 자료에서는 문학 작품이, 제8권의 조사 자료에서는 비문학 작품이 두드러졌다.</p>'+
-    '</section><section><p>서로 다른 형식으로 소개된 글들.</p><p>그 안에는 어떤 시대의 고민이 담겨 있었을까?</p></section><button class="c3-next" data-r2="report-next" aria-label="다음 장 · CASE 03 지면 너머의 세계">다음 장 <span aria-hidden="true">›</span></button></article>';
+    '</section><section><p>서로 다른 형식으로 소개된 글들.</p><p>그 안에는 어떤 시대의 고민이 담겨 있었을까?</p></section>'+(decision || '<button class="c3-next" data-r2="report-next" aria-label="다음 장 · CASE 03 지면 너머의 세계">다음 장 <span aria-hidden="true">›</span></button>')+'</article>';
 }

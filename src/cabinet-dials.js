@@ -62,6 +62,6 @@ export function cabinetDials({scene,room,stage,clock,sound,reduced,run,ready,ren
     const el=dial(e);if(!el||!['ArrowUp','ArrowDown','Enter',' '].includes(e.key))return;
     e.preventDefault();if(!e.repeat&&!gesture)advance(index(el),e.key==='ArrowDown'?-1:1);
   });
-  return {cancel};
+  return {cancel,advance};
 }
 
