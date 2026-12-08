@@ -7,6 +7,8 @@ import {timelineReport} from './ledger-view.js';
 import {hypothesis,power,readerFace,readerIndex,restoredDetail} from './reader-view.js';
 import { backIcon, phoneIcon, notebookIcon } from './investigation-icons.js';
 import { notebookEntries, tabs, toolNames } from './investigation-state.js';
+import { caseDecision } from './investigation-case-transfer.js';
+import { supportOptions } from './investigation-support.js';
 
 import { art, bundle, common, picture, rect } from './investigation-art.js';
 import { caseBackground, caseLayers, caseTargets, caseControls, viewNames, stencilIcon, requestPage } from './cabinet-view.js';
@@ -111,10 +113,37 @@ function notebook(room,resources) {
     }).join('')+
     `<h2 class="r2-notetitle"><small>조사 노트</small>${tabs[tab]}</h2>${column(entries.slice(0,split),false)}${column(entries.slice(split),true)}${paging(true)}${paging(false)}`;
 }
-function call(room,hint) {
-  return `<section class="r2-callshade" role="dialog" aria-label="수사관 전화"><div class="r2-call ${room.phone==='physical'?room.view:'hudcall'}">
-    <h2>수사관</h2><p aria-live="polite">${hint.text}</p><div>${hint.next?`<button data-r2="hint">${hint.next}</button>`:''}
-    <button data-r2="hangup">통화 종료</button></div></div></section>`;
+function escapeDialogue(text) {
+  return text.replace(/[&<>]/g, char=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[char]);
+}
+function transferReceipt(current, all) {
+  const next=current.id==='final'?'교차 조사 기록을 정리합니다. 역자 서문과 후속 자료는 직접 열 수 있습니다.'
+    :all?'보고서를 받을 때마다 다음 사건도 인수할지, 직접 조사할지 고를 수 있습니다.'
+      :'현재 사건의 조사보고서를 전달합니다. 다음 사건은 보고서의 다음 장을 넘기면 시작됩니다.';
+  const heading=all?'남은 조사 기록 인계서':'조사 기록 인계서';
+  return `<section class="r2-callshade r2-transfer-shade" role="dialog" aria-modal="true" aria-label="${heading}">
+    <div class="r2-call r2-transfer"><h2>${heading}</h2>
+      <p class="r2-transfer-case"><strong>${escapeDialogue(current.number+' · '+current.title)}</strong></p>
+      <p>이미 확보한 기록은 보존하고, ${all?'남은 사건의 기록을 한 사건씩 복원합니다.':'이 사건에 남아 있는 단서와 사본, 관계를 복원합니다.'}</p>
+      <p>${next}</p>
+      <div class="r2-call-actions"><button data-r2="support-case-confirm">기록 인수하기</button><button data-r2="support-case-cancel">취소</button></div>
+    </div></section>`;
+}
+export function phoneCall(room, hint, preview, support={}) {
+  const { offered, offeredCase, offeredAll, receipt, all, confirmation, reply } = support;
+  if(receipt&&!reply)return transferReceipt(receipt,all);
+  const menu = !hint && !confirmation && !reply;
+  const enabled = id => id==='support-hint'||id==='support-solve'&&Boolean(offered)||id==='support-case'&&Boolean(offeredCase)||id==='support-all'&&Boolean(offeredAll);
+  const options = preview ? supportOptions : supportOptions.filter(([id])=>enabled(id));
+  const prompt = reply ? '' : confirmation ? '다음 조사 과제를 해결할까요?' : hint?.text ?? '어떤 도움이 필요하십니까?';
+  return `<section class="r2-callshade" role="dialog" aria-label="수사관 전화"><div class="r2-call ${room.phone==='physical'?room.view:'hudcall'}" ${menu?'data-support-menu':''}>
+    <h2>수사관</h2><p aria-live="polite" ${reply?'tabindex="-1"':''}>${prompt}</p>
+    ${menu ? `<ul class="r2-support-options" aria-label="조사 지원 선택">${options.map(([id,title,description])=>
+      `<li><button type="button" data-r2="${id}" ${enabled(id)?'':'disabled'}><strong>${title}</strong><small>${description}</small></button></li>`).join('')}</ul>` : ''}
+    ${confirmation&&!reply?`<p class="r2-support-task"><strong>${escapeDialogue(offered.label)}</strong></p>
+      <div class="r2-call-actions"><button data-r2="support-confirm">해결 확인</button><button data-r2="support-cancel">취소</button></div>`:
+      reply?'':`<div class="r2-call-actions">${hint?.next?`<button data-r2="hint">${hint.next}</button>`:''}
+      <button data-r2="hangup">통화 종료</button></div>`}</div></section>`;
 }
 function roomGuide(room){
   if(room.view!=='room'||room.panel||room.phone)return '';
@@ -132,25 +161,34 @@ function roomGuide(room){
   else text=c.aligned?'왼쪽 책장의 숫자 자물쇠를 살펴보십시오.':c.rows.length?'가운데 책상의 중앙 서랍을 살펴보십시오.':'왼쪽 책장에서 게재 색인을 펼치십시오.';
   return '<p class="a3-guide">'+text+'</p>';
 }
-export function markup(room,resources,hint,travel,ui) {
+export function markup(room,resources,hint,travel,ui,preview,support) {
   const pane=room.panel,ph=room.phone;
   const b=room.puzzle.board;
+  const next=caseDecision(room);
+  const choice=next?`<div class="r2-report-decision" role="group" aria-label="다음 사건 진행 방식">
+    <p>다음 사건 · ${escapeDialogue(next.number+' '+next.title)}</p>
+    <button type="button" data-r2="transfer-continue">계속 인수하기</button>
+    <button type="button" data-r2="transfer-direct">직접 조사하기</button>
+  </div>`:'';
   const wall=room.view==='room'&&Object.keys(b.positions).length?'<div class="a5-wall">'+boardView(room.puzzle.study,b,resources.study,true)+'</div>':'';
   const result=()=>'<article aria-label="'+resources.study.report.title+'" class="a5-report">'+
     picture(boardArt+'report/leaf.png',[0,0,1092,726],'a3-paper')+
     picture(boardArt+'report/lettering.png',[0,0,1092,726],'a5-result-ink')+
-    picture(boardArt+'report/page-corner.png',[0,0,1092,726],'b1-corner')+
-    '<button class="b1-next" data-r2="report-next" aria-label="다음 장 · CASE 02 시간의 흔적"></button>'+
+    (choice || picture(boardArt+'report/page-corner.png',[0,0,1092,726],'b1-corner')+
+      '<button class="b1-next" data-r2="report-next" aria-label="다음 장 · CASE 02 시간의 흔적"></button>')+
     '<span class="a5-sr">'+[resources.study.report.status,...resources.study.report.paragraphs].join(' ')+'</span></article>';
   return `<section class="r2" aria-label="${names[room.view]}" data-view="${room.view}">
     <div class="r2-artplane"><img class="r2-world" draggable="false" src="${backdrop(room.view,room.puzzle)}" alt="${names[room.view]}">
     ${wall}${cabinetFace(room.view,room.puzzle.content)}${objects(room,resources,travel)}${caseLayers(room,resources.case,travel)}${room.puzzle.reader.started?power(room.view):''}${ph?phoneLayers(room.view,resources):''}</div>
     <div class="r2-space" ${pane||ph?'inert':''}>${roomGuide(room)}${targets(room,resources)}${caseControls(room,resources.case)}${studyControls(room,resources.study,ui,travel)}${readerFace(room,resources)}${contentSurface(room,resources.study,ui)}
     ${room.view==='room'&&!room.reportRead?'<i class="r2-glimmer"></i>':''}</div>
-    <div ${pane||ph?'inert':''}>${slots(room,resources,ui)}</div>
+    <div class="r2-inventory" ${pane||ph?'inert':''}>${slots(room,resources,ui)}</div>
     ${pane?`<section class="r2-modal ${reportNames[pane]?'research-modal':''}" aria-label="${reportNames[pane]|| (pane==='historical-leaf'?'역자 서문 2':pane==='final-intro'?'FINAL CASE 보이지 않는 연결':pane==='final-detail'?'교차 조사 상세 기록':pane==='final-feedback'?'교차 조사 판정 기록':pane==='theme-result'?'3차 조사보고서':pane==='content-report'?'CASE 03 지면 너머의 세계':pane==='timeline-result'?'2차 조사보고서':pane==='hypothesis'?'CASE 02 시간의 흔적':pane==='reader-index'?'게재 색인':pane==='result'?'1차 조사보고서':['work-detail','work-original'].includes(pane)?'작품 상세 기록':pane==='report'?'미완성 연구보고서':pane==='request-copy'?'열람 신청서':'조사 노트')}" role="dialog" ${ph?'inert':''}>
-    ${reportNames[pane]?researchPane(room):pane==='historical-leaf'?historicalLeaf():pane==='final-intro'?finalIntro():pane==='final-detail'?finalDetail(room,resources.study):pane==='final-feedback'?finalFeedback(room):pane==='theme-result'?themeReport():pane==='content-report'?contentReport(room.puzzle.content):pane==='timeline-result'?timelineReport():pane==='hypothesis'?hypothesis():pane==='reader-index'?readerIndex(room.puzzle.reader,resources.case):pane==='result'?result():pane==='work-original'?workDetail(room,resources.study)+'<button class="b1-original-back" data-r2="published-detail">게재 기록으로</button>':pane==='work-detail'?(restoredDetail(room,resources.study)||workDetail(room,resources.study)):pane==='report'?report():pane==='request-copy'?requestPage(resources.case):notebook(room,resources)}<button class="r2-x ${pane}" data-r2="close" aria-label="닫기">×</button></section>`:''}
+    ${reportNames[pane]?researchPane(room):pane==='historical-leaf'?historicalLeaf():pane==='final-intro'?finalIntro():pane==='final-detail'?finalDetail(room,resources.study):pane==='final-feedback'?finalFeedback(room):pane==='theme-result'?themeReport(choice):pane==='content-report'?contentReport(room.puzzle.content):pane==='timeline-result'?timelineReport(choice):pane==='hypothesis'?hypothesis():pane==='reader-index'?readerIndex(room.puzzle.reader,resources.case):pane==='result'?result():pane==='work-original'?workDetail(room,resources.study)+'<button class="b1-original-back" data-r2="published-detail">게재 기록으로</button>':pane==='work-detail'?(restoredDetail(room,resources.study)||workDetail(room,resources.study)):pane==='report'?report():pane==='request-copy'?requestPage(resources.case):notebook(room,resources)}<button class="r2-x ${pane}" data-r2="close" aria-label="닫기">×</button></section>`:''}
     <nav class="r2-nav"><button data-r2="back" aria-label="복귀" title="복귀">${backIcon}</button>
-    <button data-r2="hud" aria-label="전화기" title="전화기">${phoneIcon}</button></nav>${ph?call(room,hint):''}
+    <button class="r2-support-button" data-r2="hud" aria-label="조사 지원" aria-describedby="r2-support-tip" aria-haspopup="dialog" aria-expanded="${Boolean(ph)}">
+      ${phoneIcon}<span class="r2-support-label">조사 지원</span>
+      <span class="r2-support-tip" id="r2-support-tip">힌트 및 조사 해결 지원</span>
+      <span class="r2-support-nudge" aria-hidden="true">도움이 필요하십니까?</span></button></nav>${ph?phoneCall(room,hint,preview,support):''}
     </section>`;
 }

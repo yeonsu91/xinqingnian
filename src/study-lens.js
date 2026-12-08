@@ -31,6 +31,10 @@ export function readingLens(scene,stage,data,doc,images){
     return [(e.clientX-b.left)*s,(e.clientY-b.top)*s];
   }
   draw(cx,cy);
-  return {draw,coords,at:()=>[cx,cy]};
+  function aim(person) {
+    const sign=strokes.find(item=>item.person===person);
+    if(sign)draw(sign.mx,sign.my);
+  }
+  return {draw,coords,aim,at:()=>[cx,cy]};
 }
 

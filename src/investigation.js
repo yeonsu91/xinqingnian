@@ -12,7 +12,12 @@ import { caseViews, caseCaller } from './cabinet-state.js';
 import { cabinetDials } from './cabinet-dials.js';
 import { lines } from './story.js';
 import { toolNames, logOnce, tabs } from './investigation-state.js';
-import { markup, common, bundle, leaf, backdrop, rect } from './investigation-view.js';
+import { markup, phoneCall, phoneLayers, common, bundle, leaf, backdrop, rect } from './investigation-view.js';
+import { typeDialogue } from './timing.js';
+import { currentInvestigation, sameTask } from './investigation-solve.js';
+import { solveInvestigation } from './investigation-solve-run.js';
+import { availableAll, availableCase, caseById, caseComplete, caseDecision, currentCase, transferCase } from './investigation-case-transfer.js';
+import { investigationMilestones, investigationSupport } from './investigation-support.js';
 
 import {studyViews,marks,documents,complete} from './study-state.js';
 import {studyResources,studyControls} from './study-view.js';
@@ -77,14 +82,45 @@ async function prepare(view, panel, phone, r, held, c) {
 }
 
 export function investigation({state,scene,stage,clock,sound,settings,reduced,lock,fade,setScreen,
-  paintArchive,write,say,isBusy,ending}) {
+  paintArchive,write:save,writeAssistance,say,isBusy,ending}) {
   const room=state.room02;
   let r, selected=null, traveling=null, drag=null;
   let firstGlimmer=false;
+  let briefingOnEntry=false, showingHint=false;
+  let offered=null, confirmation=false, assisting=false, reply=false, operation;
+  const confirmedLine='현재 조사에 필요한 기록을 확인했습니다. 나머지 조사는 직접 이어가십시오.';
   const $=s=>scene.querySelector(s);
   let pendingFocus=null;
   const focus=id=>{if(isBusy()){pendingFocus=id;return;}if(!settings.open)$(`[data-r2="${id}"]`)?.focus({preventScroll:true});};
   const active=()=>stage.dataset.screen==='investigation';
+  const preview=location.hostname==='127.0.0.1'&&location.port==='4343'&&location.pathname==='/room02-support-stage01/';
+  const support=investigationSupport(stage,()=>active()&&!document.hidden&&!settings.open&&!isBusy()&&
+    !assisting&&!room.panel&&!room.phone&&room.puzzle.final.report?.epilogue?.phase!=='done'&&
+    !['application','index','sheet','document','directory'].includes(room.view)&&
+    !(room.view==='folder'&&(room.puzzle.board.face==='inside'||room.puzzle.board.attached.includes(room.puzzle.board.folder)))&&
+    !(room.view==='reading'&&(room.puzzle.content.work||room.puzzle.content.registerOpen))&&
+    !(room.view==='reader'&&room.puzzle.reader.ledgerOpen)&&
+    !$('.room-tour,.a4-notes[open],.a4-board-light,.b1-reader-cue'));
+  const milestones=investigationMilestones(room);
+  function write() {
+    let progressed=false;
+    for(const mark of investigationMilestones(room)){
+      if(!milestones.has(mark)){milestones.add(mark);progressed=true;}
+    }
+    if(progressed)support.progress();
+    if(!assisting)return save();
+    if(!writeAssistance())throw Error('조사 지원 저장 중단');
+    return true;
+  }
+  const sceneObserver=new MutationObserver(support.sync);
+  const supportObserver=new MutationObserver(()=>{
+    if(active())sceneObserver.observe(scene,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
+    else sceneObserver.disconnect();
+    support.sync();
+  });
+  supportObserver.observe(settings,{attributes:true,attributeFilter:['open']});
+  supportObserver.observe(stage,{attributes:true,attributeFilter:['data-screen','data-busy']});
+  document.addEventListener('visibilitychange',support.sync);
   const fit=()=>stage.style.setProperty('--room-scale',stage.getBoundingClientRect().width/1920);
   new ResizeObserver(fit).observe(stage);
   function hint() {
@@ -137,7 +173,7 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
   function render() {
     r.study.reader=room.puzzle.reader;r.study.content=room.puzzle.content;
     folders.reset();board.reset();fit();
-    scene.innerHTML=markup(room,r,room.phone?hint():null,traveling,study.ui);
+    scene.innerHTML=markup(room,r,room.phone&&showingHint?hint():null,traveling,study.ui,preview,callState());
     sound.chapter(room.puzzle.final.started?4:room.puzzle.content.started?3:room.puzzle.reader.started?2:1);
     board.restoreFocus();
     if(!firstGlimmer) $('.r2-glimmer')?.remove();
@@ -150,9 +186,9 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
     scene.querySelectorAll('.r2-slot[data-r2^="slot-"]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.r2==='slot-'+id));
   }
   const waitPlane=(view=room.view,panel=room.panel,phone=room.phone,c=room.puzzle)=>prepare(view,panel,phone,r,room.held,c);
-  function errorNotice() {
-    say('조사 화면을 읽지 못했습니다. 다시 선택해 주십시오.');
-    const message=document.createElement('p');message.className='r2-error';message.textContent='화면을 불러오지 못했습니다. 다시 선택해 주십시오.';
+  function errorNotice(text='화면을 불러오지 못했습니다. 다시 선택해 주십시오.') {
+    say(text);
+    const message=document.createElement('p');message.className='r2-error';message.textContent=text;
     scene.append(message);clock.after(3600,()=>message.remove());
   }
   function showBoardCue() {
@@ -171,14 +207,28 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
     study.boardCueShown=true;write();
     say('다섯 작품이 모였습니다. 수사 보드를 클릭하십시오.');
   }
-  async function run(fn) {
+  function run(fn) {
     if(isBusy())return;
-    lock(true);
-    try {await fn();} catch(error){console.error('기록 수사실',error);await fade(1,0,0);errorNotice();}
-    finally {
-      lock(false);
-      if(pendingFocus){const id=pendingFocus;pendingFocus=null;focus(id);}
-      if(active()&&!settings.open){showBoardCue();reader.guideToReader();if(!scene.querySelector(".room-tour"))showTour(room,scene,write);}
+    operation=perform();
+    return operation;
+    async function perform(){
+      lock(true);
+      try {await fn();} catch(error){
+        if(assisting)throw error;
+        console.error('기록 수사실',error);await fade(1,0,0);errorNotice();
+      }
+      finally {
+        lock(false);
+        if(pendingFocus){const id=pendingFocus;pendingFocus=null;focus(id);}
+        if(active()&&!settings.open&&!assisting){
+          showBoardCue();reader.guideToReader();
+          if(!$('.room-tour'))showTour(room,scene,write,briefingOnEntry?{
+            clock,delay:()=>state.settings.speed,key:()=>sound.effect('type'),say,
+            start:support.intro,end:support.endIntro,
+          }:null);
+        }
+        briefingOnEntry=false;
+      }
     }
   }
   async function enter(restore=false) {
@@ -196,7 +246,9 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
       } else await loading;
       await clock.wait(0);
       Object.assign(room,{entered:true,view,panel,phone});logOnce(room,'enter');
-      state.screen='investigation';write();setScreen(state.screen);firstGlimmer=first && !restore;render();
+      state.screen='investigation';write();setScreen(state.screen);firstGlimmer=first && !restore;
+      briefingOnEntry=firstGlimmer;showingHint=false;
+      offered=phone?currentInvestigation(room,r):null;confirmation=false;render();
       if(room.puzzle.final.report&&['final-report','report-sources','report-approved'].includes(panel))sound.mix(.32,.48);
       else sound.mix(.48,.76);
       if(restore&&room.puzzle.content.register==='sending')await content.sendRegister(true);
@@ -207,12 +259,18 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
       }
       if(afterSeal)await ending.afterSeal();
     });
-    if(active()&&!scene.querySelector('.room-tour'))focus(room.phone?'hangup':room.panel?'close':!room.reportRead?'report':'back');
+    if(active()&&room.caseTransfer?.phase==='accepted'){
+      await runCaseTransfer(false);
+    }else if(active()&&!scene.querySelector('.room-tour')){
+      focus(room.caseTransfer?.phase==='receipt'?'support-case-cancel':room.phone?'support-hint':caseDecision(room)?'transfer-direct':room.panel?'close':!room.reportRead?'report':'back');
+    }
   }
   async function leave() {
+    if(assisting)return;
     await run(async()=>{
       await fade(0,1,reduced()?80:150);sound.effect('shut');
       study.reset();room.puzzle.study.boardFrom='room';Object.assign(room,{view:'room',panel:null,phone:null});selected=null;
+      if(room.caseTransfer?.phase==='receipt')delete room.caseTransfer;
       state.screen='archive';write();paintArchive();sound.mix(.55,0);
       await fade(1,0,reduced()?90:180);
     });
@@ -268,14 +326,25 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
     focus(next==='notebook'?'tab-'+room.tab:next?'close':previous==='theme-result'?'board-result3':previous==='timeline-result'?'board-result2':previous==='result'?'board-report':previous==='hypothesis'?'reader':previous==='reader-index'?'reader-index':previous);
     if(!next&&['work-detail','work-original'].includes(previous))scene.querySelector('[data-node="'+room.puzzle.board.detail+'"]')?.focus({preventScroll:true});
   }
+  function paintCall() {
+    const root=$('.r2');
+    root.querySelector('.r2-callshade')?.remove();
+    for(const node of root.querySelectorAll('.r2-space,.r2-inventory'))node.inert=Boolean(room.panel||room.phone);
+    const modal=root.querySelector('.r2-modal');
+    if(modal)modal.inert=Boolean(room.phone);
+    root.querySelector('[data-r2="hud"]').setAttribute('aria-expanded',String(Boolean(room.phone)));
+    if(room.phone)root.insertAdjacentHTML('beforeend',phoneCall(room,showingHint?hint():null,preview,callState()));
+  }
   async function call(source) {
     if(source && room.phone){focus('hangup');return;}
-    const previous=room.phone;study.reset();
+    support.dismiss();
+    const previous=room.phone;
     await run(async()=>{
       await waitPlane(room.view,room.panel,source||previous);await clock.wait(0);
       if(source) {
-        room.phone=source;const h=hint();if(h.key)room.hints[h.key]??=1;
-        write();render();$('.r2-callshade').hidden=true;
+        room.phone=source;showingHint=false;confirmation=false;offered=currentInvestigation(room,r);write();
+        $('.r2-artplane').insertAdjacentHTML('beforeend',phoneLayers(room.view,r));
+        paintCall();$('.r2-callshade').hidden=true;
       }
       const receiver=$('.r2-handset'),t=r.phones[room.view]?.rigidLiftXY;
       const lifted=t?`translate(${t[0]*.75}px,${t[1]*.75}px)`:'none';
@@ -284,9 +353,186 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
         await clock.play(receiver.animate(source?frames:frames.reverse(),{duration:reduced()?75:230,easing:'ease-in-out',fill:'forwards'}));
       }
       if(source){sound.effect('connect');await clock.wait(reduced()?110:240);$('.r2-callshade').hidden=false;}
-      else{room.phone=null;write();render();}
+      else{
+        room.phone=null;showingHint=false;offered=null;confirmation=false;reply=false;
+        if(room.caseTransfer?.phase==='receipt')delete room.caseTransfer;
+        write();
+        $('.r2-phone-layers')?.remove();
+        paintCall();
+      }
     });
-    focus(source?'hangup':previous);
+    focus(source?'support-hint':previous);
+  }
+  function callState(){
+    const receipt=room.caseTransfer?.phase==='receipt'?caseById(room.caseTransfer.id):null;
+    return { offered, offeredCase:availableCase(room), offeredAll:availableAll(room), receipt,
+      all:room.caseTransfer?.all, confirmation, reply };
+  }
+  async function cue(selector, time=110){
+    await clock.wait(0);
+    const target=$(selector);
+    target?.classList.add('r2-assist-target');
+    await clock.wait(reduced()?Math.min(time,100):time);
+    target?.classList.remove('r2-assist-target');
+  }
+  async function act(id, time){
+    await cue('[data-r2="'+id+'"]',time);
+    const previous=operation;
+    const result=action(id);
+    if(result)await result;
+    else if(operation!==previous)await operation;
+  }
+  function assistanceContext(describe){
+    return {room,resources:r,act,move,panel,board,dials,study,cue,select,describe};
+  }
+  function assistanceStatus(title){
+    const status=document.createElement('p');
+    status.className='r2-assist-status';status.setAttribute('role','status');
+    status.textContent=title;
+    const detail=document.createElement('small');
+    status.append(detail);
+    scene.before(status);
+    return text=>{detail.textContent=text;};
+  }
+  async function assistanceReply(text){
+    reply=true;paintCall();
+    const line=$('.r2-call p');
+    line.focus({preventScroll:true});
+    await new Promise(resolve=>typeDialogue(text,line,{
+      clock,delay:()=>state.settings.speed,key:()=>sound.effect('type'),finish:()=>{
+        line.textContent=text;say(text);resolve();
+      },
+    }));
+    await clock.wait(1170);
+  }
+  async function withAssistance(work,onError){
+    if(assisting)return;
+    assisting=true;support.sync();
+    try{
+      await work();
+    } catch(error){
+      console.error('조사 지원',error);
+      onError?.();
+      await fade(1,0,0);errorNotice('조사 지원이 중단되었습니다. 현재 조사 화면에서 이어가십시오.');
+    } finally{
+      assisting=false;reply=false;
+      stage.querySelector('.r2-assist-status')?.remove();
+      if(active()&&!settings.open){showBoardCue();reader.guideToReader();}
+      support.sync();
+    }
+  }
+  async function confirmSupport(){
+    const task=currentInvestigation(room,r);
+    if(!sameTask(task,offered)){
+      confirmation=false;offered=task;paintCall();focus(task?'support-solve':'support-hint');return;
+    }
+    if(!writeAssistance()){
+      confirmation=false;offered=null;paintCall();
+      errorNotice('조사 기록을 저장할 수 없습니다. 저장 상태를 확인한 뒤 다시 요청하십시오.');focus('support-hint');
+      return;
+    }
+    await withAssistance(async()=>{
+      await assistanceReply(confirmedLine);
+      await call(null);
+      const describe=assistanceStatus('조사 지원 · '+task.label);
+      await solveInvestigation(task,assistanceContext(describe));
+      await clock.wait(reduced()?320:680);
+    });
+  }
+  function openReceipt(all=false){
+    const current=all?availableAll(room):availableCase(room);
+    if(!current)return;
+    if(all && room.caseTransfer?.phase==='choice')return runCaseTransfer(false);
+    room.caseTransfer={id:current.id,phase:'receipt',...(all?{all:true}:{})};
+    if(!writeAssistance()){
+      delete room.caseTransfer;
+      errorNotice('인계서를 저장하지 못했습니다. 조사 화면에서 다시 요청하십시오.');
+      return;
+    }
+    paintCall();focus('support-case-cancel');
+  }
+  function cancelReceipt(){
+    const all=room.caseTransfer?.all;
+    delete room.caseTransfer;
+    if(!writeAssistance())errorNotice('인계서의 취소 상태를 저장하지 못했습니다.');
+    paintCall();focus(all?'support-all':'support-case');
+  }
+  function confirmReceipt(){
+    if(assisting)return;
+    const job=room.caseTransfer;
+    const offer=job?.all?availableAll(room):availableCase(room);
+    if(job?.phase!=='receipt' || offer?.id!==job.id){
+      cancelReceipt();return;
+    }
+    job.phase='accepted';
+    if(!writeAssistance()){
+      job.phase='receipt';
+      errorNotice('인수 요청을 저장하지 못했습니다. 다시 요청하십시오.');
+      return;
+    }
+    return runCaseTransfer(true);
+  }
+  async function openCaseReport(current){
+    if(room.panel===current.end)return;
+    if(room.panel)await act('close');
+    if(room.view!=='board')await move('board');
+    await act({'01':'board-report','02':'board-result2','03':'board-result3'}[current.id]);
+    if(room.panel!==current.end)throw Error('현재 조사보고서를 열 수 없습니다.');
+  }
+  async function runCaseTransfer(announce){
+    const job=room.caseTransfer,current=caseById(job?.id);
+    if(!current)return;
+    await withAssistance(async()=>{
+      if(announce)await assistanceReply(job.all?'남은 기록을 한 사건씩 전달하겠습니다.':'이번 사건의 남은 기록을 전달하겠습니다.');
+      if(room.phone)await call(null);
+      const previous=currentCase(room);
+      if(job.all && previous.next===current.id && caseComplete(room,previous.id)){
+        await openCaseReport(previous);
+        await reader.turn();
+      }
+      if(currentCase(room)?.id!==current.id)throw Error('기록 인수 사건 변경');
+
+      const pause=job.all && current.next;
+      if(pause && caseComplete(room,current.id)){
+        await openCaseReport(current);
+      }else{
+        const describe=assistanceStatus('기록 인수 · '+current.number+' '+current.title);
+        describe('남은 조사 기록을 복원합니다.');
+        await transferCase(current.id,assistanceContext(describe),{describe,guideReader:reader.guideToReader});
+        if(pause)describe('복원 완료 · 보고서에서 다음 사건의 진행 방식을 선택하십시오.');
+        await clock.wait(reduced()?400:1140);
+      }
+
+      if(pause){
+        job.phase='choice';
+        write();render();focus('transfer-direct');
+      }else{
+        delete room.caseTransfer;write();
+        focus(current.end?'report-next':'preface-node');
+      }
+    },()=>{
+      const reached=currentCase(room);
+      if(job.all && reached?.next && caseComplete(room,reached.id)){
+        room.caseTransfer={id:reached.id,phase:'choice',all:true};
+      }else delete room.caseTransfer;
+      writeAssistance();
+      render();
+    });
+  }
+  function chooseTransfer(keepGoing){
+    const next=caseDecision(room);
+    if(!next || assisting)return;
+    if(!keepGoing){
+      return withAssistance(()=>reader.turn(()=>{delete room.caseTransfer;}));
+    }
+    const waiting=room.caseTransfer;
+    room.caseTransfer={id:next.id,phase:'accepted',all:true};
+    if(!writeAssistance()){
+      room.caseTransfer=waiting;
+      errorNotice('다음 사건의 인수 요청을 저장하지 못했습니다. 다시 요청하십시오.');
+      return;
+    }
+    return runCaseTransfer(false);
   }
   async function pickup(id) {
     const isPaper=id==='stencil';
@@ -345,7 +591,7 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
   }
   function openDrawer() {
     room.puzzle.drawerOpen=true;logOnce(room,'drawer');write();render();
-    slideDrawer(true);
+    run(()=>slideDrawer(true));
     focus('drawer');
   }
   async function closeDrawer() {
@@ -379,28 +625,53 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
       if(!c.turn)await clock.play($('.c1-mounted').animate([{filter:'drop-shadow(0 0 5px #e6c988)'},{filter:'none'}],{duration:reduced()?80:300}));
     });
   }
-  const study=studyController({room,scene,stage,resources:()=>r,decode,move,render,write,focus,sound,run,
+  const verdict=support.verdict;
+  const study=studyController({room,scene,stage,resources:()=>r,decode,move,render,write,focus,sound,run,verdict,
     ready:()=>active()&&!room.phone&&!room.panel&&!settings.open&&!isBusy()});
-  const folders=folderControls({room,scene,stage,data:()=>r.study,ui:study.ui,render,write,run,clock,reduced,sound,focus,decode,
+  const folders=folderControls({room,scene,stage,data:()=>r.study,ui:study.ui,render,write,run,clock,reduced,sound,focus,decode,verdict,
     ready:()=>active()&&!room.phone&&!room.panel&&!settings.open&&!isBusy()});
-  const board=boardControls({room,scene,stage,data:()=>r.study,bookLayout:()=>r.book,sound,render,write,clock,reduced,run,panel,ready:()=>active()&&!room.phone&&!room.panel&&!settings.open&&!isBusy()});
-  const content=contentControls({room,scene,ui:study.ui,preview:()=>boardView(room.puzzle.study,room.puzzle.board,r.study,true),selected:()=>selected,select,move,panel,render,write,run,clock,reduced,sound,focus,say,
+  const board=boardControls({room,scene,stage,data:()=>r.study,bookLayout:()=>r.book,sound,render,write,clock,reduced,run,panel,verdict,ready:()=>active()&&!room.phone&&!room.panel&&!settings.open&&!isBusy()});
+  const content=contentControls({room,scene,ui:study.ui,preview:()=>boardView(room.puzzle.study,room.puzzle.board,r.study,true),selected:()=>selected,select,move,panel,render,write,run,clock,reduced,sound,focus,say,verdict,
     ready:()=>active()&&!room.panel&&!room.phone&&!settings.open&&!isBusy(),inventory:()=>slots(room,r,study.ui,true)});
-  const reader=readerControls({room,scene,data:()=>r.case,studyData:()=>r.study,run,write,render,focus,waitPlane,clock,reduced,sound,panel});
-  const final=finalControls({room,scene,run,clock,reduced,sound,write,render,focus,panel,say,waitPlane,ending});
+  const reader=readerControls({room,scene,data:()=>r.case,studyData:()=>r.study,run,write,render,focus,waitPlane,clock,reduced,sound,panel,verdict});
+  const final=finalControls({room,scene,run,clock,reduced,sound,write,render,focus,panel,say,waitPlane,ending,verdict});
   const dials=cabinetDials({scene,room,stage,clock,sound,reduced,run,ready:()=>active()&&!settings.open&&!isBusy(),render,write,log:e=>logOnce(room,e),fade,focus});
   function action(id) {
     if(!active()||settings.open||isBusy())return;
     if(id==='back'||id==='case-close')return back();
     if(room.phone) {
       if(id==='hangup')return call(null);
-      if(id==='hint'){const h=hint();if(h.next){room.hints[h.key]=(room.hints[h.key]||1)+1;write();render();focus(hint().next?'hint':'hangup');}}
+      if(room.caseTransfer?.phase==='receipt'){
+        if(id==='support-case-confirm')return confirmReceipt();
+        if(id==='support-case-cancel')return cancelReceipt();
+        return;
+      }
+      if(id==='support-case'&&!showingHint&&!confirmation)return openReceipt();
+      if(id==='support-all'&&!showingHint&&!confirmation)return openReceipt(true);
+      if(id==='support-solve'&&offered&&!showingHint){
+        confirmation=true;paintCall();focus('support-cancel');return;
+      }
+      if(id==='support-cancel'&&confirmation){
+        confirmation=false;paintCall();focus('support-solve');return;
+      }
+      if(id==='support-confirm'&&confirmation&&!assisting)return confirmSupport();
+      if(id==='support-hint'&&!showingHint){
+        showingHint=true;
+        const h=hint();
+        if(h.key&&!room.hints[h.key]){room.hints[h.key]=1;write();}
+        paintCall();focus(h.next?'hint':'hangup');return;
+      }
+      if(id==='hint'&&showingHint){
+        const h=hint();
+        if(h.next){room.hints[h.key]=(room.hints[h.key]||1)+1;write();paintCall();focus(hint().next?'hint':'hangup');}
+      }
       if(id==='hud')focus('hangup');
       return;
     }
     if(id==='reader-board'&&room.view==='reader'&&!room.panel)return move('board',{study:{...room.puzzle.study,boardFrom:'reader'}});
     if(id==='hud'||id==='physical')return call(id);
-    if(['result','timeline-result','theme-result'].includes(room.panel)&&id==='report-next')return reader.turn();
+    if(id==='transfer-continue'||id==='transfer-direct')return chooseTransfer(id==='transfer-continue');
+    if(['result','timeline-result','theme-result'].includes(room.panel)&&id==='report-next'&&!caseDecision(room))return reader.turn();
     if(final.handle(id)||content.handle(id)||reader.handle(id))return;
     if(room.panel) {
       if(room.panel==='work-detail'&&id==='original-detail'&&room.puzzle.reader.arrived.includes(room.puzzle.board.detail))return panel('work-original');
@@ -462,12 +733,18 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
     if(Object.hasOwn(toolNames,id))return pickup(id);
     if(['desk','bookcase','reader','board'].includes(id))return move(id);
   }
+  // Native puzzle controllers also listen for gestures on the scene.
+  for(const event of ['click','pointerdown','pointermove','pointerup','wheel','keydown']){
+    scene.addEventListener(event,e=>{
+      if(assisting){e.preventDefault();e.stopImmediatePropagation();}
+    },{capture:true,passive:false});
+  }
   scene.addEventListener('click',e=>{
     if(!active()||settings.open||isBusy())return;
     if(study.lensClick(e))return;
     const target=e.target.closest('[data-r2]');
     if(target && !target.closest('[inert]'))action(target.dataset.r2);
-    else if(selected)select(null);
+    else if(selected&&!room.phone)select(null);
   });
   scene.addEventListener('pointerdown',e=>{
     const slot=e.target.closest('.r2-slot[data-r2^="slot-"]');
@@ -497,11 +774,29 @@ export function investigation({state,scene,stage,clock,sound,settings,reduced,lo
     drag=null;
   }
   for(const type of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(type,endDrag);
-  settings.addEventListener('focusin',()=>{endDrag({});dials.cancel();board.cancel();content.cancel();if(study.ui.lens){study.reset();render();}});
-  window.addEventListener('blur',()=>{endDrag({});dials.cancel();board.cancel();content.cancel();});
+  function cancelGestures(){
+    if(assisting)return;
+    endDrag({});dials.cancel();board.cancel();content.cancel();
+  }
+  settings.addEventListener('focusin',()=>{
+    cancelGestures();
+    if(study.ui.lens&&!assisting){study.reset();render();}
+  });
+  window.addEventListener('blur',cancelGestures);
   document.addEventListener('keydown',e=>{
-    if(!active()||settings.open||isBusy()||board.reading()||e.repeat)return;
-    if(e.key==='Escape'){e.preventDefault();if(!room.panel&&!room.phone&&content.clearTool())return;if(!room.panel&&room.view==='board'&&board.cancel())return;if(study.ui.lens){study.reset();render();focus('slot-magnifier');}else if(selected&&!room.panel&&!room.phone)select(null);else back();}
+    if(!active()||settings.open||isBusy()||assisting||board.reading()||e.repeat)return;
+    if(e.key==='Escape'){
+      e.preventDefault();
+      if(room.phone){
+        if(room.caseTransfer?.phase==='receipt')return cancelReceipt();
+        return confirmation?action('support-cancel'):call(null);
+      }
+      if(!room.panel&&content.clearTool())return;
+      if(!room.panel&&room.view==='board'&&board.cancel())return;
+      if(study.ui.lens){study.reset();render();focus('slot-magnifier');}
+      else if(selected&&!room.panel)select(null);
+      else back();
+    }
     else if(['Enter',' '].includes(e.key)&&e.target.matches('.r2-hit')){e.preventDefault();action(e.target.dataset.r2);}
   });
   return {enter,leave};

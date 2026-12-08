@@ -43,6 +43,10 @@ function restoreVisit(value) {
   return visit;
 }
 
+function investigationRecords(room) {
+  return JSON.stringify([room?.reportRead, room?.held, room?.events, room?.hints, room?.puzzle]);
+}
+
 function volume(value, fallback) {
   return Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : fallback;
 }
@@ -112,24 +116,35 @@ export function writeExhibitionReturn(state, publicationId) {
   } catch { return false; }
 }
 
-export function writeSave(state, requireStorage = false) {
+export function writeSave(state, requireStorage = false, { protectSnapshot = false } = {}) {
   if (!currentGame()) return false;
   const complete = state.main.farewell && state.main.permit;
   try {
     const latest=localStorage.getItem(key);
+    if(protectSnapshot && latest!==lastSnapshot){
+      window.location.reload();
+      return false;
+    }
     if(latest && latest!==lastSnapshot){
-      let puzzle,previous,newerArchive;
+      let puzzle,previous,newerArchive,newerTransfer,newerInvestigation;
       try {
         const saved = JSON.parse(latest);
         puzzle = saved?.room02?.puzzle;
-        previous = JSON.parse(lastSnapshot)?.room02?.puzzle;
+        const previousRoom = JSON.parse(lastSnapshot)?.room02;
+        previous = previousRoom?.puzzle;
+        const protectedTransfer = transfer => transfer?.phase === 'accepted' || transfer?.phase === 'choice';
+        newerTransfer = (protectedTransfer(saved?.room02?.caseTransfer) || protectedTransfer(previousRoom?.caseTransfer)) &&
+          JSON.stringify(saved?.room02) !== JSON.stringify(previousRoom);
+        // A stale tab can save even when it merely opens the phone. Compare the
+        // recorded investigation against that tab's last read, including CASE 01.
+        newerInvestigation = investigationRecords(saved?.room02) !== investigationRecords(previousRoom);
         newerArchive = nextRoomLit(puzzle?.final?.report?.epilogue)
           && archiveReturnIndex(saved?.archiveReturn) > archiveReturnIndex(state.archiveReturn);
       } catch { /* a damaged old save can be replaced */ }
       const otherContent=puzzle?.content;
       const newerContent=otherContent?.started && JSON.stringify(otherContent)!==JSON.stringify(previous?.content);
       const newerFinal=puzzle?.final?.started && JSON.stringify(puzzle.final)!==JSON.stringify(previous?.final);
-      if(newerArchive || newerFinal || newerContent || readerCheckpoint(puzzle?.reader)>readerCheckpoint(state.room02?.puzzle?.reader)){
+      if(newerArchive || newerTransfer || newerInvestigation || newerFinal || newerContent || readerCheckpoint(puzzle?.reader)>readerCheckpoint(state.room02?.puzzle?.reader)){
         window.location.reload();
         return false;
       }
@@ -141,5 +156,6 @@ export function writeSave(state, requireStorage = false) {
       investigationAccess: complete,
     });
     localStorage.setItem(key,next);lastSnapshot=next;
+    if(requireStorage)return true;
   } catch { if (requireStorage) return false; /* other rooms may continue in memory */ }
 }

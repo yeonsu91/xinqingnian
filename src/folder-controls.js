@@ -1,7 +1,7 @@
 import {contents,foldersOpen,placeCards} from './board-state.js';
 import {folderArt} from './folder-view.js';
 
-export function folderControls({room,scene,stage,data,ui,render,write,run,ready,clock,reduced,sound,focus,decode}){
+export function folderControls({room,scene,stage,data,ui,render,write,run,ready,clock,reduced,sound,focus,decode,verdict}){
   let drag=null,armed=false;
   const board=()=>room.puzzle.board;
   const active=()=>room.view==='folder'&&ready()&&foldersOpen(board());
@@ -20,6 +20,7 @@ export function folderControls({room,scene,stage,data,ui,render,write,run,ready,
     if(b.face!=='cover'||b.attached.includes(id)||!b.tags[id])return;
     armed=false;
     if(b.tags[id]!==person){
+      verdict('folder:'+id,b.tags[id],false);
       const tag=scene.querySelector('.a5-tag');
       tag?.setAttribute('aria-pressed','false');
       sound.effect('putdown');focus('folder-tag');
@@ -30,6 +31,7 @@ export function folderControls({room,scene,stage,data,ui,render,write,run,ready,
     run(async()=>{
       const image=folderArt+'print/cover/'+id+'-fixed.png';
       await decode(image);
+      verdict('folder:'+id,person,true);
       b.attached.push(id);delete b.tags[id];write();sound.effect('paperAlign');
       room.view='worktable';write();render();
       const surface=scene.querySelector('.r2-space'),mini=scene.querySelector('.a3-preview');

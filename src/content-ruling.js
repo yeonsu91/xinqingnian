@@ -70,8 +70,33 @@ export function clearRuling(c,i,part){
   const prev=statusAt(c,i);
   if(c.checks[c.work])c.checks[c.work][i]=part==='theme'&&(prev==='theme'||prev==='keep')?'keep':null;
 }
+const evidenceOptions = id => Object.keys(works[id].sentences).flatMap(evidence =>
+  accepted[evidence] ? [[evidence,accepted[evidence]]] : []);
 export function remainingHelp(c){
   const draft=c.drafts[c.work]||[],confirmed=new Set(draft.filter((s,i)=>s&&statusAt(c,i)==='pass').map(s=>s.theme));
-  return Object.keys(works[c.work].sentences).filter(e=>accepted[e]&&!confirmed.has(accepted[e])).map(e=>[e,accepted[e]]);
+  return evidenceOptions(c.work).filter(([,theme])=>!confirmed.has(theme));
 }
+// Reserve fully correct pairs before compatible partial evidence. Return only
+// replacements and missing topics, so the normal controls can save each edit.
+export function evidenceRepairs(c) {
+  const slots=c.drafts[c.work];
+  const left=new Map(evidenceOptions(c.work).map(([evidence,theme])=>[theme,evidence]));
+  const keep=new Set();
+  for(const i of slots.keys()) {
+    const slot=slots[i];
+    if(slot?.theme && accepted[slot.evidence]===slot.theme) {
+      keep.add(i);left.delete(slot.theme);
+    }
+  }
+  for(const i of slots.keys()) {
+    if(keep.has(i))continue;
+    const theme=accepted[slots[i]?.evidence];
+    if(!left.has(theme))continue;
+    keep.add(i);left.delete(theme);
+  }
+  const remove=slots.flatMap((slot,i)=>slot&&!keep.has(i)?[i]:[]);
+  const clear=slots.flatMap((slot,i)=>keep.has(i)&&slot.theme&&accepted[slot.evidence]!==slot.theme?[i]:[]);
+  return {remove,clear,add:[...left.values()]};
+}
+export const evidenceTheme = evidence => accepted[evidence];
 export {topicEdges as themeEdges} from './theme-register.js';

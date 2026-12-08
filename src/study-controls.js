@@ -2,7 +2,7 @@ import {documents,marks,pageId,studyViews,complete} from './study-state.js';
 import {foldersOpen,folderIds,placeCards} from './board-state.js';
 import {readingLens,lensImages} from './study-lens.js';
 
-export function studyController({room,scene,stage,resources,decode,move,render,write,focus,sound,run,ready}){
+export function studyController({room,scene,stage,resources,decode,move,render,write,focus,sound,run,ready,verdict}){
   const ui={candidate:null,overlay:false,lens:false};
   let lens=null;
   const state=()=>room.puzzle.study;
@@ -36,10 +36,12 @@ export function studyController({room,scene,stage,resources,decode,move,render,w
   function identify(id){
     const s=state();
     ui.candidate=null;ui.overlay=false;
-    if(!marks[s.doc]?.includes(id)){render();notice('두 표식의 획이 다릅니다. 다시 대조해 보십시오.');focus('person-'+id);return;}
+    const task='signature:'+s.doc+'/'+s.mark;
+    if(!marks[s.doc]?.includes(id)){verdict(task,id,false);render();notice('두 표식의 획이 다릅니다. 다시 대조해 보십시오.');focus('person-'+id);return;}
     if(s.identified.includes(id)){
       render();notice('이미 확인한 사인입니다.');focus('person-'+id);return;
     }
+    verdict(task,id,true);
     // A match in the shared spread also records the corresponding mark on the document.
     const updated={...s,captured:[...new Set([...s.captured,id])],identified:[...s.identified,id]};
     const board={...room.puzzle.board,positions:{...room.puzzle.board.positions}};
@@ -147,6 +149,6 @@ export function studyController({room,scene,stage,resources,decode,move,render,w
     if(delta){e.preventDefault();const n=e.shiftKey?1:12;lens.draw(Math.max(0,Math.min(1920,x+n*delta[0])),Math.max(0,Math.min(1080,y+n*delta[1])));}
     if(e.key==='Enter'&&e.target.dataset.r2==='slot-magnifier'){e.preventDefault();handle('inspect-page');}
   });
-  return {ui,reset,back,handle,equip,lensClick};
+  return {ui,reset,back,handle,equip,lensClick,aimLens:id=>lens?.aim(id)};
 }
 

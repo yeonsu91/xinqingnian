@@ -8,7 +8,7 @@ import {animateDegree} from './degree-view.js';
 import {boardCards,canAnalyze,clamp,canonical,cardPin,clearance,constrainCamera,foldersOpen,mounts,pairs,withinFabric} from './board-state.js';
 import {graph,connectionPath} from './board-view.js';
 
-export function boardControls({room,scene,stage,data,bookLayout,sound,render,write,ready,clock,reduced,run,panel}){
+export function boardControls({room,scene,stage,data,bookLayout,sound,render,write,ready,clock,reduced,run,panel,verdict}){
   let ui={},gesture=null,pan=false,notebook=null;
   const content=()=>room.puzzle.content;
   const board=()=>room.puzzle.board;
@@ -259,9 +259,13 @@ export function boardControls({room,scene,stage,data,bookLayout,sound,render,wri
           notebook=null;if(enabled())scene.querySelector(origin)?.focus({preventScroll:true});
         }});
     }else if(id==='board-verify'){
-      if(!Object.values(b.edges).includes('pending'))return true;
-      for(const key of Object.keys(b.edges))if(b.edges[key]==='pending')b.edges[key]=pairs.includes(key)?'fixed':'wrong';
-      write();render();const open=foldersOpen(b);
+      const entries=Object.keys(b.edges).filter(key=>b.edges[key]==='pending');
+      if(!entries.length)return true;
+      for(const key of entries)b.edges[key]=pairs.includes(key)?'fixed':'wrong';
+      write();
+      const wrong=entries.filter(key=>b.edges[key]==='wrong');
+      verdict('board',wrong.sort().join(','),!wrong.length);
+      render();const open=foldersOpen(b);
       sound.effect(open?'unlock':'paperAlign');
       message(open?'여섯 관계를 확인했습니다. 기록철과 보충 자료 봉투가 열렸습니다.':
         Object.values(b.edges).includes('wrong')?'점선으로 남은 실을 풀어 다시 이으십시오.':'맞는 실을 고정했습니다.');
@@ -354,5 +358,5 @@ export function boardControls({room,scene,stage,data,bookLayout,sound,render,wri
     if(target.dataset.pin){const id=target.dataset.pin;pin(id);svg().querySelector('[data-pin="'+id+'"]')?.focus();}
     else{selectEdge(target.dataset.edge);scene.querySelector('[data-r2="board-remove"]').focus();}
   });
-  return {reset,cancel,handle,reading,restoreFocus:()=>{if(room.view==='board'&&(cross()||content().focusTheme||board().focusPerson||reader().focusVolume))highlight(null);}};
+  return {reset,cancel,handle,pin,selectEdge,reading,restoreFocus:()=>{if(room.view==='board'&&(cross()||content().focusTheme||board().focusPerson||reader().focusVolume))highlight(null);}};
 }
