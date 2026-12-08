@@ -1,4 +1,19 @@
 /* CASE 03. Paper, brass and the desk stay in the 1920 × 1080 room coordinate system. */
+@font-face {
+  font-family: CaseReadingKo;
+  src: url('/assets/art/room02/case01-common-interaction/type/case01-k.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: CaseReadingHan;
+  src: url('/assets/art/room02/case01-common-interaction/type/case01-tc.woff2') format('woff2');
+  font-display: swap;
+}
+.r2[data-view=reading] {
+  --room-ko: 'Source Han Serif K', CaseReadingKo, MaruBuri, 'Source Han Serif TC', CaseReadingHan, Pretendard, 'Malgun Gothic', serif;
+  --han: 'Source Han Serif TC', CaseReadingHan, 'Source Han Serif K', CaseReadingKo, MaruBuri, Pretendard, 'Microsoft JhengHei', serif;
+}
+
 .r2 button.c3-next {position:absolute;right:76px;bottom:53px;padding:12px 8px 10px 26px;color:#5b412c;font:26px var(--room-ko);border-bottom:1px solid #99774d}
 .c3-next span {padding-left:12px}.b2-result {transform-origin:5% center;backface-visibility:hidden}
 .r2-x.content-report {left:1540px;top:123px}
@@ -35,12 +50,22 @@
 .c3-heading h2 {font:normal 38px var(--room-ko);margin:7px 0;color:#f5e2be}
 .c3-files,.c3-deck {position:absolute;display:flex;flex-direction:column}
 .c3-files {left:51px;top:248px;width:295px;gap:17px}
-.r2 .c3-file,.r2 .c3-card,.r2 .c3-copy,.r2 .c3-place.attached {background:url('/assets/art/room02/case01-dictionary-and-documents/layers/comparison-slip.png') center/100% 100%;filter:drop-shadow(2px 5px 4px #150b0780);color:#352519}
+.r2 .c3-file,.r2 .c3-card,.r2 .c3-copy,.r2 .c3-place.attached {position:relative;isolation:isolate;color:#352519}
+/* Keep the ink out of the filtered paper layer so it paints on rotated slips. */
+.r2 :is(.c3-file,.c3-card,.c3-copy,.c3-place.attached)::before,.c3-paper::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+.r2 :is(.c3-file,.c3-card,.c3-copy,.c3-place.attached)::before {background:url('/assets/art/room02/case01-dictionary-and-documents/layers/comparison-slip.png') center/100% 100%;filter:drop-shadow(2px 5px 4px #150b0780)}
 .r2 .c3-file {min-height:98px;padding:12px 25px;text-align:left;transform:rotate(-1.8deg)}
 .c3-file:nth-child(even) {transform:rotate(.9deg)}
 .c3-file span {display:block;font:normal 24px/1.2 var(--han)}.c3-file small {display:block;font:19px/1.4 var(--room-ko);margin-top:3px}
 .r2 .c3-file:focus-visible {outline:2px solid #e0bf7e}
-.c3-paper {position:absolute;top:175px;height:677px;box-sizing:border-box;color:#33251a;background:url('/assets/art/room02/case01-dictionary-and-documents/layers/M-02-paper.png') center/100% 100%;filter:drop-shadow(3px 7px 6px #140b0980)}
+.c3-paper {position:absolute;isolation:isolate;top:175px;height:677px;box-sizing:border-box;color:#33251a}
+.c3-paper::before {background:url('/assets/art/room02/case01-dictionary-and-documents/layers/M-02-paper.png') center/100% 100%;filter:drop-shadow(3px 7px 6px #140b0980)}
 .c3-original {left:380px;width:512px;padding:41px 45px 30px;transform:rotate(-.45deg)}.c3-ruling {left:922px;width:481px;padding:41px 34px 21px;transform:rotate(.35deg)}
 .c3-paper h2,.c3-paper h3 {margin:0;font-weight:normal}.c3-paper h2 {font-size:34px;line-height:1.4}.c3-paper h2[lang] {font-family:var(--han);font-size:38px}
 .c3-original h3 {font-size:22px}
@@ -65,7 +90,9 @@
 .r2 .c3-card {min-height:92px;width:100%;text-align:left;padding:9px 23px;touch-action:none;word-break:keep-all;transform:rotate(.7deg)}
 .c3-card:nth-child(even) {transform:rotate(-.65deg)}
 .c3-card strong,.c3-card small {display:block;font-weight:normal}.c3-card strong {font-size:23px}.c3-card small {font:17px/1.45 var(--room-ko);margin-top:2px;color:#57412f}
-.c3-card:disabled {filter:brightness(.77)}.r2 .c3-card[aria-pressed=true] {transform:translateX(-11px);filter:drop-shadow(0 0 4px #f2cc86)}
+.r2 .c3-card:disabled::before {filter:brightness(.77)}
+.r2 .c3-card[aria-pressed=true] {transform:translateX(-11px)}
+.r2 .c3-card[aria-pressed=true]::before {filter:drop-shadow(0 0 4px #f2cc86)}
 .r2 .c3-floating {position:absolute;width:300px;pointer-events:none;z-index:5;opacity:.95}
 .c3-instruction {position:absolute;bottom:72px;left:410px;right:330px;text-align:center;color:#f5dfb8;font:23px/1.5 var(--room-ko);margin:0;text-shadow:0 2px 4px #1b0c03,0 0 9px #170d08;background:radial-gradient(ellipse,#22160cbc,transparent 74%);padding:8px;pointer-events:none}
 .c3-door-target:focus-visible,.c3-keyhole:focus-visible,.c3-packet-target:focus-visible {outline:2px solid #ebd19c}
@@ -118,7 +145,8 @@
 .r2 .c3-theme-lever {left:1599px}
 .r2 .r2-x.theme-result {left:1540px;top:123px}
 .c3-result h1 {margin-bottom:29px}
-.c3-card-rest {height:92px;margin:0 8px;background:linear-gradient(97deg,#3c25171c,#1f100c38);box-shadow:inset 0 1px 1px #3320153d}
+.c3-card-rest {margin:0 8px;background:linear-gradient(97deg,#3c25171c,#1f100c38);box-shadow:inset 0 1px 1px #3320153d}
 .c3-card-rest {display:grid;align-content:center;padding-inline:18px;color:#ead9b7;font:21px var(--room-ko)}
 .c3-card-rest small {display:block;font-size:16px}
-.c3-deck {top:275px;gap:5px}.r2 .c3-deck .c3-card,.c3-deck .c3-card-rest {min-height:0;height:85px;box-sizing:border-box}
+.c3-deck {top:275px;gap:5px}
+.r2 .c3-deck .c3-card,.c3-deck .c3-card-rest {flex:0 0 auto;min-height:85px;box-sizing:border-box}
