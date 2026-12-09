@@ -67,6 +67,11 @@ button:disabled { cursor: default; }
 }
 
 .invitation { margin: 0; font: clamp(15px, 1.55cqw, 27px)/1.85 var(--serif); color: #f2e6cc; }
+.fullscreen-hint { margin: .65em 0 0; font: clamp(12px, 1cqw, 17px)/1.5 var(--ui); color: #ead6b0; }
+.fullscreen-hint kbd { font: inherit; font-weight: 650; }
+@media (pointer: coarse) {
+  .fullscreen-hint { display: none; }
+}
 .entrance {
   position: relative; min-height: 44px; display: inline-flex; align-items: center; gap: .9em;
   padding: .2em .2em .3em; border: 0; background: transparent;
