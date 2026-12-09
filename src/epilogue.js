@@ -109,13 +109,13 @@ export function epiloguePlayer({state,scene,settings,clock,sound,write,paintArch
           const duration=short(1400);
           await Promise.all([
             clock.play(opening.animate([{opacity:0},{opacity:1}],{duration,fill:'forwards'})),
-            shiftArchiveLight(scene,clock,'morning',duration),
+            !state.archiveReturn && shiftArchiveLight(scene,clock,'morning',duration),
           ]);
           e.phase='revealed';if(write()===false)return;
           paintArchive();
         }
         const light=scene.querySelector('[data-door="03"] .door-light');
-        await clock.play(light.animate([{opacity:0},{opacity:.88}],{duration:short(800),fill:'forwards'}));
+        if(light) await clock.play(light.animate([{opacity:0},{opacity:.88}],{duration:short(800),fill:'forwards'}));
       }
       e.phase='done';e.revisit=false;state.screen='archive';
       Object.assign(state.room02,{view:'room',panel:null,phone:null});

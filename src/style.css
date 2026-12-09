@@ -143,7 +143,9 @@ button:disabled { cursor: default; }
   opacity: 0; pointer-events: none; transition: opacity 170ms ease;
 }
 .door[data-mode="lit"] .door-light { opacity: .88; }
+.door[data-mode="preview"] .door-light { opacity: .52; }
 .door[data-mode="lit"]:focus-visible .door-light { opacity: 1; }
+.door[data-mode="preview"]:focus-visible .door-light { opacity: .9; }
 .cutaway {
   pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: contain; opacity: 0;
@@ -336,7 +338,23 @@ button:disabled { cursor: default; }
 }
 .settings-action:focus-visible { outline: 0; color: #fff0ca; text-decoration: underline; text-underline-offset: .3em; }
 .settings .restart-action { color: #e4a08d; }
-#restart-description { line-height: 1.7; word-break: keep-all; }
+#restart-description, #quick-entry-description { line-height: 1.7; word-break: keep-all; }
+#quick-entry-dialog { width: min(460px, 88vw); max-height: 90vh; text-align: center; }
+#quick-entry-dialog .settings-heading { display: grid; justify-content: center; gap: .4rem; }
+.quick-entry-icon { font-size: 1.6rem; line-height: 1; }
+#quick-entry-description p { margin: .85rem 0; white-space: pre-line; text-wrap: balance; }
+#quick-entry-description p + p { margin-top: 1.05rem; }
+#quick-entry-dialog .settings-action { justify-content: center; padding-inline: 0; text-align: center; }
+#quick-entry-dialog .settings-action::after { display: none; }
+@media (max-height: 440px) {
+  #quick-entry-dialog { width: min(520px, 90vw); padding-block: .5rem; }
+  #quick-entry-dialog .settings-heading { gap: .25rem; padding-bottom: .5rem; }
+  #quick-entry-dialog .settings-heading h2 { font-size: 1.45rem; }
+  .quick-entry-icon { font-size: 1.3rem; }
+  #quick-entry-description { font-size: .95rem; line-height: 1.5; }
+  #quick-entry-description p { margin: .65rem 0; }
+  #quick-entry-description p + p { margin-top: .85rem; }
+}
 #restart-error:empty { display: none; }
 .settings-action:disabled { opacity: .5; }
 
@@ -345,6 +363,7 @@ button:disabled { cursor: default; }
   .choices button:hover { color: #ffe1a5; }
   .choices button:hover::before { opacity: 1; }
   .door[data-mode="lit"]:hover .door-light { opacity: 1; }
+  .door[data-mode="preview"]:hover .door-light { opacity: .9; }
   .door:not(:disabled):hover .door-mark { color: #fff0ce; }
   .desk-prop button:hover + img { opacity: 1; }
 }

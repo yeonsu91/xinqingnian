@@ -18,6 +18,7 @@ const closingLines = {
 const finalLineHold = 2650;
 const art = '/assets/art/room05/approved/';
 const settledModes = ['private', 'published', 'unconfirmed'];
+const guestVisit = 'guest';
 
 function activeVisit(id) {
   try {
@@ -310,20 +311,25 @@ export function exhibitionEntry({ stage, scene, settings, speed, clock, sound, r
     visit.browsing.showControls(warning);
   }
 
-  async function enter(handoff, restoring = false) {
-    if (current || stage.dataset.busy === 'true' || !handoff?.room05Unlocked || !handoff.published
-      || !handoff.acquiredAt || !handoff.publication?.id) return false;
+  function enter(handoff, restoring = false) {
+    if (!handoff?.room05Unlocked || !handoff.published || !handoff.acquiredAt || !handoff.publication?.id) return false;
+    return enterVisit(handoff, restoring);
+  }
+
+  async function enterVisit(handoff, restoring = false) {
+    if (current || stage.dataset.busy === 'true') return false;
     const visit = { handoff, lastAdvance: -Infinity, controller: new AbortController() };
     current = visit;
-    const id = handoff.publication.id;
-    activeVisit(id);
-    const record = read(id);
-    visit.owned = Boolean(record.owned || (record.mode === 'published' && service && !publish) || record.mode === 'unconfirmed');
+    const id = handoff?.publication.id;
+    activeVisit(id ?? guestVisit);
+    const record = id && read(id);
+    visit.owned = Boolean(record?.owned || (record?.mode === 'published' && service && !publish) || record?.mode === 'unconfirmed');
     lock(true);
     if (!restoring) {
       const door = scene.querySelector('[data-door="05"]');
       const light = door?.querySelector('.door-light');
-      const load = preload(art + 'exhibition-background.png', art + 'registration-paper.png');
+      const load = handoff ? preload(art + 'exhibition-background.png', art + 'registration-paper.png')
+        : preload(art + 'exhibition-background.png');
       effectAtDoor('knob');
       sound.mix(0, 0);
       await clock.wait(reduced() ? 0 : 100);
@@ -357,7 +363,7 @@ export function exhibitionEntry({ stage, scene, settings, speed, clock, sound, r
     phase('arrival');
     visit.browsing = mountExhibitionBrowsing({
       root, handoff, catalog: catalog ?? service?.catalog, focus, reduced, animate, effect, say,
-      manage: service && (signal => exhibitionManagement({ service, publication: handoff.publication, signal,
+      manage: handoff && service && (signal => exhibitionManagement({ service, publication: handoff.publication, signal,
         known: () => visit.owned, onState: status => verifiedOwner(visit, status) })),
       available: () => current === visit && !settings.open && stage.dataset.busy !== 'true',
     });
@@ -368,7 +374,12 @@ export function exhibitionEntry({ stage, scene, settings, speed, clock, sound, r
       await clock.wait(reduced() ? 80 : 360);
     }
     lock(false);
-    if (record.phase === 'wall') {
+    if (!handoff) {
+      visit.root.dataset.mode = 'guest';
+      visit.edition.textContent = '공개 특별호 관람';
+      phase('wall');
+      visit.browsing.showControls();
+    } else if (record.phase === 'wall') {
       const check = visit.owned && !publish && await service?.configured();
       await settle(check ? 'unconfirmed' : record.mode, null, !memory.has(id));
       if (check) {
@@ -397,6 +408,7 @@ export function exhibitionEntry({ stage, scene, settings, speed, clock, sound, r
   async function restore() {
     const id = activeVisit();
     if (!id) return false;
+    if (id === guestVisit) return enterVisit(null, true);
     const handoff = await readHandoff().catch(() => null);
     if (handoff?.publication?.id === id) return enter(handoff, true);
     activeVisit(null);
@@ -406,7 +418,7 @@ export function exhibitionEntry({ stage, scene, settings, speed, clock, sound, r
   async function finishVisit(progress) {
     const visit = current;
     if (!visit || visit.root.dataset.phase !== 'wall' || settings.open || stage.dataset.busy === 'true') return;
-    if (!finale || (!progress && archiveEnding.completed())) { await leave(); return; }
+    if (!visit.handoff || !finale || (!progress && archiveEnding.completed())) { await leave(); return; }
     const recovery = progress ?? finale.read(visit.handoff.publication.id);
     phase('ending');
     visit.browsing.pauseForFinale();
@@ -455,5 +467,5 @@ export function exhibitionEntry({ stage, scene, settings, speed, clock, sound, r
     }
   }
 
-  return { enter, restore, leave, syncSound, settingsClosed };
+  return { enter, enterGuest: () => enterVisit(null), restore, leave, syncSound, settingsClosed };
 }

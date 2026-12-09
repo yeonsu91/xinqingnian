@@ -7,7 +7,7 @@
   <meta name="description" content="번역 그 너머. AI 시대, 우리는 무엇을 번역할 것인가.">
   <title>新青年 事件簿(신청년 사건부): 사상의 흔적</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/src/style.css?v=exterior-fullscreen-1">
+  <link rel="stylesheet" href="/src/style.css?v=archive-quick-visit-1">
   <link rel="stylesheet" href="/src/investigation.css?v=room02-support-20261208">
   <link rel="stylesheet" href="/src/content.css?v=case03-reading-1">
   <link rel="stylesheet" href="/src/final.css?v=playability-20261208">
@@ -46,9 +46,9 @@
     "/src/investigation-support.js": "/src/investigation-support.js?v=room02-support-20261208",
     "/src/reader-controls.js": "/src/reader-controls.js?v=room02-support-20261208",
     "/src/board-view.js": "/src/board-view.js?v=playability-20261208",
-    "/src/view.js": "/src/view.js?v=exterior-fullscreen-1",
-    "/src/epilogue.js": "/src/epilogue.js?v=archive-sequence-3",
-    "/src/archive-lighting.js": "/src/archive-lighting.js?v=archive-sequence-3",
+    "/src/view.js": "/src/view.js?v=archive-quick-visit-1",
+    "/src/epilogue.js": "/src/epilogue.js?v=archive-quick-visit-1",
+    "/src/archive-lighting.js": "/src/archive-lighting.js?v=archive-quick-visit-1",
     "/src/archive-return.js": "/src/archive-return.js?v=exhibition-finale-1",
     "/src/timing.js": "/src/timing.js?v=commission-1",
     "/src/editorial-view.js": "/src/editorial-view.js?v=playability-20261208",
@@ -67,10 +67,13 @@
     "/src/editorial-experiment.js": "/src/editorial-experiment.js?v=manuscript-spread-1",
     "/src/editorial-clip.js": "/src/editorial-clip.js?v=experiment-1",
     "/src/editorial-letters.js": "/src/editorial-letters.js?v=issue-edits-1",
-    "/src/editorial.js": "/src/editorial.js?v=playability-20261208",
-    "/src/save.js": "/src/save.js?v=room02-support-20261208",
+    "/src/editorial.js": "/src/editorial.js?v=archive-quick-visit-1",
+    "/src/exhibition-entry.js": "/src/exhibition-entry.js?v=archive-quick-visit-1",
+    "/src/exhibition-browsing.js": "/src/exhibition-browsing.js?v=archive-quick-visit-1",
+    "/src/exhibition-gallery.js": "/src/exhibition-gallery.js?v=archive-quick-visit-1",
+    "/src/save.js": "/src/save.js?v=archive-quick-visit-1",
     "/src/investigation-tour.js": "/src/investigation-tour.js?v=room02-support-20261208",
-    "/src/app.js": "/src/app.js?v=room02-support-20261208",
+    "/src/app.js": "/src/app.js?v=archive-quick-visit-1",
     "/src/cabinet-dials.js": "/src/cabinet-dials.js?v=room02-support-20261208",
     "/src/content-ruling.js": "/src/content-ruling.js?v=room02-support-20261208",
     "/src/investigation-case-transfer.js": "/src/investigation-case-transfer.js?v=room02-support-20261208",
@@ -105,6 +108,17 @@
       <button type="button" class="settings-action" id="fullscreen">전체 화면으로 전환</button>
       <button type="button" class="settings-action" id="return-archive">기록관으로 돌아가기</button>
       <button type="button" class="settings-action restart-action" id="ask-restart" aria-haspopup="dialog">기록 지우고 처음부터 시작</button>
+    </dialog>
+    <dialog id="quick-entry-dialog" class="settings" aria-labelledby="quick-entry-title" aria-describedby="quick-entry-description">
+      <div class="settings-heading">
+        <span class="quick-entry-icon" aria-hidden="true">🚨</span>
+        <h2 id="quick-entry-title"></h2>
+      </div>
+      <div id="quick-entry-description"><p></p><p></p></div>
+      <form method="dialog">
+        <button class="settings-action" value="enter">입장하기</button>
+        <button class="settings-action" value="cancel" autofocus>기록관에 남기</button>
+      </form>
     </dialog>
     <dialog id="restart-dialog" class="settings" aria-labelledby="restart-title" aria-describedby="restart-description">
       <div class="settings-heading"><h2 id="restart-title">처음부터 시작할까요?</h2></div>
