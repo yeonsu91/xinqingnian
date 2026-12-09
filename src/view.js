@@ -31,26 +31,27 @@ export function archiveMarkup(completed, reveal, epilogue, lastReturn, transitio
   const modes = {
     '01': completed && !reveal ? 'opened' : 'lit',
     '02': roomRevealed(epilogue) ? 'opened' : completed && !reveal ? 'lit' : 'locked',
-    '03': editorialDone ? 'opened' : nextRoomLit(epilogue) ? 'lit' : 'locked',
+    '03': editorialDone ? 'opened' : nextRoomLit(epilogue) ? 'lit' : 'preview',
     '04': printingDone ? 'opened' : editorialDone && hasPacket ? 'lit' : 'locked',
-    '05': exhibitionDone ? 'opened' : printingDone ? 'lit' : 'locked',
+    '05': exhibitionDone ? 'opened' : printingDone ? 'lit' : 'preview',
   };
   const rooms = doors.map(({ id, name, box, light }) => {
     const mode = modes[id] ?? 'locked';
     const printEntrance = id==='04' && mode==='lit';
-    const label = mode === 'opened' ? '완료, 재방문 가능' : mode === 'lit' ? '입장 가능' : '미개방';
+    const preview = mode === 'preview' || (id === '03' && !nextRoomLit(epilogue));
+    const label = preview ? '안내 확인 후 입장 가능' : { opened: '완료, 재방문 가능', lit: '입장 가능', locked: '미개방' }[mode];
     return `
       <button type="button" class="door" data-door="${id}" data-mode="${mode}"
           style="${place(box)}"
-          aria-label="${id} ${name}, ${label}" ${mode === 'locked' ? 'disabled' : ''}>
+          aria-label="${id} ${name}, ${label}" ${mode === 'locked' ? 'disabled' : ''} ${preview ? 'data-quick-entry aria-haspopup="dialog"' : ''}>
         ${id === '01' ? `<img class="cutaway" src="${artFiles.cutaway}" alt="" draggable="false">` : ''}
         ${id==='02'&&epilogue?`<img class="cutaway" src="${artFiles.roomTwoCutaway}" alt="" draggable="false">`:''}
         ${id==='03'&&editorialDone?'<span class="cutaway editorial-opening"><img class="editorial-cutaway" src="/xinqingnian/assets/art/room03/bg_r03_editorial_v02.png" alt="" draggable="false"></span>':''}
         ${id==='04'&&printingDone?'<span class="cutaway printing-opening"><img src="/xinqingnian/assets/art/room04/approved/bg-r04-overview-v02.webp" alt="" draggable="false"></span>':''}
         ${id==='05'&&exhibitionDone?`<span class="cutaway exhibition-opening" aria-hidden="true"><span class="exhibition-opening__room"><img src="${artFiles.exhibition}" alt="" draggable="false"><span class="exhibition-opening__sign" lang="zh-Hant">新青年 2026</span><span class="exhibition-opening__frame"><span class="exhibition-opening__page"></span></span></span></span>`:''}
-        ${id==='05'&&printingDone&&!exhibitionDone?'<i class="door-light editorial-light" aria-hidden="true"></i>':''}
+        ${id==='05'&&!exhibitionDone?'<i class="door-light editorial-light" aria-hidden="true"></i>':''}
         ${printEntrance?'<i class="door-light editorial-light" aria-hidden="true"></i>':''}
-        ${id==='03'&&epilogue?'<i class="door-light editorial-light" aria-hidden="true"></i>':''}
+        ${id==='03'&&!editorialDone?'<i class="door-light editorial-light" aria-hidden="true"></i>':''}
         ${light ? `<img class="door-light" src="${light}" alt="" draggable="false">` : ''}
         <span class="door-mark" aria-hidden="true"><span>${id}</span><strong>${name}</strong></span>
       </button>`;

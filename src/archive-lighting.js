@@ -1,5 +1,5 @@
 import { artFiles, preload } from './art.js';
-import { nextRoomLit, roomRevealed } from './epilogue-state.js';
+import { roomRevealed } from './epilogue-state.js';
 
 const plates = {
   morning: '/xinqingnian/assets/art/archive-light/morning-approved.png',
@@ -16,13 +16,13 @@ export function archiveReturnIndex(room) {
 
 export function archiveTime(epilogue, lastReturn) {
   const laterTime = returnTimes[archiveReturnIndex(lastReturn)];
-  if (laterTime && nextRoomLit(epilogue)) return laterTime;
+  if (laterTime) return laterTime;
   return roomRevealed(epilogue) ? 'morning' : 'night';
 }
 
 export function archiveCompletionLighting(room, epilogue, lastReturn) {
   const index = archiveReturnIndex(room);
-  if (!nextRoomLit(epilogue) || index < 0 || index !== archiveReturnIndex(lastReturn) + 1) return null;
+  if (index < 0 || index !== archiveReturnIndex(lastReturn) + 1) return null;
   return { from: archiveTime(epilogue, lastReturn), to: returnTimes[index] };
 }
 

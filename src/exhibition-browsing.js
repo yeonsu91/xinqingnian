@@ -2,7 +2,6 @@ import { mountExhibitionWall } from './exhibition-gallery.js';
 import { renderSpecialIssue } from './printing-issue.js';
 import { showIssueViewer } from './printing-viewer.js';
 
-const pageSize = 20;
 const notExhibited = '이 특별호는 현재 전시되어 있지 않습니다.';
 const failedListing = '공동 전시를 불러오지 못했습니다. 내 특별호는 계속 감상할 수 있습니다.';
 const emptyListing = '아직 전시되지 않은 이야기들이 있습니다.\n당신의 이야기에 이어 새로운 이야기들이 이곳을 채워 갈 것입니다.';
@@ -28,13 +27,15 @@ export function mergeExhibitionOrder(previous, fresh, random = Math.random) {
 // The subscriptions, reads and thumbnails below last for a single visit.
 export function mountExhibitionBrowsing({ root, handoff, catalog, focus, available, reduced,
   animate, effect, say, manage }) {
-  const ownId = handoff.publication.id;
+  const ownId = handoff?.publication.id;
+  const pageSize = ownId ? 20 : 21;
   const wallHost = root.querySelector('.exhibition-entry__wall');
   const viewer = root.querySelector('.exhibition-entry__viewer');
   const controls = root.querySelector('.exhibition-entry__controls');
   const status = root.querySelector('.exhibition-entry__status');
   const prev = root.querySelector('[data-exhibition-page=previous]');
   const next = root.querySelector('[data-exhibition-page=next]');
+  const exit = root.querySelector('[data-exhibition-exit]');
   const note = root.querySelector('.exhibition-browsing__note');
   const abort = new AbortController();
   let publicWorks = new Map();
@@ -59,6 +60,8 @@ export function mountExhibitionBrowsing({ root, handoff, catalog, focus, availab
   const pageOf = id => Math.floor(order.indexOf(id) / pageSize);
   const findCard = id => [...gallery.wall.querySelectorAll('.exhibition-wall__work')]
     .find(card => card.dataset.issue === id);
+  const firstCard = () => findCard(ownId) ?? gallery.wall.querySelector('.exhibition-wall__work') ?? exit;
+  const failureText = ownId ? failedListing : '공동 전시를 불러오지 못했습니다. 잠시 뒤 다시 방문해 주세요.';
 
   function hint(text = '') {
     status.textContent = text;
@@ -74,8 +77,8 @@ export function mountExhibitionBrowsing({ root, handoff, catalog, focus, availab
     root.dataset.pages = String(countPages());
     note.textContent = {
       loading: '공동 전시를 불러오고 있습니다.',
-      unavailable: failedListing,
-      ready: order.length ? '' : emptyListing,
+      unavailable: failureText,
+      ready: order.length ? '' : ownId ? emptyListing : '아직 공개된 특별호가 없습니다.',
     }[listing];
     note.hidden = !note.textContent;
     const start = page * pageSize;
@@ -86,8 +89,8 @@ export function mountExhibitionBrowsing({ root, handoff, catalog, focus, availab
     const target = requestedId && findCard(requestedId);
     const arrow = lastFocus === prev ? prev : lastFocus === next ? next : null;
     if (target) focus(target);
-    else if (arrow) focus(!arrow.disabled ? arrow : [prev, next].find(button => !button.disabled) ?? findCard(ownId));
-    else if (requestedId || !lastFocus?.isConnected) focus(findCard(ownId));
+    else if (arrow) focus(!arrow.disabled ? arrow : [prev, next].find(button => !button.disabled) ?? firstCard());
+    else if (requestedId || !lastFocus?.isConnected) focus(firstCard());
   }
 
   function closeDetail(message = '') {
@@ -116,7 +119,7 @@ export function mountExhibitionBrowsing({ root, handoff, catalog, focus, availab
     order = state === 'ready' ? previousOrder : [];
     gallery.keepPreviews(new Set(nextWorks.keys()));
     if (detail && detail.id !== ownId && !publicWorks.has(detail.id)) {
-      closeDetail(state === 'ready' ? notExhibited : failedListing);
+      closeDetail(state === 'ready' ? notExhibited : failureText);
       return;
     }
     if (activeId && activeId !== ownId && publicWorks.has(activeId)) page = pageOf(activeId);
@@ -236,7 +239,7 @@ export function mountExhibitionBrowsing({ root, handoff, catalog, focus, availab
     controls.hidden = false;
     paint();
     setWarning(message);
-    focus(findCard(ownId));
+    focus(firstCard());
   }
 
   function setWarning(message) {
@@ -252,7 +255,7 @@ export function mountExhibitionBrowsing({ root, handoff, catalog, focus, availab
       focus(viewer.querySelector('.issue-unzoom:not([hidden])')
         ?? viewer.querySelector('.issue-article[tabindex="0"]')
         ?? viewer.querySelector('.exhibition-browsing__loading button'));
-    } else focus(findCard(ownId));
+    } else focus(firstCard());
   }
 
   function stop() {

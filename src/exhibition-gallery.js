@@ -10,7 +10,7 @@ const configurations = {
 
 export function exhibitionSlots(handoff, publicIssues, columns = 7) {
   const own = handoff?.publication;
-  if (!handoff?.room05Unlocked || !handoff.published || !handoff.acquiredAt || !own?.id) {
+  if (handoff !== null && (!handoff?.room05Unlocked || !handoff.published || !handoff.acquiredAt || !own?.id)) {
     throw Error('전시할 특별호의 인계 기록을 확인할 수 없습니다.');
   }
 
@@ -26,8 +26,10 @@ export function exhibitionSlots(handoff, publicIssues, columns = 7) {
     }
   }
 
-  const ordered = [{ row: middleRow, column: centerColumn, publication: own, own: true }];
-  const seen = new Set([own.id]);
+  const center = { row: middleRow, column: centerColumn };
+  const ordered = own ? [{ ...center, publication: own, own: true }] : [];
+  const seen = new Set(own ? [own.id] : []);
+  if (!own) vacancies.unshift(center);
   for (const publication of publicIssues) {
     if (ordered.length === columns * 3) break;
     if (!publication?.id || seen.has(publication.id)) continue;
@@ -102,7 +104,7 @@ export function mountExhibitionWall(host, {
 
   function keepPreviews(ids) {
     for (const id of previews.keys()) {
-      if (id !== handoff.publication.id && !ids.has(id)) previews.delete(id);
+      if (id !== handoff?.publication.id && !ids.has(id)) previews.delete(id);
     }
   }
 

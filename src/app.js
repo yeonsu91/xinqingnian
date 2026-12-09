@@ -26,6 +26,20 @@ const settings = byId('settings');
 const settingsButton = byId('open-settings');
 const returnButton = byId('return-archive');
 const fullscreenButton = byId('fullscreen');
+const quickEntryDialog = byId('quick-entry-dialog');
+const quickEntryParagraphs = byId('quick-entry-description').querySelectorAll('p');
+const quickEntryCopy = {
+  '03': [
+    '편집국 먼저 체험하기',
+    '기록수사실에서는 번역의 시대적 배경을 살피고,\n『신청년』이 어떤 이야기를 전했는지 알아봅니다.',
+    '지금 입장하면 그 이야기를 건너뛰고\n특별호 편집부터 시작합니다.',
+  ],
+  '05': [
+    '전시관 먼저 둘러보기',
+    '지금은 다른 편집자들의 공개 특별호를 둘러볼 수 있습니다.',
+    '편집국과 인쇄소에서 자신의 특별호를 만든 뒤 돌아오면,\n입장 이야기부터 듣고 자신의 작품을 전시할 수 있습니다.',
+  ],
+};
 const media = matchMedia('(prefers-reduced-motion: reduce)');
 const clock = new SceneClock();
 const state = readSave();
@@ -46,6 +60,7 @@ let settlingCancel;
 let noticeCancel;
 let lastAdvance = -Infinity;
 let settingsFocus;
+let quickEntryDoor;
 
 function find(query) { return scene.querySelector(query); }
 function reduced() { return state.settings.reduced || media.matches; }
@@ -96,8 +111,8 @@ function paintArchive(reveal = false, transition) {
 
 // A second tab can collect the packet while this one is looking at the facade.
 window.addEventListener('storage', event => {
-  if (stage.dataset.screen !== 'archive') return;
-  if (!busy && state.archiveReturn && event.key === 'new-youth-archive:editorial:v1') {
+  const archiveVisible = stage.dataset.screen === 'archive' && !busy;
+  if (archiveVisible && state.archiveReturn && event.key === 'new-youth-archive:editorial:v1') {
     const door = find('[data-door="04"]');
     if (door && door.disabled === !!roomThree.collectedIssue()) paintArchive();
     return;
@@ -108,7 +123,7 @@ window.addEventListener('storage', event => {
   if (archiveReturnIndex(next?.archiveReturn) <= archiveReturnIndex(state.archiveReturn)) return;
   state.archiveReturn = next.archiveReturn;
   state.printingPublicationId = next.printingPublicationId;
-  paintArchive();
+  if (archiveVisible) paintArchive();
 });
 
 function resetRoomView() {
@@ -399,6 +414,28 @@ stage.addEventListener('room05-entry-request', event => {
   void roomFive.enter(event.detail);
 });
 
+function confirmQuickEntry(door) {
+  const id = door.dataset.door;
+  const [title, first, second] = quickEntryCopy[id];
+  quickEntryDoor = id;
+  byId('quick-entry-title').textContent = title;
+  quickEntryParagraphs[0].textContent = first;
+  quickEntryParagraphs[1].textContent = second;
+  quickEntryDialog.returnValue = '';
+  quickEntryDialog.showModal();
+}
+
+quickEntryDialog.addEventListener('close', () => {
+  const id = quickEntryDoor;
+  quickEntryDoor = undefined;
+  if (!id || stage.dataset.screen !== 'archive' || busy) return;
+  const door = find('[data-door="' + id + '"]');
+  if (quickEntryDialog.returnValue !== 'enter') return door?.focus({preventScroll:true});
+  if (id === '03') void roomThree.enter();
+  else if (door?.hasAttribute('data-quick-entry')) void roomFive.enterGuest();
+  else void roomFour.selectExhibition();
+});
+
 function acceptPermit() {
   if (!permitReady || visit().step !== 'permit') return;
   const replaying = Boolean(state.replay);
@@ -411,10 +448,11 @@ function acceptPermit() {
 }
 
 scene.addEventListener('click', event => {
-  if (busy || settings.open) return;
+  if (busy || settings.open || quickEntryDialog.open) return;
   const button = event.target.closest('button');
   if (button?.disabled) return;
   if (button?.matches('[data-enter]')) enterArchive();
+  else if (button?.hasAttribute('data-quick-entry')) confirmQuickEntry(button);
   else if (button?.dataset.door === '01') enterRoom();
   else if (button?.dataset.door === '02') {
     roomTwo.enter();
@@ -518,7 +556,7 @@ media.addEventListener('change', syncSettings);
 
 document.addEventListener('pointerdown', () => sound.unlock(), { capture: true });
 document.addEventListener('keydown', event => {
-  if (restartDialog.open) return;
+  if (restartDialog.open || quickEntryDialog.open) return;
   if (event.isTrusted) sound.unlock();
   if (event.key.toLowerCase() === 'f' && !event.repeat && !event.altKey && !event.ctrlKey && !event.metaKey
       && !event.target.closest('input, select, textarea')) {

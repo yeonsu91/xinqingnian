@@ -1,5 +1,4 @@
 import { archiveReturnIndex } from './archive-lighting.js';
-import { nextRoomLit } from './epilogue-state.js';
 import { restoreInvestigation } from './investigation-state.js';
 import { answers, dialogue, newVisit } from './story.js';
 
@@ -60,7 +59,7 @@ export function readSave() {
   const replay = completed && data?.replay ? restoreVisit(data.replay) : null;
   const room02 = restoreInvestigation(completed ? data?.room02 : {puzzle:{study:{order:data?.room02?.puzzle?.study?.order}}});
   const epilogue=room02.puzzle.final.report?.epilogue;
-  const lastReturn = nextRoomLit(epilogue) && archiveReturnIndex(data?.archiveReturn) >= 0 ? data.archiveReturn : null;
+  const lastReturn = entered && archiveReturnIndex(data?.archiveReturn) >= 0 ? data.archiveReturn : null;
   const current = epilogue && epilogue.phase!=='done' ? 'epilogue' : data?.screen === 'printing' && lastReturn ? 'printing' : completed && room02.entered && data?.screen === 'investigation' ? 'investigation' : entered && data?.screen === 'interrogation' && (!completed || replay)
     ? 'interrogation' : 'archive';
   return {
@@ -102,9 +101,7 @@ export function writeExhibitionReturn(state, publicationId) {
   try {
     const latest = localStorage.getItem(key);
     const saved = JSON.parse(latest);
-    if (saved?.printingPublicationId !== publicationId || !saved.main?.farewell
-      || !nextRoomLit(saved.room02?.puzzle?.final?.report?.epilogue)
-      || !['04', '05'].includes(saved.archiveReturn)) return false;
+    if (saved?.printingPublicationId !== publicationId || !['04', '05'].includes(saved.archiveReturn)) return false;
     if (saved.archiveReturn === '04') {
       const next = JSON.stringify({ ...saved, archiveReturn: '05', screen: 'archive' });
       localStorage.setItem(key, next);
@@ -126,11 +123,12 @@ export function writeSave(state, requireStorage = false, { protectSnapshot = fal
       return false;
     }
     if(latest && latest!==lastSnapshot){
-      let puzzle,previous,newerArchive,newerTransfer,newerInvestigation;
+      let puzzle,previous,newerArchive,newerTransfer,newerInvestigation,newerInterrogation;
       try {
         const saved = JSON.parse(latest);
         puzzle = saved?.room02?.puzzle;
-        const previousRoom = JSON.parse(lastSnapshot)?.room02;
+        const snapshot = JSON.parse(lastSnapshot);
+        const previousRoom = snapshot?.room02;
         previous = previousRoom?.puzzle;
         const protectedTransfer = transfer => transfer?.phase === 'accepted' || transfer?.phase === 'choice';
         newerTransfer = (protectedTransfer(saved?.room02?.caseTransfer) || protectedTransfer(previousRoom?.caseTransfer)) &&
@@ -138,13 +136,13 @@ export function writeSave(state, requireStorage = false, { protectSnapshot = fal
         // A stale tab can save even when it merely opens the phone. Compare the
         // recorded investigation against that tab's last read, including CASE 01.
         newerInvestigation = investigationRecords(saved?.room02) !== investigationRecords(previousRoom);
-        newerArchive = nextRoomLit(puzzle?.final?.report?.epilogue)
-          && archiveReturnIndex(saved?.archiveReturn) > archiveReturnIndex(state.archiveReturn);
+        newerInterrogation = JSON.stringify(saved?.main) !== JSON.stringify(snapshot?.main);
+        newerArchive = archiveReturnIndex(saved?.archiveReturn) > archiveReturnIndex(state.archiveReturn);
       } catch { /* a damaged old save can be replaced */ }
       const otherContent=puzzle?.content;
       const newerContent=otherContent?.started && JSON.stringify(otherContent)!==JSON.stringify(previous?.content);
       const newerFinal=puzzle?.final?.started && JSON.stringify(puzzle.final)!==JSON.stringify(previous?.final);
-      if(newerArchive || newerTransfer || newerInvestigation || newerFinal || newerContent || readerCheckpoint(puzzle?.reader)>readerCheckpoint(state.room02?.puzzle?.reader)){
+      if(newerArchive || newerInterrogation || newerTransfer || newerInvestigation || newerFinal || newerContent || readerCheckpoint(puzzle?.reader)>readerCheckpoint(state.room02?.puzzle?.reader)){
         window.location.reload();
         return false;
       }

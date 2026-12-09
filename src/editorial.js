@@ -74,7 +74,6 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   const images = new Map();
   const find = selector => scene.querySelector(selector);
   const here = () => stage.dataset.screen === 'editorial';
-  const allowed = () => state.main.farewell && nextRoomLit(state.room02.puzzle.final.report?.epilogue);
   function phase(value) {
     stage.dataset.editorialPhase = value;
     const guide = find('.editorial-guide');
@@ -274,7 +273,7 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   }
 
   function warm() {
-    if (!allowed()) return;
+    if (!nextRoomLit(state.room02.puzzle.final.report?.epilogue)) return;
     loadImage(editorialFront).catch(() => {});
     prepareDesk().catch(() => {});
   }
@@ -371,7 +370,7 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   }
 
   async function enter() {
-    if (isBusy() || !allowed() || stage.dataset.screen !== 'archive') return;
+    if (isBusy() || stage.dataset.screen !== 'archive') return;
     lock(true);
     commit(checkpoint.beat);
     phase('entering');
@@ -467,7 +466,7 @@ export function editorial({ state, stage, scene, clock, sound, settings, reduced
   }
 
   async function restore() {
-    if (!allowed() || state.screen !== 'archive') return false;
+    if (state.screen !== 'archive') return false;
     let pending;
     try { pending=JSON.parse(sessionStorage.getItem(pendingKey)); } catch { /* storage unavailable */ }
     if (pending && checkpoint.inside && checkpoint.experiment.status === 'complete') {
