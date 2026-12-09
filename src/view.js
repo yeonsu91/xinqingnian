@@ -16,7 +16,10 @@ export function exteriorMarkup() {
     <div class="exterior-shade" aria-hidden="true"></div>
     ${facadeSign()}
     <div class="arrival">
-      <p class="invitation">100년 전, 누군가는 새로운 세계를 번역했다.<br>그들이 남긴 기록 속으로 당신을 초대합니다.</p>
+      <div>
+        <p class="invitation">100년 전, 누군가는 새로운 세계를 번역했다.<br>그들이 남긴 기록 속으로 당신을 초대합니다.</p>
+        <p class="fullscreen-hint">영문 <kbd>F</kbd> 키를 누르면 전체 화면으로 전환됩니다.</p>
+      </div>
       <button type="button" class="entrance" data-enter>기록관에 입장하다</button>
     </div>`;
 }
